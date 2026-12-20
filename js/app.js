@@ -100,7 +100,7 @@
       this.traceIndex = 0;
       this.traceTimer = null;
 
-      this.ASSET_VER = '20261220';
+      this.ASSET_VER = '20261220b';
       this._scriptPromises = new Map();
       this._loadedTextSys = new Set();
       this._allTextsLoaded = false;
@@ -204,6 +204,12 @@
       this.selTerrainStyle = document.getElementById('sel-terrain-style');
       this.terrainImg = document.getElementById('terrain-relief-img');
       this.chkHydroBg = document.getElementById('chk-hydro-bg');
+      this.chkHydroBoost = document.getElementById('chk-hydro-boost');
+      this.hydroBoost = true;
+      try {
+        this.hydroBoost = window.localStorage.getItem('sjz-hydro-boost') !== '0';
+      } catch (_) {}
+      if (this.chkHydroBoost) this.chkHydroBoost.checked = this.hydroBoost;
       this.chkProvinces = document.getElementById('chk-provinces');
       this.chkMyth = document.getElementById('chk-myth');
       this.chkConfluences = document.getElementById('chk-confluences');
@@ -369,13 +375,14 @@
       const hydro = window.HYDRO_DATA;
       if (hydro) {
         const yr = 520;
+        const boost = this.hydroBoost !== false;
         let hHtml = '';
         for (const l of hydro.lakes || []) {
           if ((l.appear != null && yr < l.appear) || (l.vanish != null && yr >= l.vanish)) continue;
           let d = '';
           for (const r of l.rings || []) d += this.projector.ringToSvgPath(r);
           if (d) {
-            hHtml += `<path d="${d}" fill="rgba(116,162,178,0.42)" stroke="rgba(75,126,145,0.55)" stroke-width="0.55" vector-effect="non-scaling-stroke"/>`;
+            hHtml += `<path d="${d}" fill="rgba(116,162,178,${boost ? 0.55 : 0.42})" stroke="rgba(48,108,135,${boost ? 0.8 : 0.55})" stroke-width="${boost ? 0.8 : 0.55}" vector-effect="non-scaling-stroke"/>`;
           }
         }
         for (const r of hydro.rivers || []) {
@@ -383,9 +390,17 @@
           let d = '';
           for (const ln of r.lines || []) d += this.projector.lineToSvgPath(ln);
           if (d) {
-            const sw = r.rank === 1 ? 1.15 : 0.7;
-            const op = r.rank === 1 ? 0.36 : 0.25;
-            hHtml += `<path d="${d}" fill="none" stroke="rgba(70,122,145,${op})" stroke-width="${sw}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+            const isCore = r.rank <= 4;
+            const sw = boost
+              ? isCore ? (r.rank === 1 ? 1.7 : r.rank === 2 ? 1.3 : r.rank === 3 ? 1.05 : 0.9) : 0.65
+              : r.rank === 1 ? 1.15 : 0.7;
+            const op = boost
+              ? isCore ? (r.rank === 1 ? 0.6 : r.rank === 2 ? 0.5 : 0.44) : 0.22
+              : r.rank === 1 ? 0.36 : 0.25;
+            if (boost && isCore) {
+              hHtml += `<path d="${d}" fill="none" stroke="rgba(250,247,238,0.62)" stroke-width="${(sw + 1.7).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+            }
+            hHtml += `<path d="${d}" fill="none" stroke="rgba(38,104,136,${op})" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
           }
         }
         this.grpHydroBg.innerHTML = hHtml;
@@ -631,20 +646,23 @@
       // 1. 河川流路ライン（全40巻俯瞰時は幹線強調・中小支流を繊細化）
       let riversHtml = '';
       const isOverview = this.activeSysId === 'ALL' && !this.searchQuery.trim();
+      const hydroBoost = this.hydroBoost !== false;
       for (const r of this.data.rivers) {
         if (r.is_point_collection || !r.segments || !r.segments.length) continue;
         const isRiverActive = r.node_ids.some((id) => activeIds.has(id));
-        const baseW = r.rank === 1 ? 3.8 : r.rank === 2 ? 2.6 : r.rank === 3 ? 1.7 : 1.2;
-        const w = Math.max(0.95, baseW * (this.displayMode === 'network' ? 0.85 : 1.0));
-        const opActive = isOverview && r.rank >= 3 ? 0.62 : 0.94;
+        const baseW = hydroBoost
+          ? r.rank === 1 ? 4.5 : r.rank === 2 ? 3.2 : r.rank === 3 ? 2.1 : 1.5
+          : r.rank === 1 ? 3.8 : r.rank === 2 ? 2.6 : r.rank === 3 ? 1.7 : 1.2;
+        const w = Math.max(hydroBoost ? 1.15 : 0.95, baseW * (this.displayMode === 'network' ? 0.85 : 1.0));
+        const opActive = isOverview && r.rank >= 3 ? (hydroBoost ? 0.8 : 0.62) : 0.96;
         for (const seg of r.segments) {
           if (seg.segment_type === 'myth_subterranean' && !this.chkMyth.checked) continue;
           const d = this.projector.lineToSvgPath(seg.coords);
           if (!d) continue;
           const clsMyth = seg.segment_type === 'myth_subterranean' ? ' is-myth' : '';
           const clsDim = !isRiverActive ? ' is-dimmed' : '';
-          if (seg.segment_type === 'real' && isRiverActive && r.rank <= 2) {
-            riversHtml += `<path class="river-line-halo" d="${d}" stroke-width="${(w + 2.0).toFixed(2)}" vector-effect="non-scaling-stroke"/>`;
+          if (seg.segment_type === 'real' && isRiverActive && (hydroBoost || r.rank <= 2)) {
+            riversHtml += `<path class="river-line-halo" d="${d}" stroke-width="${(w + (hydroBoost ? 2.7 : 2.0)).toFixed(2)}" vector-effect="non-scaling-stroke"/>`;
           }
           const opAttr = isRiverActive && !clsDim ? ` opacity="${opActive}"` : '';
           riversHtml += `<path class="river-line${clsMyth}${clsDim}" d="${d}" stroke="${r.color}" stroke-width="${w.toFixed(2)}"${opAttr} vector-effect="non-scaling-stroke"/>`;
@@ -868,18 +886,18 @@
 
     _updateLegend() {
       const items = [
-        ['#b06a24', '河水(1–5)', false],
-        ['#9e4b3a', '汾水(6)', false],
-        ['#1d7a74', '濟水(7–8)', false],
-        ['#7c6a32', '海河・漳(9–12)', false],
-        ['#5f6e8a', '燕遼・浿(13–14)', false],
-        ['#2f6e96', '洛・渭(15–19)', false],
-        ['#8c5c82', '黄淮(21–24)', false],
-        ['#3d8267', '山東(25–26)', false],
-        ['#2a6f8f', '漢・淮(20,27–32)', false],
-        ['#1d5d85', '長江・西南(33–39)', false],
-        ['#4f6d4f', '東南・日南(40)', false],
-        ['#b06a24', '伏流伝説', true],
+        ['#c2590a', '河水(1–5)', false],
+        ['#9a2f52', '汾水(6)', false],
+        ['#0b7a75', '濟水(7–8)', false],
+        ['#2f5d8a', '海河・漳(9–12)', false],
+        ['#394d7a', '燕遼・浿(13–14)', false],
+        ['#174fa0', '洛・渭(15–19)', false],
+        ['#5b3b8c', '黄淮(21–24)', false],
+        ['#0e7a5f', '山東(25–26)', false],
+        ['#0d5b8c', '漢・淮(20,27–32)', false],
+        ['#0b3d7a', '長江・西南(33–39)', false],
+        ['#1a685b', '東南・日南(40)', false],
+        ['#c2590a', '伏流伝説', true],
       ];
       const rows = [
         '<div style="font-weight:700;font-size:11px;margin-bottom:2px;">凡例（全40巻・北魏520年基準）</div>',
@@ -889,6 +907,7 @@
               `<div style="display:flex;align-items:center;gap:4px;font-size:10px;white-space:nowrap;"><span style="width:11px;${dashed ? `border-top:2px dashed ${col}` : `height:3px;background:${col}`};display:inline-block;"></span>${lbl}</div>`
           )
           .join('')}</div>`,
+        `<div style="display:flex;align-items:center;gap:4px;font-size:10px;margin-top:2px;"><span style="width:14px;border-top:2px solid rgba(38,104,136,0.75);display:inline-block;"></span>北魏期水系（520年・背景）</div>`,
         `<div style="display:flex;align-items:center;gap:6px;font-size:10px;margin-top:2px;flex-wrap:wrap;"><span style="width:6px;height:6px;border:1.5px solid #9e3d2b;background:#fdf2ec;transform:rotate(45deg);display:inline-block;"></span>禹貢地点 / <span style="width:6px;height:6px;border-radius:50%;background:#1f5f8b;display:inline-block;"></span>確定 / <span style="width:6px;height:6px;border-radius:50%;background:#6d9bc0;display:inline-block;"></span>『水経注図』地名 / <span style="width:6px;height:6px;border-radius:50%;border:1px dashed #9e3d2b;background:#fff;display:inline-block;"></span>補間</div>`,
       ];
       const lmStatusNote = this._landmarksLoading
@@ -1280,7 +1299,7 @@
       document.getElementById('data-modal-body').innerHTML = `
         <p style="font-size:13px;line-height:1.6;margin-top:0;">
           本アトラスは <strong>Wikisource『水經注』</strong> の主要大水系 <strong>${st.total_volumes}巻・${this.data.rivers.length}川（計${st.total_passages}条）</strong> および原序を対象に、
-          Python 標準ライブラリを中心に構成したパイプライン（取得 → 經注分離/NER → 空間同定 → 東洋文庫『水経注図』本図の地名座標への割当・流路線形補間 → GeoJSON/JS生成）で構築しています。
+          Python パイプライン（取得 → 經注分離/NER → 空間同定 → 東洋文庫『水経注図』本図の地名座標割当 → HydroRIVERS v1.0 河川流路ルーティング＋北魏期改道区間の古流路保持 → GeoJSON/JS生成）で構築しています。
         </p>
         <div class="stat-grid-box" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px;">
           <div class="stat-cell"><div class="stat-label">經文アンカー確定率</div><div class="stat-val">${st.anchored_passages}/${st.total_passages} (${st.passage_anchor_rate_pct}%)</div></div>
@@ -1645,6 +1664,16 @@ python scripts/03_build_geo_and_bundle.py</pre>
         this.selTerrainStyle.addEventListener('change', () => this._applyTerrainStyle(this.selTerrainStyle.value));
       } else {
         this._applyTerrainStyle('color');
+      }
+      if (this.chkHydroBoost) {
+        this.chkHydroBoost.addEventListener('change', () => {
+          this.hydroBoost = this.chkHydroBoost.checked;
+          try {
+            window.localStorage.setItem('sjz-hydro-boost', this.hydroBoost ? '1' : '0');
+          } catch (_) {}
+          this._renderStaticBase();
+          this.renderMap();
+        });
       }
       for (const chk of [
         this.chkTerrain,

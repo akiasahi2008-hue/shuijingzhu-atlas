@@ -85,6 +85,8 @@ python scripts/00_fetch_base_assets.py       # 基礎地理・地形アセット
 python scripts/01_fetch_texts.py --all       # Wikisourceから全40巻＋原序取得
 python scripts/02_parse_and_ner.py           # 經注分離・固有表現抽出・典籍解析
 python scripts/03_build_geo_and_bundle.py    # 空間同定・『水経注図』座標割当・GeoJSON/JS生成
+python scripts/build_hydro_rivers.py         # HydroRIVERS v1.0 への流路スナップ＆古流路保護
+python scripts/03_build_geo_and_bundle.py    # ルーティング済み流路をGeoJSON/JSへ反映
 python scripts/04_verify_against_yangtu.py   # 東洋文庫『水経注図』との照合・精度検証
 python scripts/ftp_upload_shuijingzhu.py --with-portal  # FTPアップロード（環境変数使用）
 ```
@@ -94,6 +96,7 @@ python scripts/ftp_upload_shuijingzhu.py --with-portal  # FTPアップロード�
 ## 📜 クレジット・出典
 
 - **底本テキスト**：Wikisource『水經注』（北魏・酈道元 撰）
+- **河川流路ベクター**：HydroRIVERS v1.0（WWF / HydroSHEDS、CC-BY-4.0）＋北魏期主要改道区間は古流路保持
 - **基礎地理データ**：`taiping-huanyuji-atlas`（CHGIS準拠・北魏520年水系）
 - **地形データ**：Natural Earth（パブリックドメイン）
 - **座標照合参照**：東洋文庫『水経注図』データベース（https://static.toyobunko-lab.jp/suikeichuzu/）

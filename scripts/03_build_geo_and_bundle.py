@@ -57,48 +57,48 @@ CAT_MAP = {
 }
 
 RIVER_COLORS = {
-    "heshui": "#b06a24",
-    "fenshui": "#9e4b3a",
-    "kuaishui": "#b85c48",
-    "sushui": "#a8525d",
-    "wenshui": "#c46b54",
-    "yuangongshui": "#cc7d66",
-    "dongguoshui": "#b5604e",
-    "jinshui": "#8c3b2c",
-    "zhanshui": "#94624c",
-    "jishui": "#1d7a74",
-    "luoshui": "#1f5f8b",
-    "yishui": "#2f7f9e",
-    "chanshui": "#4f8d68",
-    "jianshui": "#6c7ca8",
-    "weishui": "#c27d2e",
-    "mianshui": "#2a6f8f",
-    "qianshui": "#3d85a6",
-    "tuanshui": "#4b92a8",
-    "junshui": "#5b9db0",
-    "funshui": "#367f8c",
-    "baishui": "#65a6b8",
-    "bishui": "#4e8ca3",
-    "huaishui": "#5b528c",
-    "jiangshui": "#164b78",
+    "heshui": "#c2590a",
+    "fenshui": "#9a2f52",
+    "kuaishui": "#a8385c",
+    "sushui": "#8c2d5c",
+    "wenshui": "#b04163",
+    "yuangongshui": "#a64c6b",
+    "dongguoshui": "#9e3d59",
+    "jinshui": "#7f2344",
+    "zhanshui": "#8a364d",
+    "jishui": "#0b7a75",
+    "luoshui": "#174fa0",
+    "yishui": "#1f68b8",
+    "chanshui": "#0e7a5a",
+    "jianshui": "#3f539f",
+    "weishui": "#174fa0",
+    "mianshui": "#0d5b8c",
+    "qianshui": "#1d73a3",
+    "tuanshui": "#2a84ad",
+    "junshui": "#1b6a94",
+    "funshui": "#156d7f",
+    "baishui": "#2480a6",
+    "bishui": "#1e7499",
+    "huaishui": "#4d3891",
+    "jiangshui": "#0b3d7a",
     "yugong_v40": "#9e3d2b",
-    "rinan_v40": "#4f6d4f",
+    "rinan_v40": "#1a685b",
 }
 
-# 巻別デフォルトカラー（12大系統パレット）
+# 巻別デフォルトカラー（12大系統・高コントラスト水系パレット）
 def vol_color(vol: int) -> str:
-    if 1 <= vol <= 5: return "#b06a24"
-    if vol == 6: return "#9e4b3a"
-    if vol in (7, 8): return "#1d7a74"
-    if 9 <= vol <= 12: return "#7c6a32"
-    if vol in (13, 14): return "#5f6e8a"
-    if 15 <= vol <= 19: return "#2f6e96"
-    if vol == 20: return "#3a7d8c"
-    if 21 <= vol <= 24: return "#8c5c82"
-    if vol in (25, 26): return "#3d8267"
-    if 27 <= vol <= 32: return "#2a6f8f"
-    if 33 <= vol <= 39: return "#1d5d85"
-    return "#4f6d4f"
+    if 1 <= vol <= 5: return "#c2590a"
+    if vol == 6: return "#9a2f52"
+    if vol in (7, 8): return "#0b7a75"
+    if 9 <= vol <= 12: return "#2f5d8a"
+    if vol in (13, 14): return "#394d7a"
+    if 15 <= vol <= 19: return "#174fa0"
+    if vol == 20: return "#0d5b8c"
+    if 21 <= vol <= 24: return "#5b3b8c"
+    if vol in (25, 26): return "#0e7a5f"
+    if 27 <= vol <= 32: return "#0d5b8c"
+    if 33 <= vol <= 39: return "#0b3d7a"
+    return "#1a685b"
 
 
 RIVER_RANKS = {
@@ -542,6 +542,18 @@ def main() -> int:
         r for r in nodes_by_river if r not in priority_order
     ]
 
+    hydro_paths_file = DATA_DIR / "shuijingzhu_hydro_paths.json"
+    hydro_paths_override: dict[str, dict] = {}
+    if hydro_paths_file.is_file():
+        try:
+            hydro_raw = json.loads(hydro_paths_file.read_text(encoding="utf-8"))
+            hydro_paths_override = hydro_raw.get("segments", {})
+            print(f"Loaded HydroRIVERS routed paths: {len(hydro_paths_override)} segments")
+        except Exception as e:
+            print(f"[WARN] Failed to load {hydro_paths_file.name}: {e}")
+
+    baseline_segments: list[dict] = []
+
     for rid in river_order:
         rnodes = nodes_by_river[rid]
         rname = rnodes[0]["river_name"]
@@ -584,6 +596,23 @@ def main() -> int:
             }]
 
         for seg in segments:
+            baseline_segments.append({
+                "seg_id": seg["seg_id"],
+                "river_id": rid,
+                "river_name": rname,
+                "rank": rank,
+                "segment_type": seg["segment_type"],
+                "label": seg["label"],
+                "coords": seg["coords"],
+            })
+            ov = hydro_paths_override.get(seg["seg_id"])
+            if ov and isinstance(ov.get("coords"), list) and len(ov["coords"]) >= 2:
+                seg["coords"] = ov["coords"]
+                seg["geometry_source"] = ov.get("geometry_source", "hydrorivers")
+            else:
+                seg["geometry_source"] = "historical_myth" if seg["segment_type"] == "myth_subterranean" else "baseline"
+
+        for seg in segments:
             river_features.append({
                 "type": "Feature",
                 "properties": {
@@ -592,6 +621,7 @@ def main() -> int:
                     "seg_id": seg["seg_id"],
                     "label": seg["label"],
                     "segment_type": seg["segment_type"],
+                    "geometry_source": seg.get("geometry_source", "baseline"),
                     "rank": rank,
                     "color": color,
                     "node_count": len(rnodes),
@@ -613,6 +643,11 @@ def main() -> int:
             "node_count": len(rnodes),
             "segments": segments,
         })
+
+    (DATA_DIR / "rivers_baseline_waypoints.json").write_text(
+        json.dumps({"segments": baseline_segments}, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
 
     # 3. 注文抽出スポット（zhu_landmarks）
     landmarks: list[dict] = []
