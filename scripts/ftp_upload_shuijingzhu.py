@@ -23,13 +23,19 @@ TARGET_SUBDIRS = ["css", "js", "assets", "geojson", "data", "scripts"]
 
 VERIFY_REL_PATHS = [
     "index.html",
+    ".htaccess",
     "js/app.js",
     "js/shuijingzhu_atlas_data.js",
-    "js/shuijingzhu_atlas_texts.js",
+    "js/shuijingzhu_atlas_landmarks.js",
+    "js/texts/he_all.js",
     "css/shuijingzhu.css",
     "assets/terrain_relief_color.webp",
     "geojson/rivers.geojson",
     "data/geo_accuracy_report.json",
+]
+
+LEGACY_REMOTE_FILES = [
+    f"{REMOTE_BASE}/js/shuijingzhu_atlas_texts.js",
 ]
 
 
@@ -102,21 +108,28 @@ def upload_file_with_retry(
 
 def collect_upload_items():
     items = [(ROOT_DIR / "index.html", REMOTE_BASE)]
+    htaccess = ROOT_DIR / ".htaccess"
+    if htaccess.is_file():
+        items.append((htaccess, REMOTE_BASE))
     for subdir in TARGET_SUBDIRS:
         local_sub = ROOT_DIR / subdir
         if not local_sub.exists():
             continue
         remote_sub = f"{REMOTE_BASE}/{subdir}"
         for entry in sorted(local_sub.iterdir()):
-            if not entry.is_file():
-                continue
-            if subdir == "data" and entry.name in SKIP_DATA_FILES:
-                print(f"  [SKIP] data/{entry.name} (excluded intermediate file)")
-                continue
-            if subdir == "scripts" and entry.suffix != ".py":
-                print(f"  [SKIP] scripts/{entry.name} (non-.py file)")
-                continue
-            items.append((entry, remote_sub))
+            if entry.is_file():
+                if subdir == "data" and entry.name in SKIP_DATA_FILES:
+                    print(f"  [SKIP] data/{entry.name} (excluded intermediate file)")
+                    continue
+                if subdir == "scripts" and entry.suffix != ".py":
+                    print(f"  [SKIP] scripts/{entry.name} (non-.py file)")
+                    continue
+                items.append((entry, remote_sub))
+            elif entry.is_dir() and subdir == "js" and entry.name == "texts":
+                remote_texts = f"{remote_sub}/texts"
+                for tf in sorted(entry.iterdir()):
+                    if tf.is_file() and tf.suffix == ".js":
+                        items.append((tf, remote_texts))
     return items
 
 
@@ -185,6 +198,13 @@ def main():
             upload_file_with_retry(ftp_ref, creds, PORTAL_HTML, REMOTE_PORTAL_DIR)
             total_files += 1
             total_bytes += PORTAL_HTML.stat().st_size
+
+        for legacy_path in LEGACY_REMOTE_FILES:
+            try:
+                ftp_ref[0].delete(legacy_path)
+                print(f"  [DEL] Removed legacy remote file: {legacy_path}")
+            except Exception:
+                pass
 
         ok = verify_remote_sizes(ftp_ref[0], args.with_portal)
         print(

@@ -43,10 +43,11 @@
 │   ├── style.css                     # ベーススタイルシート
 │   └── shuijingzhu.css               # 水經注GIS固有スタイル
 ├── js/
-│   ├── app.js                        # WebGISコントローラ・地図投影・UI制御
-│   ├── china_geo_data.js             # 現代省境・北魏期水系データ
-│   ├── shuijingzhu_atlas_data.js     # 構造化地理・統計データバンドル
-│   └── shuijingzhu_atlas_texts.js    # 經文・注文・現代日本語訳テキストバンドル
+│   ├── app.js                          # WebGISコントローラ・地図投影・UI制御・遅延読込
+│   ├── china_geo_data.js               # 現代省境・北魏期水系データ
+│   ├── shuijingzhu_atlas_data.js       # 初期表示用コアデータバンドル（流路・ノード・統計）
+│   ├── shuijingzhu_atlas_landmarks.js  # 注文抽出スポット配列（8,855件・ズーム/切替時に遅延読込）
+│   └── texts/                          # 經文・注文・現代日本語訳の系統別チャンク（11ファイル・オンデマンド読込）
 ├── assets/
 │   ├── favicon.svg
 │   ├── terrain_relief_color.webp     # 色別標高＋陰影起伏ベースマップ

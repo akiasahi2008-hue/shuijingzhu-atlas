@@ -866,7 +866,72 @@ def main() -> int:
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # 8. JS バンドル書き出し（軽量コンパクトJSON）
+    # 8. JS バンドル書き出し（初期ロード軽量化のため landmarks / texts を分割）
+    lm_counts = Counter(lm["passage_id"] for lm in landmarks)
+    for n in all_nodes:
+        n["lm_count"] = int(lm_counts.get(n["id"], 0))
+
+    # 8a. 注文テキストを系統別チャンク js/texts/<sys_id>.js に分割
+    texts_dir = JS_DIR / "texts"
+    texts_dir.mkdir(parents=True, exist_ok=True)
+    node_sys_map = {n["id"]: n["sys_id"] for n in all_nodes}
+    texts_by_sys: dict[str, dict] = {}
+    for pid, tobj in texts_bundle.items():
+        sid = node_sys_map.get(pid) or "other"
+        texts_by_sys.setdefault(sid, {})[pid] = tobj
+
+    for old_f in texts_dir.glob("*.js"):
+        if old_f.stem not in texts_by_sys:
+            old_f.unlink()
+
+    for sid, chunk in sorted(texts_by_sys.items()):
+        payload = json.dumps(chunk, ensure_ascii=False, separators=(",", ":"))
+        (texts_dir / f"{sid}.js").write_text(
+            "window.__SJZ_TEXT_CHUNKS=window.__SJZ_TEXT_CHUNKS||{};"
+            f"window.__SJZ_TEXT_CHUNKS[{json.dumps(sid)}]={payload};\n",
+            encoding="utf-8",
+        )
+
+    # 8b. 注文抽出スポットをコンパクト配列形式で js/shuijingzhu_atlas_landmarks.js に分離
+    lm_cats = ["支流", "故城", "山岳", "関津", "祠廟・陵墓"]
+    lm_methods = ["interpolated", "yangtu", "exact", "ref_geo"]
+    cat_to_idx = {c: i for i, c in enumerate(lm_cats)}
+    method_to_idx = {m: i for i, m in enumerate(lm_methods)}
+    compact_lms = []
+    for lm in landmarks:
+        coord = lm["coord"]
+        row = [
+            lm["id"],
+            lm["name"],
+            cat_to_idx.get(lm["cat"], lm["cat"]),
+            lm["passage_id"],
+            round(float(coord[0]), 4),
+            round(float(coord[1]), 4),
+            method_to_idx.get(lm["coord_method"], lm["coord_method"]),
+            lm.get("snippet", ""),
+        ]
+        if lm["coord_method"] == "yangtu":
+            row.extend([
+                lm.get("yangtu_label", ""),
+                lm.get("yangtu_level"),
+                lm.get("yangtu_d_km"),
+                1 if lm.get("yangtu_same_vol") else 0,
+                lm.get("yangtu_water_match"),
+            ])
+        compact_lms.append(row)
+
+    (JS_DIR / "shuijingzhu_atlas_landmarks.js").write_text(
+        "window.__SJZ_LANDMARKS_CATS="
+        + json.dumps(lm_cats, ensure_ascii=False, separators=(",", ":"))
+        + ";window.__SJZ_LANDMARKS_METHODS="
+        + json.dumps(lm_methods, ensure_ascii=False, separators=(",", ":"))
+        + ";window.__SJZ_LANDMARKS="
+        + json.dumps(compact_lms, ensure_ascii=False, separators=(",", ":"))
+        + ";\n",
+        encoding="utf-8",
+    )
+
+    # 8c. コアバンドル（初期表示に必要な最小限）
     atlas_data = {
         "meta": {
             "title": "水經注・歴史水系輿図（全四十巻完全版）",
@@ -884,20 +949,22 @@ def main() -> int:
         "systems": ja_guide.get("systems", []),
         "rivers": rivers_meta,
         "nodes": all_nodes,
-        "landmarks": landmarks,
+        "landmarks": [],
+        "landmarks_external": "js/shuijingzhu_atlas_landmarks.js",
+        "texts_dir": "js/texts",
+        "text_chunk_ids": sorted(texts_by_sys.keys()),
         "confluences": confluences,
         "glossary": glossary,
         "top_citations": top_citations,
         "citation_catalog": citation_catalog,
     }
     (JS_DIR / "shuijingzhu_atlas_data.js").write_text(
-        "window.SHUIJINGZHU_DATA = " + json.dumps(atlas_data, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        "window.SHUIJINGZHU_DATA=" + json.dumps(atlas_data, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8",
     )
-    (JS_DIR / "shuijingzhu_atlas_texts.js").write_text(
-        "window.SHUIJINGZHU_TEXTS = " + json.dumps(texts_bundle, ensure_ascii=False, separators=(",", ":")) + ";\n",
-        encoding="utf-8",
-    )
+    legacy_texts_js = JS_DIR / "shuijingzhu_atlas_texts.js"
+    if legacy_texts_js.exists():
+        legacy_texts_js.unlink()
 
     print("=== Full 40-Volume Build & Accuracy Report ===")
     print(f"Volumes / Rivers     : {report['total_volumes']} / {report['total_rivers']}")

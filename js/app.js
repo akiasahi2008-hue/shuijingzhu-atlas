@@ -100,6 +100,16 @@
       this.traceIndex = 0;
       this.traceTimer = null;
 
+      this.ASSET_VER = '20261220';
+      this._scriptPromises = new Map();
+      this._loadedTextSys = new Set();
+      this._allTextsLoaded = false;
+      this._landmarksLoaded = Boolean(this.data.landmarks && this.data.landmarks.length);
+      this._landmarksLoading = false;
+      this.landmarkById = new Map();
+      this._wheelRenderTimer = null;
+      this._searchLoadTimer = null;
+
       this.sysById = new Map();
       this.nodeById = new Map();
       this.riverById = new Map();
@@ -132,6 +142,7 @@
         const [sx, sy] = this.projector.toScreen(lm.coord[0], lm.coord[1]);
         lm._sx = sx;
         lm._sy = sy;
+        this.landmarkById.set(lm.id, lm);
       }
       for (const g of this.data.glossary) {
         this.glossaryByTerm.set(g.term, g);
@@ -200,13 +211,139 @@
       this.chkNodeLabels = document.getElementById('chk-node-labels');
     }
 
+    _withVer(url) {
+      return window.location.protocol === 'file:' ? url : `${url}?v=${this.ASSET_VER}`;
+    }
+
+    _loadScript(url) {
+      if (this._scriptPromises.has(url)) return this._scriptPromises.get(url);
+      const p = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = this._withVer(url);
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => {
+          this._scriptPromises.delete(url);
+          reject(new Error(`Failed to load script: ${url}`));
+        };
+        document.head.appendChild(s);
+      });
+      this._scriptPromises.set(url, p);
+      return p;
+    }
+
+    _ensureTextChunk(sysId) {
+      if (!sysId || this._loadedTextSys.has(sysId)) return Promise.resolve();
+      const dir = this.data.texts_dir || 'js/texts';
+      return this._loadScript(`${dir}/${sysId}.js`).then(() => {
+        const chunk = (window.__SJZ_TEXT_CHUNKS && window.__SJZ_TEXT_CHUNKS[sysId]) || null;
+        if (chunk) Object.assign(this.texts, chunk);
+        this._loadedTextSys.add(sysId);
+      });
+    }
+
+    _ensureAllTextChunks() {
+      if (this._allTextsLoaded) return Promise.resolve();
+      const ids = this.data.text_chunk_ids || [];
+      if (!ids.length) {
+        this._allTextsLoaded = true;
+        return Promise.resolve();
+      }
+      return Promise.all(ids.map((id) => this._ensureTextChunk(id))).then(() => {
+        this._allTextsLoaded = true;
+      });
+    }
+
+    _hydrateLandmarks() {
+      const rows = window.__SJZ_LANDMARKS || [];
+      const cats = window.__SJZ_LANDMARKS_CATS || ['支流', '故城', '山岳', '関津', '祠廟・陵墓'];
+      const methods = window.__SJZ_LANDMARKS_METHODS || ['interpolated', 'yangtu', 'exact', 'ref_geo'];
+      const hydrated = new Array(rows.length);
+      this.landmarkById.clear();
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const passageId = row[3];
+        const node = this.nodeById.get(passageId);
+        const lng = row[4];
+        const lat = row[5];
+        const [sx, sy] = this.projector.toScreen(lng, lat);
+        const method = typeof row[6] === 'number' ? (methods[row[6]] || 'interpolated') : row[6];
+        const lm = {
+          id: row[0],
+          name: row[1],
+          cat: typeof row[2] === 'number' ? (cats[row[2]] || String(row[2])) : row[2],
+          vol: node ? node.vol : null,
+          river_id: node ? node.river_id : '',
+          river_name: node ? node.river_name : '',
+          passage_id: passageId,
+          passage_label: node ? node.label : '',
+          coord: [lng, lat],
+          coord_method: method,
+          snippet: row[7] || '',
+          _sx: sx,
+          _sy: sy,
+        };
+        if (method === 'yangtu' && row.length >= 13) {
+          lm.yangtu_label = row[8];
+          lm.yangtu_level = row[9];
+          lm.yangtu_d_km = row[10];
+          lm.yangtu_same_vol = Boolean(row[11]);
+          lm.yangtu_water_match = row[12];
+        }
+        hydrated[i] = lm;
+        this.landmarkById.set(lm.id, lm);
+      }
+      this.data.landmarks = hydrated;
+      this._landmarksLoaded = true;
+      this._landmarksLoading = false;
+    }
+
+    _ensureLandmarks() {
+      if (this._landmarksLoaded) return Promise.resolve();
+      if (this._landmarksLoading) return this._scriptPromises.get(this.data.landmarks_external || 'js/shuijingzhu_atlas_landmarks.js') || Promise.resolve();
+      this._landmarksLoading = true;
+      const url = this.data.landmarks_external || 'js/shuijingzhu_atlas_landmarks.js';
+      return this._loadScript(url)
+        .then(() => {
+          this._hydrateLandmarks();
+          this.renderMap();
+        })
+        .catch(() => {
+          this._landmarksLoading = false;
+        });
+    }
+
+    _scheduleRenderMap(delay = 60) {
+      if (this._wheelRenderTimer) clearTimeout(this._wheelRenderTimer);
+      this._wheelRenderTimer = setTimeout(() => {
+        this._wheelRenderTimer = null;
+        this.renderMap();
+      }, delay);
+    }
+
+    _triggerSearchTextLoad() {
+      const q = this.searchQuery.trim();
+      if (!q || this._allTextsLoaded) return;
+      if (this._searchLoadTimer) clearTimeout(this._searchLoadTimer);
+      this._searchLoadTimer = setTimeout(() => {
+        this._searchLoadTimer = null;
+        if (!this.searchQuery.trim() || this._allTextsLoaded) return;
+        this._ensureAllTextChunks().then(() => {
+          if (this.searchQuery.trim()) {
+            this._renderSidebar();
+            this.renderMap();
+          }
+        }).catch(() => {});
+      }, 150);
+    }
+
     _applyTerrainStyle(style) {
       const mode = style === 'mono' ? 'mono' : 'color';
       if (this.selTerrainStyle) this.selTerrainStyle.value = mode;
       if (this.terrainImg) {
         this.terrainImg.setAttribute(
           'href',
-          mode === 'mono' ? 'assets/terrain_relief.webp' : 'assets/terrain_relief_color.webp'
+          this._withVer(mode === 'mono' ? 'assets/terrain_relief.webp' : 'assets/terrain_relief_color.webp')
         );
       }
       if (this.grpTerrain) this.grpTerrain.classList.toggle('is-terrain-color', mode === 'color');
@@ -402,7 +539,7 @@
       this.sysSpan.textContent = q ? `${filtered.length} 件一致` : sys.vols;
       this.sysCourse.textContent = sys.course_overview_ja || '';
       this.sysSummary.textContent = q
-        ? `収録全${this.data.nodes.length}条（經文・酈道元注・現代地名・引用典籍）から「${q}」を含む条項を抽出しています。`
+        ? `収録全${this.data.nodes.length}条（經文・酈道元注・現代地名・引用典籍）から「${q}」を含む条項を抽出しています。${this._allTextsLoaded ? '' : '（注文全文を読み込み中…）'}`
         : sys.summary_ja;
       this.sysNote.textContent = q ? '' : sys.historical_note_ja || '';
 
@@ -432,9 +569,7 @@
           citCounts.set(c, (citCounts.get(c) || 0) + 1);
         }
       }
-      const lmsCount = this.data.landmarks.filter((lm) =>
-        filtered.some((n) => n.id === lm.passage_id)
-      ).length;
+      const lmsCount = filtered.reduce((acc, n) => acc + (n.lm_count || 0), 0);
 
       this.sysStats.innerHTML = `
         <div class="stat-grid-box">
@@ -593,11 +728,19 @@
       let lmHtml = '';
       const lmLabelQueue = [];
       const autoShowLm = this.displayMode === 'landmarks' || (this.chkLandmarks.checked && this.camera.k >= 2.2);
-      if (autoShowLm) {
+      if (autoShowLm && !this._landmarksLoaded) {
+        this._ensureLandmarks();
+      } else if (autoShowLm) {
+        const pad = 25 / Math.max(0.5, this.camera.k);
+        const vMinX = -this.camera.x / this.camera.k - pad;
+        const vMaxX = (1000 - this.camera.x) / this.camera.k + pad;
+        const vMinY = -this.camera.y / this.camera.k - pad;
+        const vMaxY = (700 - this.camera.y) / this.camera.k + pad;
         const showInterpLabels =
           (this.displayMode === 'landmarks' && this.camera.k >= 4.2) ||
           (this.chkLandmarks.checked && this.camera.k >= 12);
         for (const lm of this.data.landmarks) {
+          if (lm._sx < vMinX || lm._sx > vMaxX || lm._sy < vMinY || lm._sy > vMaxY) continue;
           if (this.activeLmCat !== 'ALL' && lm.cat !== this.activeLmCat) continue;
           if (!activeIds.has(lm.passage_id) && this.activeSysId !== 'ALL') continue;
           const color = LM_CAT_COLORS[lm.cat] || '#5d554c';
@@ -748,7 +891,10 @@
           .join('')}</div>`,
         `<div style="display:flex;align-items:center;gap:6px;font-size:10px;margin-top:2px;flex-wrap:wrap;"><span style="width:6px;height:6px;border:1.5px solid #9e3d2b;background:#fdf2ec;transform:rotate(45deg);display:inline-block;"></span>禹貢地点 / <span style="width:6px;height:6px;border-radius:50%;background:#1f5f8b;display:inline-block;"></span>確定 / <span style="width:6px;height:6px;border-radius:50%;background:#6d9bc0;display:inline-block;"></span>『水経注図』地名 / <span style="width:6px;height:6px;border-radius:50%;border:1px dashed #9e3d2b;background:#fff;display:inline-block;"></span>補間</div>`,
       ];
-      this.mapKey.innerHTML = rows.join('');
+      const lmStatusNote = this._landmarksLoading
+        ? '<div style="font-size:10px;color:#1f5f8b;margin-top:2px;">沿線スポットを読み込み中…</div>'
+        : '';
+      this.mapKey.innerHTML = rows.join('') + lmStatusNote;
     }
 
     _computeInvK() {
@@ -877,6 +1023,7 @@
       if (!n) return;
       this.selectedNodeId = nodeId;
       this.selectedLm = null;
+      const needsTextLoad = Boolean(n.has_zhu && !this.texts[nodeId]);
       const txt = this.texts[nodeId] || {};
       const river = this.riverById.get(n.river_id);
       const rNodes = river ? river.node_ids : [];
@@ -938,7 +1085,9 @@
         : '';
 
       const zhuBtnLabel = hiBook ? `原文を読む（《${hiBook}》）` : '原文を読む';
-      const zhuSectionHtml = txt.zhu
+      const zhuSectionHtml = needsTextLoad
+        ? `<div style="font-size:12px;color:var(--text-secondary);padding:10px 0;">酈道元注・現代日本語訳を読み込み中…</div>${relatedHtml}`
+        : txt.zhu
         ? `
           <div id="zhu-pane-ja">${zhuJaHtml}</div>
           <div id="zhu-orig-wrap" class="orig-reveal-wrap is-hidden">
@@ -1008,10 +1157,17 @@
       for (const el of this.passageList.querySelectorAll('.passage-list-item')) {
         el.classList.toggle('is-selected', el.dataset.nodeId === nodeId);
       }
+      if (needsTextLoad) {
+        this._ensureTextChunk(n.sys_id).then(() => {
+          if (this.selectedNodeId === nodeId && !this.card.classList.contains('is-hidden')) {
+            this.openNodeCard(nodeId, false);
+          }
+        }).catch(() => {});
+      }
     }
 
     openLandmarkCard(lmId) {
-      const lm = this.data.landmarks.find((x) => x.id === lmId);
+      const lm = this.landmarkById.get(lmId);
       if (!lm) return;
       this.selectedLm = lm;
       const badge =
@@ -1203,7 +1359,7 @@ python scripts/03_build_geo_and_bundle.py</pre>
           this.camera.y = my - (my - this.camera.y) * ratio;
           this.camera.k = nk;
           this._applyCamera();
-          this.renderMap();
+          this._scheduleRenderMap(60);
         },
         { passive: false }
       );
@@ -1252,7 +1408,7 @@ python scripts/03_build_geo_and_bundle.py</pre>
           const n = this.nodeById.get(nodeEl.dataset.nodeId);
           if (n) html = `<strong>${escHtml(n.label)}</strong><br><span style="opacity:0.85;font-size:11px;">巻${n.vol}・${escHtml(n.river_name)}：${escHtml(n.jing_ja || n.jing)}</span>`;
         } else if (lmEl) {
-          const lm = this.data.landmarks.find((x) => x.id === lmEl.dataset.lmId);
+          const lm = this.landmarkById.get(lmEl.dataset.lmId);
           if (lm) html = `<strong>${escHtml(lm.name)}</strong>（${escHtml(lm.cat)}）<br><span style="opacity:0.8;font-size:11px;">${lm.coord_method === 'exact' ? '確定座標' : lm.coord_method === 'ref_geo' ? 'CHGIS突合' : lm.coord_method === 'yangtu' ? `『水経注図』地名座標（${escHtml(lm.yangtu_label || '')}）` : '流路線形補間'}</span>`;
         } else if (confEl) {
           const c = this.data.confluences.find((x) => x.id === confEl.dataset.confId);
@@ -1348,6 +1504,7 @@ python scripts/03_build_geo_and_bundle.py</pre>
         this.btnClearSearch.classList.toggle('is-hidden', !this.searchQuery);
         this._renderSidebar();
         this.renderMap();
+        this._triggerSearchTextLoad();
       });
       this.btnClearSearch.addEventListener('click', () => {
         this.searchQuery = '';
@@ -1364,6 +1521,7 @@ python scripts/03_build_geo_and_bundle.py</pre>
         this.btnClearSearch.classList.remove('is-hidden');
         this._renderSidebar();
         this.renderMap();
+        this._triggerSearchTextLoad();
       });
       this.passageList.addEventListener('click', (e) => {
         const more = e.target.closest('#act-load-more');
@@ -1534,7 +1692,12 @@ python scripts/03_build_geo_and_bundle.py</pre>
     }
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
+  const boot = () => {
     window.__SHUIJINGZHU_APP = new ShuijingzhuAtlasApp();
-  });
+  };
+  if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();

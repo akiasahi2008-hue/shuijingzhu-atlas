@@ -44,7 +44,7 @@ RAD_TO_DEG = 180.0 / math.pi
 
 # index.html の <image id="terrain-relief-img"> の矩形（SVG座標）
 IMG_X, IMG_Y, IMG_W, IMG_H = -80.0, -40.0, 1160.0, 780.0
-OUT_W, OUT_H = 4640, 3120
+OUT_W, OUT_H = 2320, 1560
 
 # 配色（プレビューで選定: 低地=くすんだ緑、高原=ベージュ、山地=茶、海=水色グレー）
 STYLE = dict(
@@ -170,7 +170,7 @@ def main() -> int:
     arr = warp_to_svg_rect(tif)
     out = style_image(arr)
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    out.save(OUT_PATH, "WEBP", quality=86, method=6)
+    out.save(OUT_PATH, "WEBP", quality=76, method=6)
     print(f"wrote {OUT_PATH} ({OUT_PATH.stat().st_size:,} bytes)")
     return 0
 

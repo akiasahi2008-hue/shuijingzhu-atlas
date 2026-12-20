@@ -9,9 +9,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/shuijingzhu.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="css/style.css?v=20261220" />
+  <link rel="stylesheet" href="css/shuijingzhu.css?v=20261220" />
 </head>
 <body>
   <div id="atlas-shell">
@@ -104,7 +105,7 @@
             <rect id="ocean-bg" x="-2000" y="-2000" width="6000" height="6000" />
             <g id="camera-rig">
               <g id="grp-terrain">
-                <image id="terrain-relief-img" href="assets/terrain_relief_color.webp" x="-80" y="-40" width="1160" height="780" preserveAspectRatio="none" />
+                <image id="terrain-relief-img" href="assets/terrain_relief_color.webp?v=20261220" x="-80" y="-40" width="1160" height="780" preserveAspectRatio="none" />
                 <rect x="-80" y="-40" width="1160" height="780" fill="url(#terrain-fade-h)" />
                 <rect x="-80" y="-40" width="1160" height="780" fill="url(#terrain-fade-v)" />
               </g>
@@ -262,9 +263,8 @@
     </div>
   </div>
 
-  <script src="js/china_geo_data.js"></script>
-  <script src="js/shuijingzhu_atlas_data.js"></script>
-  <script src="js/shuijingzhu_atlas_texts.js"></script>
-  <script src="js/app.js"></script>
+  <script defer src="js/china_geo_data.js?v=20261220"></script>
+  <script defer src="js/shuijingzhu_atlas_data.js?v=20261220"></script>
+  <script defer src="js/app.js?v=20261220"></script>
 </body>
 </html>
