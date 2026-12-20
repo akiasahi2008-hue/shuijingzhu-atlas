@@ -1,0 +1,4743 @@
+{
+  "meta": {
+    "datum": "WGS84",
+    "reference": "譚其驤『中国歴史地図集』（漢・三国・晋・北魏）準拠",
+    "note": "全經文242条（19巻・24川：河・汾系・濟・洛系・渭・沔系・淮・江）および主要注文スポットの確定座標辞書。landmark_anchor_overrides は河川IDごとに同名異所の地名を上書きする（landmark_anchors は既定値）。"
+  },
+  "passage_anchors": {
+    "v01_01": {
+      "label": "崑崙墟（概念起点）",
+      "coord": [
+        78.6,
+        36.1
+      ],
+      "modern_loc": "カラコルム・西崑崙山脈（概念比定地）",
+      "segment_type": "myth_subterranean",
+      "precision": "mythic"
+    },
+    "v01_02": {
+      "label": "崑崙墟（嵩高五万里）",
+      "coord": [
+        79.1,
+        36.18
+      ],
+      "modern_loc": "西崑崙（天下の中央とされる神話的座標）",
+      "segment_type": "myth_subterranean",
+      "precision": "mythic"
+    },
+    "v01_03": {
+      "label": "崑崙墟（高萬一千里）",
+      "coord": [
+        79.6,
+        36.25
+      ],
+      "modern_loc": "西崑崙（高度記載・神話的座標）",
+      "segment_type": "myth_subterranean",
+      "precision": "mythic"
+    },
+    "v01_04": {
+      "label": "河水總題",
+      "coord": [
+        80.1,
+        36.32
+      ],
+      "modern_loc": "河水総説（神話的起点）",
+      "segment_type": "myth_subterranean",
+      "precision": "mythic"
+    },
+    "v01_05": {
+      "label": "崑崙東北陬",
+      "coord": [
+        81.2,
+        36.65
+      ],
+      "modern_loc": "崑崙東北隅（概念流路）",
+      "segment_type": "myth_subterranean",
+      "precision": "mythic"
+    },
+    "v01_06": {
+      "label": "東南流入渤海（重源前）",
+      "coord": [
+        86.8,
+        38.4
+      ],
+      "modern_loc": "西域南縁・古代観念上の「渤海（蒲昌海）」方面",
+      "segment_type": "myth_subterranean",
+      "precision": "mythic"
+    },
+    "v01_07": {
+      "label": "海外・積石山石門",
+      "coord": [
+        99.65,
+        35.12
+      ],
+      "modern_loc": "青海省果洛・阿尼瑪卿山（大積石山比定地）",
+      "segment_type": "myth_subterranean",
+      "precision": "anchor"
+    },
+    "v02_01": {
+      "label": "蔥嶺河（北源）",
+      "coord": [
+        75.25,
+        37.85
+      ],
+      "modern_loc": "パミール高原（タシュクルガン付近・蔥嶺）",
+      "segment_type": "myth_subterranean",
+      "precision": "anchor"
+    },
+    "v02_02": {
+      "label": "于闐南山・蒲昌海",
+      "coord": [
+        90.48,
+        40.08
+      ],
+      "modern_loc": "新疆ウイグル自治区ロプノール（蒲昌海）",
+      "segment_type": "myth_subterranean",
+      "precision": "anchor"
+    },
+    "v02_03": {
+      "label": "敦煌・酒泉・張掖郡南",
+      "coord": [
+        98.6,
+        38.05
+      ],
+      "modern_loc": "甘粛省河西回廊南縁・祁連山脈〜青海北部",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v02_04": {
+      "label": "隴西河關縣北（洮水合流）",
+      "coord": [
+        102.62,
+        35.86
+      ],
+      "modern_loc": "甘粛省臨夏・青海省民和/積石山県（河関故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v02_05": {
+      "label": "金城允吾縣北",
+      "coord": [
+        103.32,
+        36.12
+      ],
+      "modern_loc": "甘粛省蘭州市紅古区・永靖県（允吾故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v02_06": {
+      "label": "榆中縣北",
+      "coord": [
+        104.11,
+        35.94
+      ],
+      "modern_loc": "甘粛省蘭州市榆中県付近",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v02_07": {
+      "label": "天水北界",
+      "coord": [
+        104.46,
+        36.28
+      ],
+      "modern_loc": "甘粛省白銀市靖遠県南・苑川水付近",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v02_08": {
+      "label": "武威媼圍縣東",
+      "coord": [
+        104.64,
+        36.6
+      ],
+      "modern_loc": "甘粛省白銀市景泰県南・靖遠西",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v02_09": {
+      "label": "天水勇士縣北",
+      "coord": [
+        104.83,
+        36.82
+      ],
+      "modern_loc": "甘粛省白銀市靖遠県北付近",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v02_10": {
+      "label": "安定北界麥田山",
+      "coord": [
+        105.02,
+        37.16
+      ],
+      "modern_loc": "甘粛省靖遠県北東・寧夏中衛南（麥田山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_01": {
+      "label": "北地富平縣西",
+      "coord": [
+        106.06,
+        37.98
+      ],
+      "modern_loc": "寧夏回族自治区呉忠市南西（上河峡・青山峡）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_02": {
+      "label": "朔方臨戎縣西",
+      "coord": [
+        106.95,
+        40.5
+      ],
+      "modern_loc": "内モンゴル自治区巴彦淖爾市磴口県北",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_03": {
+      "label": "臨戎縣北・屈東（北河）",
+      "coord": [
+        107.38,
+        40.96
+      ],
+      "modern_loc": "内モンゴル自治区杭錦後旗・高闕南",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_04": {
+      "label": "河目縣西",
+      "coord": [
+        108.45,
+        40.86
+      ],
+      "modern_loc": "内モンゴル自治区烏拉特前旗西（陽山南）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_05": {
+      "label": "五原西安陽縣南",
+      "coord": [
+        108.96,
+        40.76
+      ],
+      "modern_loc": "内モンゴル自治区烏拉特前旗付近",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_06": {
+      "label": "九原縣南",
+      "coord": [
+        109.76,
+        40.61
+      ],
+      "modern_loc": "内モンゴル自治区包頭市九原区西",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_07": {
+      "label": "臨沃縣南",
+      "coord": [
+        110.5,
+        40.48
+      ],
+      "modern_loc": "内モンゴル自治区土默特右旗南",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_08": {
+      "label": "雲中楨陵・沙南・沙陵縣",
+      "coord": [
+        111.16,
+        40.22
+      ],
+      "modern_loc": "内モンゴル自治区呼和浩特市托克托県（十二連城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_09": {
+      "label": "赤城・定襄桐過縣西",
+      "coord": [
+        111.07,
+        40.11
+      ],
+      "modern_loc": "山西省忻州市偏関県・内モンゴル清水河（古・赤城、定襄郡桐過県西）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_10": {
+      "label": "西河圁陽縣東",
+      "coord": [
+        110.78,
+        38.72
+      ],
+      "modern_loc": "陝西省楡林市神木県南（圁水合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_11": {
+      "label": "離石縣西",
+      "coord": [
+        110.72,
+        37.5
+      ],
+      "modern_loc": "山西省呂梁市離石区西・柳林軍渡",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_12": {
+      "label": "中陽縣西",
+      "coord": [
+        110.75,
+        37.26
+      ],
+      "modern_loc": "山西省呂梁市中陽県西（河水東岸）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_13": {
+      "label": "土軍縣西",
+      "coord": [
+        110.62,
+        36.98
+      ],
+      "modern_loc": "山西省呂梁市石楼県西（吐京郡治）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v03_14": {
+      "label": "上郡高奴縣東",
+      "coord": [
+        110.44,
+        36.56
+      ],
+      "modern_loc": "陝西省延安市延長県東・黄河西岸",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_01": {
+      "label": "河東北屈縣西",
+      "coord": [
+        110.46,
+        36.12
+      ],
+      "modern_loc": "山西省臨汾市吉県（壺口瀑布付近）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_02": {
+      "label": "皮氏縣西",
+      "coord": [
+        110.56,
+        35.72
+      ],
+      "modern_loc": "山西省運城市河津市西",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_03": {
+      "label": "龍門口（汾水合流）",
+      "coord": [
+        110.58,
+        35.62
+      ],
+      "modern_loc": "山西省河津市・陝西省韓城市（禹門口・龍門）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_04": {
+      "label": "汾陰縣西",
+      "coord": [
+        110.42,
+        35.34
+      ],
+      "modern_loc": "山西省運城市万栄県西（后土祠・汾陰脽）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_05": {
+      "label": "蒲坂縣西",
+      "coord": [
+        110.28,
+        34.86
+      ],
+      "modern_loc": "山西省運城市永済市蒲州鎮",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_06": {
+      "label": "華陰潼關（渭水合流）",
+      "coord": [
+        110.3,
+        34.61
+      ],
+      "modern_loc": "陝西省渭南市潼関県（渭水合流・黄河大曲）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_07": {
+      "label": "河北縣南",
+      "coord": [
+        110.69,
+        34.69
+      ],
+      "modern_loc": "山西省運城市芮城県南（古魏国）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_08": {
+      "label": "陝縣北",
+      "coord": [
+        111.12,
+        34.78
+      ],
+      "modern_loc": "河南省三門峡市陝州区",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_09": {
+      "label": "大陽縣南",
+      "coord": [
+        111.21,
+        34.83
+      ],
+      "modern_loc": "山西省運城市平陸県（茅津付近）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_10": {
+      "label": "砥柱間",
+      "coord": [
+        111.38,
+        34.84
+      ],
+      "modern_loc": "河南省三門峡市（三門峡・砥柱山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_11": {
+      "label": "平陰縣北（清水合流）",
+      "coord": [
+        112.18,
+        34.88
+      ],
+      "modern_loc": "河南省洛陽市孟津区北",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v04_12": {
+      "label": "鄧（洛陽西北）",
+      "coord": [
+        112.46,
+        34.88
+      ],
+      "modern_loc": "河南省洛陽市孟津区北東・故鄧郷",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_01": {
+      "label": "平縣北（湛水合流）",
+      "coord": [
+        112.66,
+        34.87
+      ],
+      "modern_loc": "河南省洛陽市孟津区東（河陽故城対岸）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_02": {
+      "label": "鞏縣北（五社津）",
+      "coord": [
+        112.97,
+        34.85
+      ],
+      "modern_loc": "河南省鄭州市鞏義市北",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_03": {
+      "label": "洛口（洛水合流）",
+      "coord": [
+        113.06,
+        34.85
+      ],
+      "modern_loc": "河南省鄭州市鞏義市北東（洛汭・洛口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_04": {
+      "label": "成臯縣北（濟水合流）",
+      "coord": [
+        113.21,
+        34.85
+      ],
+      "modern_loc": "河南省鄭州市滎陽市汜水鎮（虎牢・成臯）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_05": {
+      "label": "滎陽縣北（蒗蕩渠分岐）",
+      "coord": [
+        113.52,
+        34.92
+      ],
+      "modern_loc": "河南省鄭州市滎陽市古滎鎮（鴻溝・汴渠口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_06": {
+      "label": "武德縣東（沁水合流）",
+      "coord": [
+        113.68,
+        35.06
+      ],
+      "modern_loc": "河南省焦作市武陟県東（沁水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_07": {
+      "label": "黎陽縣南",
+      "coord": [
+        114.55,
+        35.68
+      ],
+      "modern_loc": "河南省鶴壁市浚県（黎陽・大伾山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_08": {
+      "label": "衛縣南・濮陽縣北（瓠子河分岐）",
+      "coord": [
+        115.02,
+        35.72
+      ],
+      "modern_loc": "河南省濮陽市南・滑県東（王景故道）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_09": {
+      "label": "東阿縣北",
+      "coord": [
+        115.96,
+        36.16
+      ],
+      "modern_loc": "山東省聊城市陽穀県東阿鎮（倉亭津）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_10": {
+      "label": "茌平縣西（碻磝津）",
+      "coord": [
+        116.18,
+        36.42
+      ],
+      "modern_loc": "山東省聊城市茌平区西（碻磝城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_11": {
+      "label": "高唐縣東",
+      "coord": [
+        116.38,
+        36.82
+      ],
+      "modern_loc": "山東省聊城市高唐県東（漯水合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_12": {
+      "label": "楊虛縣東（商河分岐）",
+      "coord": [
+        116.65,
+        37.02
+      ],
+      "modern_loc": "山東省徳州市禹城市・平原県南",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_13": {
+      "label": "漯陰縣北",
+      "coord": [
+        116.82,
+        37.24
+      ],
+      "modern_loc": "山東省済南市臨邑県西",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v05_14": {
+      "label": "利縣・甲下邑・入于海",
+      "coord": [
+        118.25,
+        37.72
+      ],
+      "modern_loc": "山東省東営市利津県北東（渤海入海口・北魏故道）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_luo_01": {
+      "label": "上洛縣讙舉山（洛水源）",
+      "coord": [
+        109.85,
+        34.05
+      ],
+      "modern_loc": "陝西省商洛市洛南県西（冢嶺山・讙舉山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_luo_02": {
+      "label": "盧氏縣南",
+      "coord": [
+        111.05,
+        34.05
+      ],
+      "modern_loc": "河南省三門峡市盧氏県（熊耳山北麓）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_luo_03": {
+      "label": "蠡城邑南",
+      "coord": [
+        111.42,
+        34.28
+      ],
+      "modern_loc": "河南省洛陽市洛寧県西（金門塢付近）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_luo_04": {
+      "label": "陽市邑・于父邑南",
+      "coord": [
+        111.72,
+        34.42
+      ],
+      "modern_loc": "河南省洛陽市洛寧県東・宜陽西",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_luo_05": {
+      "label": "宜陽縣南",
+      "coord": [
+        111.98,
+        34.5
+      ],
+      "modern_loc": "河南省洛陽市宜陽県韓城鎮（故宜陽城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_luo_06": {
+      "label": "散關南（九曲）",
+      "coord": [
+        112.22,
+        34.58
+      ],
+      "modern_loc": "河南省洛陽市宜陽県東（九曲・新安南）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_luo_07": {
+      "label": "河南縣南（王城）",
+      "coord": [
+        112.4,
+        34.65
+      ],
+      "modern_loc": "河南省洛陽市西工区・王城公園南",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_luo_08": {
+      "label": "洛陽縣南（伊水合流）",
+      "coord": [
+        112.59,
+        34.67
+      ],
+      "modern_loc": "河南省洛陽市老城区東・漢魏洛陽故城南",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_luo_09": {
+      "label": "偃師縣南",
+      "coord": [
+        112.79,
+        34.72
+      ],
+      "modern_loc": "河南省洛陽市偃師区南",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_luo_10": {
+      "label": "鞏縣東・入于河（洛口）",
+      "coord": [
+        113.06,
+        34.85
+      ],
+      "modern_loc": "河南省鄭州市鞏義市北東（洛汭・洛口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_yi_01": {
+      "label": "魯陽縣西蔓渠山（伊水源）",
+      "coord": [
+        111.58,
+        33.78
+      ],
+      "modern_loc": "河南省洛陽市欒川県（熊耳山南麓・蔓渠山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_yi_02": {
+      "label": "郭落山",
+      "coord": [
+        111.88,
+        34.02
+      ],
+      "modern_loc": "河南省洛陽市嵩県西（郭落山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_yi_03": {
+      "label": "陸渾縣南",
+      "coord": [
+        112.16,
+        34.18
+      ],
+      "modern_loc": "河南省洛陽市嵩県東北（陸渾故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_yi_04": {
+      "label": "新城縣南",
+      "coord": [
+        112.35,
+        34.36
+      ],
+      "modern_loc": "河南省洛陽市伊川県西南（新城故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_yi_05": {
+      "label": "伊闕中（龍門石窟）",
+      "coord": [
+        112.47,
+        34.55
+      ],
+      "modern_loc": "河南省洛陽市洛龍区・龍門石窟（伊闕）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_yi_06": {
+      "label": "洛陽縣南・北入於洛",
+      "coord": [
+        112.66,
+        34.69
+      ],
+      "modern_loc": "河南省洛陽市偃師区西（伊洛合流点）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_chan_01": {
+      "label": "河南穀城縣北山（瀍水源）",
+      "coord": [
+        112.36,
+        34.78
+      ],
+      "modern_loc": "河南省洛陽市孟津区西（穀城北・梓澤）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_chan_02": {
+      "label": "千金渠合",
+      "coord": [
+        112.45,
+        34.71
+      ],
+      "modern_loc": "河南省洛陽市老城区（王城東・千金渠）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_chan_03": {
+      "label": "洛陽・偃師・東入于洛",
+      "coord": [
+        112.62,
+        34.68
+      ],
+      "modern_loc": "河南省洛陽市偃師区西（漢魏洛陽城東で洛水へ）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_jian_01": {
+      "label": "新安縣南白石山（澗水源）",
+      "coord": [
+        112.08,
+        34.66
+      ],
+      "modern_loc": "河南省洛陽市新安県南（白石山・廣陽山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v15_jian_02": {
+      "label": "東南入于洛",
+      "coord": [
+        112.37,
+        34.65
+      ],
+      "modern_loc": "河南省洛陽市澗西区（王城西で洛水へ）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_01": {
+      "label": "汾陽縣北管涔山（汾水源）",
+      "coord": [
+        112.18,
+        38.89
+      ],
+      "modern_loc": "山西省忻州市寧武県（管涔山・汾源）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_02": {
+      "label": "晉陽縣東（晉水合流）",
+      "coord": [
+        112.5,
+        37.72
+      ],
+      "modern_loc": "山西省太原市晉源区（晉陽故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_03": {
+      "label": "洞過水合流口",
+      "coord": [
+        112.48,
+        37.6
+      ],
+      "modern_loc": "山西省太原市清徐県北東（洞過水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_04": {
+      "label": "大陵縣東",
+      "coord": [
+        112.16,
+        37.42
+      ],
+      "modern_loc": "山西省呂梁市文水県北東（大陵故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_05": {
+      "label": "平陶縣東（文水合流）",
+      "coord": [
+        112.13,
+        37.24
+      ],
+      "modern_loc": "山西省呂梁市文水県南（平陶故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_06": {
+      "label": "冠爵津",
+      "coord": [
+        111.98,
+        37.06
+      ],
+      "modern_loc": "山西省晉中市介休市西（冠爵津）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_07": {
+      "label": "永安縣西",
+      "coord": [
+        111.75,
+        36.57
+      ],
+      "modern_loc": "山西省臨汾市霍州市（永安故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_08": {
+      "label": "唐城東",
+      "coord": [
+        111.68,
+        36.44
+      ],
+      "modern_loc": "山西省臨汾市洪洞県北（唐城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_09": {
+      "label": "楊縣東",
+      "coord": [
+        111.64,
+        36.26
+      ],
+      "modern_loc": "山西省臨汾市洪洞県南東（楊故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_10": {
+      "label": "高梁邑西",
+      "coord": [
+        111.55,
+        36.14
+      ],
+      "modern_loc": "山西省臨汾市堯都区北東（高梁）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_11": {
+      "label": "平陽縣東",
+      "coord": [
+        111.51,
+        36.07
+      ],
+      "modern_loc": "山西省臨汾市堯都区（平陽故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_12": {
+      "label": "臨汾縣東",
+      "coord": [
+        111.42,
+        35.85
+      ],
+      "modern_loc": "山西省臨汾市襄汾県北東（臨汾故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_13": {
+      "label": "臨汾南・屈西",
+      "coord": [
+        111.35,
+        35.62
+      ],
+      "modern_loc": "山西省運城市新絳県（汾水西折点）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_14": {
+      "label": "長脩縣南",
+      "coord": [
+        111.02,
+        35.58
+      ],
+      "modern_loc": "山西省運城市稷山県（長脩故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_15": {
+      "label": "皮氏縣南",
+      "coord": [
+        110.72,
+        35.58
+      ],
+      "modern_loc": "山西省運城市河津市南（皮氏故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_fen_16": {
+      "label": "汾陰縣北・入河",
+      "coord": [
+        110.42,
+        35.34
+      ],
+      "modern_loc": "山西省運城市万栄県西（汾陰・河水合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_kuai_01": {
+      "label": "絳縣東澮交東高山（澮水源）",
+      "coord": [
+        111.88,
+        35.62
+      ],
+      "modern_loc": "山西省臨汾市翼城県東（澮源）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_kuai_02": {
+      "label": "絳縣南",
+      "coord": [
+        111.58,
+        35.64
+      ],
+      "modern_loc": "山西省臨汾市曲沃県南・翼城西",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_kuai_03": {
+      "label": "虒祁宮南",
+      "coord": [
+        111.42,
+        35.6
+      ],
+      "modern_loc": "山西省臨汾市侯馬市西（虒祁宮址）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_kuai_04": {
+      "label": "王澤・注汾水",
+      "coord": [
+        111.33,
+        35.61
+      ],
+      "modern_loc": "山西省運城市新絳県東（澮水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_su_01": {
+      "label": "聞喜縣東山黍葭谷（涑水源）",
+      "coord": [
+        111.58,
+        35.43
+      ],
+      "modern_loc": "山西省運城市絳県南（黍葭谷）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_su_02": {
+      "label": "周陽邑南",
+      "coord": [
+        111.36,
+        35.39
+      ],
+      "modern_loc": "山西省運城市聞喜県東（周陽）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_su_03": {
+      "label": "左邑縣南",
+      "coord": [
+        111.22,
+        35.35
+      ],
+      "modern_loc": "山西省運城市聞喜県（左邑故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_su_04": {
+      "label": "安邑縣西",
+      "coord": [
+        111.02,
+        35.12
+      ],
+      "modern_loc": "山西省運城市夏県・塩湖区（安邑故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_su_05": {
+      "label": "解縣東・張陽池",
+      "coord": [
+        110.75,
+        34.92
+      ],
+      "modern_loc": "山西省運城市臨猗県・永済市北東（張陽池・伍姓湖）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_wen_01": {
+      "label": "大陵文谷〜平陶入汾（文水）",
+      "coord": [
+        112.02,
+        37.36
+      ],
+      "modern_loc": "山西省呂梁市文水県・交城県（文水）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_yg_01": {
+      "label": "茲氏縣西羊頭山（原公水源）",
+      "coord": [
+        111.72,
+        37.28
+      ],
+      "modern_loc": "山西省呂梁市汾陽市西（羊頭山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_yg_02": {
+      "label": "原公水入汾",
+      "coord": [
+        112.08,
+        37.2
+      ],
+      "modern_loc": "山西省呂梁市汾陽市東・孝義（入汾点）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_dg_01": {
+      "label": "沾縣北山（洞過水源）",
+      "coord": [
+        113.38,
+        37.82
+      ],
+      "modern_loc": "山西省晉中市昔陽県・寿陽県（沾嶺）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_dg_02": {
+      "label": "榆次縣南〜晉陽南",
+      "coord": [
+        112.75,
+        37.67
+      ],
+      "modern_loc": "山西省晉中市榆次区南（洞過水）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_dg_03": {
+      "label": "洞過水入汾",
+      "coord": [
+        112.48,
+        37.6
+      ],
+      "modern_loc": "山西省太原市清徐県北東（入汾点）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_jin_01": {
+      "label": "晉陽懸甕山（晉水源）",
+      "coord": [
+        112.43,
+        37.71
+      ],
+      "modern_loc": "山西省太原市晉源区（晉祠・懸甕山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_jin_02": {
+      "label": "晉陽縣南・入汾",
+      "coord": [
+        112.5,
+        37.72
+      ],
+      "modern_loc": "山西省太原市晉源区（晉水入汾）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_zhan_01": {
+      "label": "河內軹縣西北山（湛水源）",
+      "coord": [
+        112.42,
+        35.12
+      ],
+      "modern_loc": "河南省済源市西（湛水源）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_zhan_02": {
+      "label": "軹縣北〜波縣北",
+      "coord": [
+        112.58,
+        35.07
+      ],
+      "modern_loc": "河南省済源市南東（波縣故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_zhan_03": {
+      "label": "毋辟邑南",
+      "coord": [
+        112.64,
+        34.98
+      ],
+      "modern_loc": "河南省焦作市孟州市西（毋辟邑）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v06_zhan_04": {
+      "label": "平縣東北・入河",
+      "coord": [
+        112.66,
+        34.87
+      ],
+      "modern_loc": "河南省洛陽市孟津区東（河水合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v07_01": {
+      "label": "河東垣縣東王屋山（沇水源）",
+      "coord": [
+        112.16,
+        35.18
+      ],
+      "modern_loc": "河南省済源市王屋山（濟源・沇水）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v07_02": {
+      "label": "溫縣西北（濟水）",
+      "coord": [
+        113.06,
+        34.96
+      ],
+      "modern_loc": "河南省焦作市溫県（古濟水）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v07_03": {
+      "label": "隤城西・鞏縣北入河",
+      "coord": [
+        113.02,
+        34.86
+      ],
+      "modern_loc": "河南省鄭州市鞏義市北東（河水合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v07_04": {
+      "label": "成臯・滎陽・滎澤北",
+      "coord": [
+        113.68,
+        34.95
+      ],
+      "modern_loc": "河南省鄭州市滎陽市〜原陽県（滎澤・南溢）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v07_05": {
+      "label": "陽武縣南",
+      "coord": [
+        113.94,
+        35.02
+      ],
+      "modern_loc": "河南省新郷市原陽県・陽武故城",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v07_06": {
+      "label": "封丘縣北",
+      "coord": [
+        114.42,
+        35.06
+      ],
+      "modern_loc": "河南省新郷市封丘県",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v07_07": {
+      "label": "平丘縣南",
+      "coord": [
+        114.7,
+        35.07
+      ],
+      "modern_loc": "河南省新郷市長垣市南西（平丘故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v07_08": {
+      "label": "濟陽縣北",
+      "coord": [
+        115.0,
+        35.02
+      ],
+      "modern_loc": "河南省開封市蘭考県北東（濟陽故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v07_09": {
+      "label": "冤朐・定陶縣南",
+      "coord": [
+        115.54,
+        35.08
+      ],
+      "modern_loc": "山東省菏沢市定陶区（定陶故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v07_10": {
+      "label": "定陶・屈東北流",
+      "coord": [
+        115.72,
+        35.22
+      ],
+      "modern_loc": "山東省菏沢市牡丹区東（陶丘北東）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_01": {
+      "label": "乘氏縣西（分流点）",
+      "coord": [
+        115.86,
+        35.33
+      ],
+      "modern_loc": "山東省菏沢市鉅野県西（乘氏故城・南北分岐）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_02": {
+      "label": "鉅野澤（北支）",
+      "coord": [
+        116.08,
+        35.58
+      ],
+      "modern_loc": "山東省菏沢市鉅野県北（古鉅野澤・梁山泊）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_03": {
+      "label": "壽張縣安民亭（汶水合流）",
+      "coord": [
+        116.16,
+        35.92
+      ],
+      "modern_loc": "山東省泰安市東平県西（安民亭・汶水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_04": {
+      "label": "須昌縣西",
+      "coord": [
+        116.22,
+        36.02
+      ],
+      "modern_loc": "山東省泰安市東平県西北（須昌故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_05": {
+      "label": "穀城縣西",
+      "coord": [
+        116.32,
+        36.26
+      ],
+      "modern_loc": "山東省済南市平陰県東阿鎮（穀城故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_06": {
+      "label": "臨邑縣東",
+      "coord": [
+        116.52,
+        36.44
+      ],
+      "modern_loc": "山東省済南市長清区・平陰北（臨邑故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_07": {
+      "label": "盧縣北",
+      "coord": [
+        116.68,
+        36.56
+      ],
+      "modern_loc": "山東省済南市長清区南西（盧故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_08": {
+      "label": "臺縣北",
+      "coord": [
+        117.2,
+        36.82
+      ],
+      "modern_loc": "山東省済南市歴城区東（臺故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_09": {
+      "label": "菅縣南",
+      "coord": [
+        117.42,
+        36.92
+      ],
+      "modern_loc": "山東省済南市章丘区北（菅故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_10": {
+      "label": "梁鄒縣北",
+      "coord": [
+        117.65,
+        37.05
+      ],
+      "modern_loc": "山東省浜州市鄒平市北（梁鄒故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_11": {
+      "label": "臨濟縣南",
+      "coord": [
+        117.85,
+        37.22
+      ],
+      "modern_loc": "山東省浜州市高青県付近（臨濟故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_12": {
+      "label": "利縣西",
+      "coord": [
+        118.08,
+        37.48
+      ],
+      "modern_loc": "山東省浜州市博興県〜東営市利津県",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_13": {
+      "label": "甲下邑・入河",
+      "coord": [
+        118.25,
+        37.72
+      ],
+      "modern_loc": "山東省東営市利津県北東（河水合流・渤海口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_14": {
+      "label": "乘氏縣南（南支・菏水）",
+      "coord": [
+        115.92,
+        35.22
+      ],
+      "modern_loc": "山東省菏沢市鉅野県南（南支起点）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_15": {
+      "label": "昌邑縣北",
+      "coord": [
+        116.12,
+        35.14
+      ],
+      "modern_loc": "山東省菏沢市巨野県〜済寧市金郷県西",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_16": {
+      "label": "金鄉縣南",
+      "coord": [
+        116.32,
+        35.06
+      ],
+      "modern_loc": "山東省済寧市金郷県",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_17": {
+      "label": "東緡縣北",
+      "coord": [
+        116.46,
+        35.04
+      ],
+      "modern_loc": "山東省済寧市金郷県東（東緡故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_18": {
+      "label": "方與縣北（菏水）",
+      "coord": [
+        116.64,
+        34.98
+      ],
+      "modern_loc": "山東省済寧市魚台県北（方與故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_19": {
+      "label": "湖陸縣南・入泗水",
+      "coord": [
+        116.76,
+        34.86
+      ],
+      "modern_loc": "山東省済寧市魚台県南東（微山湖西岸・泗水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_20": {
+      "label": "沛縣東北",
+      "coord": [
+        116.95,
+        34.74
+      ],
+      "modern_loc": "江蘇省徐州市沛県",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_21": {
+      "label": "留縣北",
+      "coord": [
+        117.12,
+        34.56
+      ],
+      "modern_loc": "江蘇省徐州市沛県南東（留城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_22": {
+      "label": "彭城縣北（獲水合流）",
+      "coord": [
+        117.2,
+        34.28
+      ],
+      "modern_loc": "江蘇省徐州市区（彭城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_23": {
+      "label": "徐縣北",
+      "coord": [
+        117.92,
+        33.25
+      ],
+      "modern_loc": "安徽省蚌埠市五河県・宿州市泗県南東（漢・臨淮郡徐県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v08_24": {
+      "label": "下邳睢陵縣南・入淮",
+      "coord": [
+        118.22,
+        33.62
+      ],
+      "modern_loc": "江蘇省宿遷市泗陽県・睢寧県（淮水合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v17_01": {
+      "label": "首陽縣鳥鼠山（渭水源）",
+      "coord": [
+        104.14,
+        35.1
+      ],
+      "modern_loc": "甘粛省定西市渭源県（鳥鼠同穴山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v17_02": {
+      "label": "襄武縣北",
+      "coord": [
+        104.64,
+        35.02
+      ],
+      "modern_loc": "甘粛省定西市隴西県（襄武故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v17_03": {
+      "label": "獂道縣南",
+      "coord": [
+        104.88,
+        34.88
+      ],
+      "modern_loc": "甘粛省天水市武山県西（獂道故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v17_04": {
+      "label": "冀縣北",
+      "coord": [
+        105.33,
+        34.76
+      ],
+      "modern_loc": "甘粛省天水市甘谷県（冀故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v17_05": {
+      "label": "上邽縣",
+      "coord": [
+        105.72,
+        34.58
+      ],
+      "modern_loc": "甘粛省天水市秦州区（上邽故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v17_06": {
+      "label": "陳倉縣西",
+      "coord": [
+        107.18,
+        34.36
+      ],
+      "modern_loc": "陝西省宝鶏市陳倉区（陳倉故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v18_01": {
+      "label": "武功縣北",
+      "coord": [
+        107.88,
+        34.26
+      ],
+      "modern_loc": "陝西省宝鶏市眉県・咸陽市武功県（武功故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v18_02": {
+      "label": "芒水合流口",
+      "coord": [
+        108.16,
+        34.25
+      ],
+      "modern_loc": "陝西省西安市周至県（芒水／黒水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v19_01": {
+      "label": "槐里縣南（澇水合流）",
+      "coord": [
+        108.48,
+        34.27
+      ],
+      "modern_loc": "陝西省咸陽市興平市南東（槐里故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v19_02": {
+      "label": "豐水合流口",
+      "coord": [
+        108.76,
+        34.32
+      ],
+      "modern_loc": "陝西省西安市鄠邑区北・長安区西（豐水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v19_03": {
+      "label": "長安縣北",
+      "coord": [
+        108.92,
+        34.38
+      ],
+      "modern_loc": "陝西省西安市未央区北（漢長安城・咸陽対岸）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v19_04": {
+      "label": "霸陵縣北（霸水合流）",
+      "coord": [
+        109.12,
+        34.42
+      ],
+      "modern_loc": "陝西省西安市灞橋区（霸陵・涇渭合流付近）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v19_05": {
+      "label": "鄭縣北",
+      "coord": [
+        109.76,
+        34.53
+      ],
+      "modern_loc": "陝西省渭南市華州区（鄭故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v19_06": {
+      "label": "華陰縣北",
+      "coord": [
+        110.08,
+        34.57
+      ],
+      "modern_loc": "陝西省渭南市華陰市北（華山北麓）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v19_07": {
+      "label": "潼關・東入於河",
+      "coord": [
+        110.3,
+        34.61
+      ],
+      "modern_loc": "陝西省渭南市潼関県（河水合流点）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v27_01": {
+      "label": "武都沮縣東狼谷（沔水源）",
+      "coord": [
+        106.25,
+        33.12
+      ],
+      "modern_loc": "陝西省漢中市寧強県北（沮水・漢水源）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v27_02": {
+      "label": "南鄭縣南（漢中）",
+      "coord": [
+        107.03,
+        33.04
+      ],
+      "modern_loc": "陝西省漢中市漢台区（南鄭故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v27_03": {
+      "label": "成固・魏興安陽（涔水合流）",
+      "coord": [
+        107.55,
+        33.06
+      ],
+      "modern_loc": "陝西省漢中市城固県〜洋県・安康市漢陰西",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v27_04": {
+      "label": "西城縣南",
+      "coord": [
+        109.02,
+        32.68
+      ],
+      "modern_loc": "陝西省安康市漢浜区（西城故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_01": {
+      "label": "堵陽縣（堵水合流）",
+      "coord": [
+        110.42,
+        32.88
+      ],
+      "modern_loc": "湖北省十堰市鄖陽区西（堵水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_02": {
+      "label": "鄖鄉南",
+      "coord": [
+        110.8,
+        32.82
+      ],
+      "modern_loc": "湖北省十堰市鄖陽区",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_03": {
+      "label": "武當縣東北",
+      "coord": [
+        111.16,
+        32.72
+      ],
+      "modern_loc": "湖北省十堰市丹江口市（武当故城・丹水合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_04": {
+      "label": "涉都城東北",
+      "coord": [
+        111.42,
+        32.55
+      ],
+      "modern_loc": "湖北省十堰市丹江口市南東（均水口付近）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_05": {
+      "label": "酇縣西南",
+      "coord": [
+        111.66,
+        32.42
+      ],
+      "modern_loc": "湖北省襄陽市老河口市（酇故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_06": {
+      "label": "穀城東・陰縣西",
+      "coord": [
+        111.72,
+        32.26
+      ],
+      "modern_loc": "湖北省襄陽市穀城県（粉水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_07": {
+      "label": "筑陽縣東（筑水合流）",
+      "coord": [
+        111.78,
+        32.16
+      ],
+      "modern_loc": "湖北省襄陽市穀城県南東（筑陽故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_08": {
+      "label": "山都縣東北",
+      "coord": [
+        112.02,
+        32.12
+      ],
+      "modern_loc": "湖北省襄陽市襄州区西北（山都故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_09": {
+      "label": "襄陽縣北",
+      "coord": [
+        112.14,
+        32.02
+      ],
+      "modern_loc": "湖北省襄陽市襄城区（襄陽古城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_10": {
+      "label": "襄陽東・淯水合流",
+      "coord": [
+        112.22,
+        31.96
+      ],
+      "modern_loc": "湖北省襄陽市樊城区東（白河／淯水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_11": {
+      "label": "中廬縣東",
+      "coord": [
+        112.26,
+        31.82
+      ],
+      "modern_loc": "湖北省襄陽市襄城区南東（中廬故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_12": {
+      "label": "邔縣東北",
+      "coord": [
+        112.3,
+        31.74
+      ],
+      "modern_loc": "湖北省襄陽市宜城市北（邔故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_13": {
+      "label": "宜城縣東",
+      "coord": [
+        112.36,
+        31.66
+      ],
+      "modern_loc": "湖北省襄陽市宜城市南（楚皇城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_14": {
+      "label": "荊城東",
+      "coord": [
+        112.56,
+        31.18
+      ],
+      "modern_loc": "湖北省荊門市鍾祥市（郢・荊城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_15": {
+      "label": "江夏雲杜縣東（夏水合流）",
+      "coord": [
+        113.28,
+        30.68
+      ],
+      "modern_loc": "湖北省天門市・潜江市〜漢川市（雲杜）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v28_16": {
+      "label": "江夏沙羨縣北・入江",
+      "coord": [
+        114.28,
+        30.56
+      ],
+      "modern_loc": "湖北省武漢市漢口・武昌（夏口・長江合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_mian_01": {
+      "label": "與江合流・彭蠡澤",
+      "coord": [
+        116.24,
+        29.74
+      ],
+      "modern_loc": "江西省九江市湖口県（鄱陽湖口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_mian_02": {
+      "label": "居巢縣南",
+      "coord": [
+        117.88,
+        31.5
+      ],
+      "modern_loc": "安徽省合肥市巣湖市・蕪湖西（居巢）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_mian_03": {
+      "label": "牛渚・石城縣",
+      "coord": [
+        118.46,
+        31.72
+      ],
+      "modern_loc": "安徽省馬鞍山市采石磯（牛渚）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_mian_04": {
+      "label": "毗陵縣北（北江）",
+      "coord": [
+        119.95,
+        31.88
+      ],
+      "modern_loc": "江蘇省常州市・江陰市（長江下流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_mian_05": {
+      "label": "會稽餘姚縣・入海",
+      "coord": [
+        121.65,
+        31.38
+      ],
+      "modern_loc": "長江河口・東海（古水経の東入于海記載）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_qian_01": {
+      "label": "巴郡宕渠縣（潛水源）",
+      "coord": [
+        107.02,
+        31.02
+      ],
+      "modern_loc": "四川省達州市渠県（宕渠故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_qian_02": {
+      "label": "潛水南入江",
+      "coord": [
+        106.56,
+        29.62
+      ],
+      "modern_loc": "重慶市合川〜重慶（嘉陵江・江水合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_tuan_01": {
+      "label": "酈縣芬山・冠軍（湍水源）",
+      "coord": [
+        111.78,
+        33.12
+      ],
+      "modern_loc": "河南省南陽市内郷県・鄧州市（湍水）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_tuan_02": {
+      "label": "白牛邑南",
+      "coord": [
+        112.16,
+        32.78
+      ],
+      "modern_loc": "河南省南陽市鄧州市東（白牛）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_tuan_03": {
+      "label": "新野縣",
+      "coord": [
+        112.35,
+        32.53
+      ],
+      "modern_loc": "河南省南陽市新野県",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_tuan_04": {
+      "label": "湍水東入淯",
+      "coord": [
+        112.4,
+        32.5
+      ],
+      "modern_loc": "河南省南陽市新野県南東（白河合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_jun_01": {
+      "label": "析縣北山（均水源）",
+      "coord": [
+        111.42,
+        33.24
+      ],
+      "modern_loc": "河南省南陽市西峡県（析故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_jun_02": {
+      "label": "涉都邑北・入沔",
+      "coord": [
+        111.42,
+        32.55
+      ],
+      "modern_loc": "湖北省十堰市丹江口市南東（均水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_fun_01": {
+      "label": "房陵縣（粉水源）",
+      "coord": [
+        110.75,
+        32.06
+      ],
+      "modern_loc": "湖北省十堰市房県（房陵故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_fun_02": {
+      "label": "穀邑南・入沔",
+      "coord": [
+        111.72,
+        32.26
+      ],
+      "modern_loc": "湖北省襄陽市穀城県（粉水入沔）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_bai_01": {
+      "label": "朝陽縣西（白水源）",
+      "coord": [
+        112.16,
+        32.42
+      ],
+      "modern_loc": "河南省南陽市鄧州市〜新野西（朝陽故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_bai_02": {
+      "label": "新野縣西・入淯",
+      "coord": [
+        112.35,
+        32.51
+      ],
+      "modern_loc": "河南省南陽市新野県西（白河合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_bi_01": {
+      "label": "比陽東北太胡山（比水源）",
+      "coord": [
+        113.38,
+        32.86
+      ],
+      "modern_loc": "河南省駐馬店市泌陽県（太胡山・比陽）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v29_bi_02": {
+      "label": "新野縣・南入淯",
+      "coord": [
+        112.38,
+        32.52
+      ],
+      "modern_loc": "河南省南陽市新野県（唐河・白河合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_01": {
+      "label": "平氏胎簪山・桐柏山（淮水源）",
+      "coord": [
+        113.32,
+        32.41
+      ],
+      "modern_loc": "河南省南陽市桐柏県（桐柏山・淮源）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_02": {
+      "label": "江夏平春縣北",
+      "coord": [
+        114.08,
+        32.14
+      ],
+      "modern_loc": "河南省信陽市溮河区・平橋区（平春故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_03": {
+      "label": "新息縣南",
+      "coord": [
+        114.74,
+        32.34
+      ],
+      "modern_loc": "河南省信陽市息県",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_04": {
+      "label": "期思縣北",
+      "coord": [
+        115.48,
+        32.34
+      ],
+      "modern_loc": "河南省信陽市淮浜県南東（期思故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_05": {
+      "label": "原鹿縣南（汝水合流）",
+      "coord": [
+        115.66,
+        32.46
+      ],
+      "modern_loc": "河南省信陽市固始県北（汝水・淮水合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_06": {
+      "label": "安豐縣東北（決水合流）",
+      "coord": [
+        115.92,
+        32.48
+      ],
+      "modern_loc": "安徽省六安市霍邱県西（安豊故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_07": {
+      "label": "壽春縣西（潁水合流）",
+      "coord": [
+        116.58,
+        32.56
+      ],
+      "modern_loc": "安徽省六安市・淮南市寿県西（潁水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_08": {
+      "label": "壽春縣北（肥水合流）",
+      "coord": [
+        116.79,
+        32.6
+      ],
+      "modern_loc": "安徽省淮南市寿県（八公山・肥水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_09": {
+      "label": "當塗縣北（濄水合流）",
+      "coord": [
+        117.22,
+        32.95
+      ],
+      "modern_loc": "安徽省蚌埠市懐遠県（荊山・渦河口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_10": {
+      "label": "鍾離縣北",
+      "coord": [
+        117.78,
+        32.94
+      ],
+      "modern_loc": "安徽省滁州市鳳陽県北東（鍾離故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_11": {
+      "label": "下邳淮陰縣西（泗水合流）",
+      "coord": [
+        118.88,
+        33.58
+      ],
+      "modern_loc": "江蘇省淮安市淮陰区西（古泗口・清口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_12": {
+      "label": "淮陰縣北（中瀆水合流）",
+      "coord": [
+        119.04,
+        33.62
+      ],
+      "modern_loc": "江蘇省淮安市（末口・邗溝合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_13": {
+      "label": "淮陰東・兩小水合流",
+      "coord": [
+        119.45,
+        33.86
+      ],
+      "modern_loc": "江蘇省淮安市漣水県東",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v30_14": {
+      "label": "廣陵淮浦縣・入海",
+      "coord": [
+        119.86,
+        34.28
+      ],
+      "modern_loc": "江蘇省塩城市響水県・連雲港南（古淮河口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v33_01": {
+      "label": "蜀郡氐道縣岷山（江水源）",
+      "coord": [
+        103.62,
+        32.65
+      ],
+      "modern_loc": "四川省阿壩蔵族羌族自治州松潘県（岷山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v33_02": {
+      "label": "犍爲武陽縣（青衣・沫水合流）",
+      "coord": [
+        103.85,
+        30.22
+      ],
+      "modern_loc": "四川省眉山市彭山区・楽山市（武陽）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v33_03": {
+      "label": "僰道縣北（若・淹水合流）",
+      "coord": [
+        104.64,
+        28.76
+      ],
+      "modern_loc": "四川省宜賓市（三江口・僰道故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v33_04": {
+      "label": "江陽縣南（洛水合流）",
+      "coord": [
+        105.44,
+        28.88
+      ],
+      "modern_loc": "四川省瀘州市（江陽故城・沱江口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v33_05": {
+      "label": "符縣北（鰼部水合流）",
+      "coord": [
+        105.84,
+        28.82
+      ],
+      "modern_loc": "四川省瀘州市合江県（符故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v33_06": {
+      "label": "巴郡江州縣東（嘉陵江等合流）",
+      "coord": [
+        106.58,
+        29.56
+      ],
+      "modern_loc": "重慶市渝中区（朝天門・江州故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v33_07": {
+      "label": "枳縣西（延江水合流）",
+      "coord": [
+        107.38,
+        29.72
+      ],
+      "modern_loc": "重慶市涪陵区（烏江／延江合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v33_08": {
+      "label": "魚復縣南（白帝城・夷水）",
+      "coord": [
+        109.56,
+        31.04
+      ],
+      "modern_loc": "重慶市奉節県（白帝城・瞿塘峡口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v34_01": {
+      "label": "江關（瞿塘峽）",
+      "coord": [
+        109.68,
+        31.03
+      ],
+      "modern_loc": "重慶市奉節県東（夔門・瞿塘峡）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v34_02": {
+      "label": "巫縣南（巫峽）",
+      "coord": [
+        109.88,
+        31.06
+      ],
+      "modern_loc": "重慶市巫山県（巫峡）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v34_03": {
+      "label": "秭歸縣南",
+      "coord": [
+        110.7,
+        30.86
+      ],
+      "modern_loc": "湖北省宜昌市秭帰県（屈原故里）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v34_04": {
+      "label": "夷陵縣南（西陵峽）",
+      "coord": [
+        111.28,
+        30.7
+      ],
+      "modern_loc": "湖北省宜昌市（西陵峡出口・夷陵）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v34_05": {
+      "label": "夷道縣北（夷水合流）",
+      "coord": [
+        111.45,
+        30.4
+      ],
+      "modern_loc": "湖北省宜昌市宜都市（清江／夷水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v34_06": {
+      "label": "枝江縣南（沮水合流）",
+      "coord": [
+        111.76,
+        30.42
+      ],
+      "modern_loc": "湖北省宜昌市枝江市（沮漳河口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v34_07": {
+      "label": "江陵縣南",
+      "coord": [
+        112.18,
+        30.34
+      ],
+      "modern_loc": "湖北省荊州市荊州区（江陵古城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v35_01": {
+      "label": "華容縣西（夏水分岐）",
+      "coord": [
+        112.56,
+        30.22
+      ],
+      "modern_loc": "湖北省荊州市監利市・石首北（華容故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v35_02": {
+      "label": "華容縣南（涌水合流）",
+      "coord": [
+        112.78,
+        30.08
+      ],
+      "modern_loc": "湖北省荊州市監利市",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v35_03": {
+      "label": "油水合流口",
+      "coord": [
+        112.46,
+        29.88
+      ],
+      "modern_loc": "湖北省荊州市公安県南（松滋・油水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v35_04": {
+      "label": "下雋縣北（澧・沅・資水合流）",
+      "coord": [
+        113.1,
+        29.42
+      ],
+      "modern_loc": "湖南省岳陽市（洞庭湖口・巴陵）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v35_05": {
+      "label": "湘水合流口（洞庭北）",
+      "coord": [
+        113.18,
+        29.46
+      ],
+      "modern_loc": "湖南省岳陽市城陵磯（湘江合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v35_06": {
+      "label": "江夏沙羨縣西北（沔水合流）",
+      "coord": [
+        114.28,
+        30.56
+      ],
+      "modern_loc": "湖北省武漢市（漢口・赤壁下流・沔水口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v35_07": {
+      "label": "邾縣南",
+      "coord": [
+        114.88,
+        30.46
+      ],
+      "modern_loc": "湖北省黄岡市黄州区（赤壁・邾故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v35_08": {
+      "label": "鄂縣北",
+      "coord": [
+        114.92,
+        30.4
+      ],
+      "modern_loc": "湖北省鄂州市（西山・武昌故城）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v35_09": {
+      "label": "蘄春縣南（蘄水合流）",
+      "coord": [
+        115.42,
+        30.18
+      ],
+      "modern_loc": "湖北省黄岡市蘄春県",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v35_10": {
+      "label": "下雉縣北（利水合流）",
+      "coord": [
+        115.58,
+        29.88
+      ],
+      "modern_loc": "湖北省黄石市陽新県東・九江上流",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v40_r03_01": {
+      "label": "容容水",
+      "coord": [
+        108.28,
+        15.55
+      ],
+      "modern_loc": "ベトナム中部クアンナム省付近（日南郡南端・容容水、推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_02": {
+      "label": "夜水",
+      "coord": [
+        108.16,
+        15.74
+      ],
+      "modern_loc": "ベトナム中部クアンナム〜ダナン付近（日南諸水・南より順次北上、推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_03": {
+      "label": "[糹鹵]水",
+      "coord": [
+        107.98,
+        15.95
+      ],
+      "modern_loc": "ベトナム中部ダナン付近（日南諸水・南より順次北上、推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_04": {
+      "label": "湛水",
+      "coord": [
+        107.82,
+        16.15
+      ],
+      "modern_loc": "ベトナム中部トゥアティエン・フエ南部（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_05": {
+      "label": "乘水",
+      "coord": [
+        107.62,
+        16.32
+      ],
+      "modern_loc": "ベトナム中部フエ南郊（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_06": {
+      "label": "牛渚水",
+      "coord": [
+        107.45,
+        16.48
+      ],
+      "modern_loc": "ベトナム中部フエ付近（古・日南郡盧容付近、推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_07": {
+      "label": "須無水",
+      "coord": [
+        107.25,
+        16.66
+      ],
+      "modern_loc": "ベトナム中部クアンチ省南部（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_08": {
+      "label": "無濡水",
+      "coord": [
+        107.06,
+        16.84
+      ],
+      "modern_loc": "ベトナム中部クアンチ省付近（古・日南郡西捲付近、推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_09": {
+      "label": "營進水",
+      "coord": [
+        106.92,
+        17.02
+      ],
+      "modern_loc": "ベトナム中部クアンチ省北部（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_10": {
+      "label": "皇無水",
+      "coord": [
+        106.76,
+        17.19
+      ],
+      "modern_loc": "ベトナム中部クアンビン省南部（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_11": {
+      "label": "地零水",
+      "coord": [
+        106.6,
+        17.36
+      ],
+      "modern_loc": "ベトナム中部クアンビン省中部（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_12": {
+      "label": "侵離水",
+      "coord": [
+        107.88,
+        22.62
+      ],
+      "modern_loc": "広西チワン族自治区南寧市・崇左市付近（注記：古・広州晋興郡〜臨塵）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v40_r03_13": {
+      "label": "無會水",
+      "coord": [
+        106.48,
+        17.52
+      ],
+      "modern_loc": "ベトナム中部ドンホイ付近（古・日南郡朱吾付近、推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_14": {
+      "label": "重瀨水",
+      "coord": [
+        106.34,
+        17.69
+      ],
+      "modern_loc": "ベトナム中部クアンビン省北部（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_15": {
+      "label": "夫省水",
+      "coord": [
+        106.22,
+        17.86
+      ],
+      "modern_loc": "ベトナム中部ハティン省南境（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_16": {
+      "label": "無變水",
+      "coord": [
+        106.1,
+        18.03
+      ],
+      "modern_loc": "ベトナム中部ハティン省南部（古・日南郡比景付近、推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_17": {
+      "label": "由蒲水",
+      "coord": [
+        105.96,
+        18.19
+      ],
+      "modern_loc": "ベトナム中部ハティン省中部（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_18": {
+      "label": "王都水",
+      "coord": [
+        105.82,
+        18.35
+      ],
+      "modern_loc": "ベトナム中部ハティン市付近（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_19": {
+      "label": "融水",
+      "coord": [
+        105.7,
+        18.52
+      ],
+      "modern_loc": "ベトナム中部ハティン省北部・ラム川付近（日南諸水・推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_20": {
+      "label": "勇外水",
+      "coord": [
+        105.58,
+        18.68
+      ],
+      "modern_loc": "ベトナム中部ゲアン省ヴィン付近（日南郡北端・諸水総注、推定）",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v40_r03_21": {
+      "label": "日南郡（二十水総括）",
+      "coord": [
+        107.58,
+        16.46
+      ],
+      "modern_loc": "ベトナム中部フエ・クアンチ省付近（古・日南郡、江以南二十水総括）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v40_r02_01": {
+      "label": "鬱林領方縣（斤江水）",
+      "coord": [
+        108.81,
+        23.22
+      ],
+      "modern_loc": "広西チワン族自治区南寧市賓陽県（古・鬱林郡領方県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r07_01": {
+      "label": "武陵鐔成縣（泿水源）",
+      "coord": [
+        109.69,
+        26.58
+      ],
+      "modern_loc": "湖南省懐化市靖州ミャオ族トン族自治県（古・武陵郡鐔成県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r07_02": {
+      "label": "鬱林潭中縣（泿水・鄰水合流）",
+      "coord": [
+        109.41,
+        24.33
+      ],
+      "modern_loc": "広西チワン族自治区柳州市（古・鬱林郡潭中県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r07_03": {
+      "label": "高要（蒼梧猛陵県の東）",
+      "coord": [
+        112.27,
+        23.1
+      ],
+      "modern_loc": "広東省肇慶市高要区（古・蒼梧郡高要県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r07_04": {
+      "label": "南海番禺縣西",
+      "coord": [
+        113.18,
+        23.12
+      ],
+      "modern_loc": "広東省広州市西部（古・南海郡番禺県西）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r07_05": {
+      "label": "番禺縣東・入海",
+      "coord": [
+        113.42,
+        22.98
+      ],
+      "modern_loc": "広東省広州市番禺区東・珠江口",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r07_06": {
+      "label": "龍川（涅水・員水）",
+      "coord": [
+        115.26,
+        24.1
+      ],
+      "modern_loc": "広東省河源市龍川県（古・龍川県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r07_07": {
+      "label": "員水・入南海",
+      "coord": [
+        114.65,
+        22.72
+      ],
+      "modern_loc": "広東省恵州市南部・南海沿岸",
+      "segment_type": "real",
+      "precision": "region"
+    },
+    "v37_r02_04": {
+      "label": "牂柯西隨縣（進桑關）",
+      "coord": [
+        103.22,
+        22.78
+      ],
+      "modern_loc": "雲南省紅河州金平県・元陽県付近（古・牂柯郡西随県・紅河谷）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r02_05": {
+      "label": "交趾麊泠縣北",
+      "coord": [
+        105.55,
+        21.15
+      ],
+      "modern_loc": "ベトナム北部ハノイ近郊メーリン付近（古・交趾郡麊泠県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v32_r06_01": {
+      "label": "九江成德縣（肥水源）",
+      "coord": [
+        117.12,
+        31.85
+      ],
+      "modern_loc": "安徽省合肥市肥西県・寿県南（古・漢代九江郡成徳県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v32_r06_02": {
+      "label": "成德縣西・芍陂",
+      "coord": [
+        116.78,
+        32.33
+      ],
+      "modern_loc": "安徽省淮南市寿県南・安豊塘（古・芍陂）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v32_r06_03": {
+      "label": "壽春縣東",
+      "coord": [
+        116.82,
+        32.56
+      ],
+      "modern_loc": "安徽省淮南市寿県東（古・寿春県東）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v32_r06_04": {
+      "label": "肥口・入淮",
+      "coord": [
+        116.79,
+        32.63
+      ],
+      "modern_loc": "安徽省淮南市寿県北・淮河合流点",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r06_01": {
+      "label": "牂柯且蘭縣（沅水源）",
+      "coord": [
+        107.68,
+        26.78
+      ],
+      "modern_loc": "貴州省黔南州福泉市・黄平県付近（古・牂柯郡且蘭県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v39_r08_01": {
+      "label": "豫章艾縣（㵋水源）",
+      "coord": [
+        114.55,
+        29.02
+      ],
+      "modern_loc": "江西省九江市修水県西（古・豫章郡艾県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r04_01": {
+      "label": "孱陵縣西界（白石山）",
+      "coord": [
+        111.15,
+        30.1
+      ],
+      "modern_loc": "湖北省宜昌市五峰県東部〜湖南省石門県（古・孱陵県西界、油水源の白石山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r04_02": {
+      "label": "孱陵縣北",
+      "coord": [
+        111.97,
+        29.98
+      ],
+      "modern_loc": "湖北省荆州市公安県（古・孱陵県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v37_r04_03": {
+      "label": "北入于江",
+      "coord": [
+        112.3,
+        29.95
+      ],
+      "modern_loc": "湖北省荆州市公安県東部〜江陵県（油水の入江口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v24_r02_07": {
+      "label": "祝阿縣",
+      "coord": [
+        116.87,
+        36.67
+      ],
+      "modern_loc": "山東省徳州市禹城市・斉河県一帯（古・祝阿県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v24_r02_08": {
+      "label": "梁鄒",
+      "coord": [
+        117.87,
+        36.88
+      ],
+      "modern_loc": "山東省浜州市鄒平市（古・梁鄒県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v24_r02_09": {
+      "label": "濟河（東北入海）・時水",
+      "coord": [
+        118.45,
+        37.25
+      ],
+      "modern_loc": "山東省東営市・淄博市北部（古・濟水北支下流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v26_r01_03": {
+      "label": "莒縣東",
+      "coord": [
+        118.95,
+        35.52
+      ],
+      "modern_loc": "山東省臨沂市莒県東部（古・莒県東）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v26_r01_04": {
+      "label": "陽都縣",
+      "coord": [
+        118.6,
+        35.33
+      ],
+      "modern_loc": "山東省臨沂市沂南県一帯（古・陽都県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v32_r03_03": {
+      "label": "安豐",
+      "coord": [
+        115.69,
+        32.02
+      ],
+      "modern_loc": "安徽省六安市霍邱県西部〜河南省信陽市固始県（古・安豐県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v32_r03_04": {
+      "label": "入于淮（決口・蓼縣）",
+      "coord": [
+        115.84,
+        32.56
+      ],
+      "modern_loc": "河南省信陽市固始県北部〜安徽省六安市霍邱県（古・蓼県、決水の入淮口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v39_r01_02": {
+      "label": "含洭",
+      "coord": [
+        113.02,
+        24.17
+      ],
+      "modern_loc": "広東省清遠市英徳市浛洸鎮（古・含洭県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v40_r01_02": {
+      "label": "餘杭",
+      "coord": [
+        119.85,
+        30.26
+      ],
+      "modern_loc": "浙江省杭州市余杭区余杭街道（古・餘杭県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v38_r03_07": {
+      "label": "臨湘故城（長沙）",
+      "coord": [
+        112.94,
+        28.2
+      ],
+      "modern_loc": "湖南省長沙市（漢・臨湘県故城、長沙郡治）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v25_r02_01": {
+      "label": "泰山（沂山）",
+      "coord": [
+        118.65,
+        36.15
+      ],
+      "modern_loc": "山東省臨沂市沂水県・淄博市沂源県一帯（古・泰山郡蓋県、図は沂山を泰山とする）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v25_r03_01": {
+      "label": "泰山（沂山）",
+      "coord": [
+        118.65,
+        36.15
+      ],
+      "modern_loc": "山東省臨沂市沂水県・淄博市沂源県一帯（古・泰山郡蓋県、図は沂山を泰山とする）",
+      "segment_type": "real",
+      "precision": "anchor"
+    }
+  },
+  "landmark_anchors": {
+    "蔥嶺": [
+      75.2,
+      37.85
+    ],
+    "蒲昌海": [
+      90.48,
+      40.08
+    ],
+    "積石山": [
+      99.65,
+      35.12
+    ],
+    "洮水": [
+      103.3,
+      35.92
+    ],
+    "湟水": [
+      102.45,
+      36.45
+    ],
+    "陽山": [
+      108.55,
+      41.05
+    ],
+    "高闕": [
+      107.22,
+      41.15
+    ],
+    "君子津": [
+      111.31,
+      39.88
+    ],
+    "圁水": [
+      110.52,
+      38.76
+    ],
+    "龍門山": [
+      110.6,
+      35.64
+    ],
+    "梁山": [
+      110.42,
+      35.64
+    ],
+    "夏陽故城": [
+      110.45,
+      35.47
+    ],
+    "司馬子長墓": [
+      110.45,
+      35.4
+    ],
+    "汾水": [
+      110.75,
+      35.56
+    ],
+    "渭水": [
+      110.15,
+      34.6
+    ],
+    "華山": [
+      110.08,
+      34.49
+    ],
+    "首陽山": [
+      110.42,
+      34.81
+    ],
+    "砥柱山": [
+      111.38,
+      34.84
+    ],
+    "孟津": [
+      112.5,
+      34.88
+    ],
+    "河陽故城": [
+      112.66,
+      34.89
+    ],
+    "五社津": [
+      112.97,
+      34.85
+    ],
+    "黃馬關": [
+      113.18,
+      34.83
+    ],
+    "清水": [
+      112.16,
+      35.02
+    ],
+    "湛水": [
+      112.62,
+      34.96
+    ],
+    "濟水": [
+      113.18,
+      34.92
+    ],
+    "沁水": [
+      113.52,
+      35.08
+    ],
+    "大伾山": [
+      114.58,
+      35.68
+    ],
+    "倉亭津": [
+      115.96,
+      36.17
+    ],
+    "碻磝城": [
+      116.18,
+      36.42
+    ],
+    "漯水": [
+      116.32,
+      36.75
+    ],
+    "商河": [
+      116.75,
+      37.05
+    ],
+    "熊耳山": [
+      111.45,
+      34.02
+    ],
+    "盧氏山": [
+      110.95,
+      33.98
+    ],
+    "金門山": [
+      111.52,
+      34.18
+    ],
+    "宜陽山": [
+      111.88,
+      34.42
+    ],
+    "少室山": [
+      112.92,
+      34.48
+    ],
+    "嵩高山": [
+      113.02,
+      34.5
+    ],
+    "緱氏故城": [
+      112.78,
+      34.62
+    ],
+    "洛陽故城": [
+      112.6,
+      34.72
+    ],
+    "郟山": [
+      112.46,
+      34.76
+    ],
+    "伊闕": [
+      112.47,
+      34.55
+    ],
+    "王母祠": [
+      112.06,
+      34.12
+    ],
+    "女几山": [
+      111.98,
+      34.12
+    ],
+    "陸渾故城": [
+      112.16,
+      34.19
+    ],
+    "白石山": [
+      112.08,
+      34.66
+    ],
+    "千金渠": [
+      112.48,
+      34.72
+    ],
+    "管涔山": [
+      112.18,
+      38.89
+    ],
+    "懸甕山": [
+      112.43,
+      37.71
+    ],
+    "晉陽故城": [
+      112.49,
+      37.72
+    ],
+    "平陽故城": [
+      111.5,
+      36.08
+    ],
+    "虒祁宮": [
+      111.42,
+      35.6
+    ],
+    "解鹽池": [
+      110.95,
+      34.96
+    ],
+    "安邑故城": [
+      111.03,
+      35.12
+    ],
+    "王屋山": [
+      112.16,
+      35.18
+    ],
+    "滎澤": [
+      113.56,
+      34.91
+    ],
+    "陶丘": [
+      115.54,
+      35.06
+    ],
+    "鉅野澤": [
+      116.08,
+      35.58
+    ],
+    "汶水": [
+      116.32,
+      35.95
+    ],
+    "歷城": [
+      117.02,
+      36.67
+    ],
+    "彭城": [
+      117.2,
+      34.26
+    ],
+    "鳥鼠山": [
+      104.14,
+      35.1
+    ],
+    "上邽故城": [
+      105.72,
+      34.58
+    ],
+    "陳倉故城": [
+      107.18,
+      34.36
+    ],
+    "五丈原": [
+      107.68,
+      34.22
+    ],
+    "太白山": [
+      107.76,
+      33.95
+    ],
+    "咸陽故城": [
+      108.84,
+      34.41
+    ],
+    "長安故城": [
+      108.87,
+      34.32
+    ],
+    "涇水": [
+      108.92,
+      34.44
+    ],
+    "霸水": [
+      109.06,
+      34.3
+    ],
+    "豐水": [
+      108.76,
+      34.2
+    ],
+    "終南山": [
+      108.85,
+      33.98
+    ],
+    "嶓冢山": [
+      106.28,
+      33.24
+    ],
+    "南鄭故城": [
+      107.03,
+      33.05
+    ],
+    "褒谷": [
+      106.95,
+      33.22
+    ],
+    "武當山": [
+      111.01,
+      32.4
+    ],
+    "丹水": [
+      111.18,
+      32.84
+    ],
+    "鹿門山": [
+      112.22,
+      31.9
+    ],
+    "檀溪": [
+      112.1,
+      32.01
+    ],
+    "隆中": [
+      112.04,
+      32.02
+    ],
+    "襄陽故城": [
+      112.14,
+      32.02
+    ],
+    "大別山": [
+      114.25,
+      30.56
+    ],
+    "桐柏山": [
+      113.32,
+      32.41
+    ],
+    "胎簪山": [
+      113.28,
+      32.43
+    ],
+    "芍陂": [
+      116.78,
+      32.42
+    ],
+    "八公山": [
+      116.74,
+      32.64
+    ],
+    "壽春故城": [
+      116.78,
+      32.58
+    ],
+    "塗山": [
+      117.24,
+      32.95
+    ],
+    "荊山": [
+      117.2,
+      32.96
+    ],
+    "鍾離故城": [
+      117.78,
+      32.94
+    ],
+    "盱眙": [
+      118.5,
+      33.01
+    ],
+    "岷山": [
+      103.62,
+      32.65
+    ],
+    "離堆": [
+      103.62,
+      30.99
+    ],
+    "成都故城": [
+      104.06,
+      30.66
+    ],
+    "峨眉山": [
+      103.34,
+      29.52
+    ],
+    "青衣水": [
+      103.68,
+      29.62
+    ],
+    "江州故城": [
+      106.58,
+      29.56
+    ],
+    "白帝城": [
+      109.57,
+      31.04
+    ],
+    "巫山": [
+      110.02,
+      31.06
+    ],
+    "西陵峽": [
+      111.18,
+      30.76
+    ],
+    "江陵故城": [
+      112.18,
+      30.34
+    ],
+    "雲夢澤": [
+      112.98,
+      30.18
+    ],
+    "洞庭湖": [
+      112.88,
+      29.28
+    ],
+    "赤壁": [
+      113.91,
+      29.88
+    ],
+    "夏口": [
+      114.28,
+      30.56
+    ],
+    "黃鶴山": [
+      114.3,
+      30.54
+    ],
+    "彭蠡澤": [
+      116.32,
+      29.18
+    ],
+    "盧山": [
+      115.99,
+      29.56
+    ],
+    "建業": [
+      118.78,
+      32.04
+    ]
+  },
+  "landmark_anchor_overrides": {
+    "heshui": {
+      "丹水": [
+        109.9,
+        35.88
+      ],
+      "首陽山": [
+        112.76,
+        34.76
+      ]
+    },
+    "luoshui": {
+      "丹水": [
+        109.85,
+        34.3
+      ]
+    },
+    "r_v09_02": {
+      "丹水": [
+        113.07,
+        35.16
+      ]
+    },
+    "r_v23_03": {
+      "丹水": [
+        115.34,
+        34.42
+      ]
+    },
+    "r_v26_02": {
+      "丹水": [
+        119.2,
+        36.89
+      ],
+      "泰山": [
+        118.65,
+        36.15
+      ]
+    },
+    "r_v37_03": {
+      "丹水": [
+        110.94,
+        30.32
+      ]
+    },
+    "r_v09_05": {
+      "安陽城": [
+        114.45,
+        36.12
+      ]
+    },
+    "r_v10_01": {
+      "安陽城": [
+        115.45,
+        37.6
+      ]
+    },
+    "fenshui": {
+      "代城": [
+        111.78,
+        38.38
+      ]
+    },
+    "jiangshui": {
+      "塗山": [
+        106.67,
+        29.75
+      ],
+      "岷山": [
+        102.27,
+        33.97
+      ],
+      "郢城": [
+        112.2,
+        30.43
+      ],
+      "荊山": [
+        111.58,
+        31.51
+      ]
+    },
+    "r_v36_02": {
+      "岷山": [
+        102.27,
+        33.97
+      ]
+    },
+    "r_v36_04": {
+      "岷山": [
+        102.27,
+        33.97
+      ]
+    },
+    "jishui": {
+      "巫山": [
+        116.68,
+        36.44
+      ],
+      "梁山": [
+        116.24,
+        35.88
+      ],
+      "徐城": [
+        117.95,
+        33.25
+      ]
+    },
+    "mianshui": {
+      "平陽故城": [
+        111.21,
+        32.75
+      ],
+      "荊山": [
+        111.58,
+        31.51
+      ],
+      "涇水": [
+        118.78,
+        31.13
+      ],
+      "白石山": [
+        118.03,
+        31.71
+      ],
+      "雲夢城": [
+        113.78,
+        31.05
+      ],
+      "郢城": [
+        112.2,
+        30.43
+      ]
+    },
+    "r_v13_01": {
+      "梁山": [
+        116.07,
+        39.88
+      ]
+    },
+    "r_v14_03": {
+      "梁山": [
+        116.07,
+        39.88
+      ]
+    },
+    "r_v26_05": {
+      "汶水": [
+        119.5,
+        36.36
+      ],
+      "盧山": [
+        119.87,
+        35.74
+      ]
+    },
+    "r_v25_02": {
+      "泰山": [
+        118.65,
+        36.15
+      ]
+    },
+    "r_v25_03": {
+      "泰山": [
+        118.65,
+        36.15
+      ]
+    },
+    "r_v38_03": {
+      "洮水": [
+        111.11,
+        26.11
+      ],
+      "丹水": [
+        112.5,
+        27.28
+      ]
+    },
+    "sushui": {
+      "洮水": [
+        111.57,
+        35.35
+      ]
+    },
+    "r_v24_02": {
+      "濟水": [
+        116.8,
+        36.7
+      ]
+    },
+    "r_v25_01": {
+      "濟水": [
+        117.12,
+        34.86
+      ],
+      "豐水": [
+        116.83,
+        34.8
+      ]
+    },
+    "r_v37_04": {
+      "白石山": [
+        111.1,
+        30.11
+      ]
+    },
+    "yishui": {
+      "荊山": [
+        110.0,
+        34.73
+      ],
+      "陽山": [
+        111.91,
+        33.97
+      ]
+    },
+    "r_v39_04": {
+      "華山": [
+        112.83,
+        25.88
+      ]
+    },
+    "r_v32_10": {
+      "郢城": [
+        112.2,
+        30.43
+      ]
+    },
+    "r_v31_02": {
+      "鄧城": [
+        112.23,
+        32.19
+      ]
+    },
+    "r_v39_01": {
+      "陽山": [
+        112.6,
+        24.48
+      ],
+      "湟水": [
+        112.89,
+        24.09
+      ]
+    },
+    "r_v39_05": {
+      "陽山": [
+        113.2,
+        26.9
+      ]
+    },
+    "r_v37_06": {
+      "龍門山": [
+        109.76,
+        27.69
+      ]
+    },
+    "r_v40_01": {
+      "湖城": [
+        120.2,
+        30.13
+      ]
+    },
+    "jushui_v32": {
+      "荊山": [
+        111.58,
+        31.51
+      ]
+    },
+    "r_v32_09": {
+      "荊山": [
+        111.58,
+        31.51
+      ]
+    },
+    "r_v31_06": {
+      "陽山": [
+        113.11,
+        33.0
+      ]
+    },
+    "wenshui_v24": {
+      "陽山": [
+        116.4,
+        36.15
+      ]
+    },
+    "r_v38_05": {
+      "湟水": [
+        112.89,
+        24.09
+      ]
+    },
+    "r_v21_01": {
+      "青衣水": [
+        114.45,
+        32.95
+      ],
+      "湛水": [
+        113.41,
+        33.85
+      ]
+    },
+    "r_v31_03": {
+      "汾水": [
+        114.52,
+        33.63
+      ]
+    },
+    "r_v22_02": {
+      "汶水": [
+        114.28,
+        34.17
+      ]
+    },
+    "r_v22_01": {
+      "陶丘": [
+        116.18,
+        32.77
+      ]
+    }
+  },
+  "river_paths_extra": {
+    "heshui_real_smooth": [
+      [
+        98.6,
+        38.05
+      ],
+      [
+        100.3,
+        36.7
+      ],
+      [
+        101.4,
+        36.02
+      ],
+      [
+        102.62,
+        35.86
+      ],
+      [
+        103.32,
+        36.12
+      ],
+      [
+        103.85,
+        36.05
+      ],
+      [
+        104.11,
+        35.94
+      ],
+      [
+        104.46,
+        36.28
+      ],
+      [
+        104.64,
+        36.6
+      ],
+      [
+        104.83,
+        36.82
+      ],
+      [
+        105.02,
+        37.16
+      ],
+      [
+        105.45,
+        37.45
+      ],
+      [
+        106.06,
+        37.98
+      ],
+      [
+        106.28,
+        38.55
+      ],
+      [
+        106.72,
+        39.42
+      ],
+      [
+        106.95,
+        40.5
+      ],
+      [
+        107.38,
+        40.96
+      ],
+      [
+        108.45,
+        40.86
+      ],
+      [
+        108.96,
+        40.76
+      ],
+      [
+        109.76,
+        40.61
+      ],
+      [
+        110.5,
+        40.48
+      ],
+      [
+        111.16,
+        40.22
+      ],
+      [
+        111.34,
+        39.65
+      ],
+      [
+        111.08,
+        39.12
+      ],
+      [
+        110.78,
+        38.72
+      ],
+      [
+        110.68,
+        38.05
+      ],
+      [
+        110.72,
+        37.5
+      ],
+      [
+        110.75,
+        37.26
+      ],
+      [
+        110.62,
+        36.98
+      ],
+      [
+        110.44,
+        36.56
+      ],
+      [
+        110.46,
+        36.12
+      ],
+      [
+        110.56,
+        35.72
+      ],
+      [
+        110.58,
+        35.62
+      ],
+      [
+        110.42,
+        35.34
+      ],
+      [
+        110.28,
+        34.86
+      ],
+      [
+        110.3,
+        34.61
+      ],
+      [
+        110.69,
+        34.69
+      ],
+      [
+        111.12,
+        34.78
+      ],
+      [
+        111.21,
+        34.83
+      ],
+      [
+        111.38,
+        34.84
+      ],
+      [
+        111.82,
+        34.86
+      ],
+      [
+        112.18,
+        34.88
+      ],
+      [
+        112.46,
+        34.88
+      ],
+      [
+        112.66,
+        34.87
+      ],
+      [
+        112.97,
+        34.85
+      ],
+      [
+        113.06,
+        34.85
+      ],
+      [
+        113.21,
+        34.85
+      ],
+      [
+        113.52,
+        34.92
+      ],
+      [
+        113.68,
+        35.06
+      ],
+      [
+        114.12,
+        35.32
+      ],
+      [
+        114.55,
+        35.68
+      ],
+      [
+        115.02,
+        35.72
+      ],
+      [
+        115.52,
+        35.92
+      ],
+      [
+        115.96,
+        36.16
+      ],
+      [
+        116.18,
+        36.42
+      ],
+      [
+        116.38,
+        36.82
+      ],
+      [
+        116.65,
+        37.02
+      ],
+      [
+        116.82,
+        37.24
+      ],
+      [
+        117.45,
+        37.48
+      ],
+      [
+        118.25,
+        37.72
+      ]
+    ],
+    "heshui_myth_smooth": [
+      [
+        78.6,
+        36.1
+      ],
+      [
+        79.6,
+        36.25
+      ],
+      [
+        81.2,
+        36.65
+      ],
+      [
+        84.0,
+        37.4
+      ],
+      [
+        86.8,
+        38.4
+      ],
+      [
+        90.48,
+        40.08
+      ],
+      [
+        94.8,
+        38.3
+      ],
+      [
+        99.65,
+        35.12
+      ]
+    ],
+    "heshui_congling_branch": [
+      [
+        75.25,
+        37.85
+      ],
+      [
+        77.6,
+        39.2
+      ],
+      [
+        81.0,
+        40.3
+      ],
+      [
+        85.8,
+        40.65
+      ],
+      [
+        90.48,
+        40.08
+      ]
+    ],
+    "fenshui_smooth": [
+      [
+        112.18,
+        38.89
+      ],
+      [
+        112.02,
+        38.45
+      ],
+      [
+        112.18,
+        38.05
+      ],
+      [
+        112.5,
+        37.72
+      ],
+      [
+        112.48,
+        37.6
+      ],
+      [
+        112.16,
+        37.42
+      ],
+      [
+        112.13,
+        37.24
+      ],
+      [
+        111.98,
+        37.06
+      ],
+      [
+        111.75,
+        36.57
+      ],
+      [
+        111.68,
+        36.44
+      ],
+      [
+        111.64,
+        36.26
+      ],
+      [
+        111.55,
+        36.14
+      ],
+      [
+        111.51,
+        36.07
+      ],
+      [
+        111.42,
+        35.85
+      ],
+      [
+        111.35,
+        35.62
+      ],
+      [
+        111.02,
+        35.58
+      ],
+      [
+        110.72,
+        35.58
+      ],
+      [
+        110.42,
+        35.34
+      ]
+    ],
+    "jishui_north_smooth": [
+      [
+        112.16,
+        35.18
+      ],
+      [
+        112.68,
+        35.06
+      ],
+      [
+        113.06,
+        34.96
+      ],
+      [
+        113.02,
+        34.86
+      ],
+      [
+        113.21,
+        34.85
+      ],
+      [
+        113.52,
+        34.92
+      ],
+      [
+        113.68,
+        34.95
+      ],
+      [
+        113.94,
+        35.02
+      ],
+      [
+        114.42,
+        35.06
+      ],
+      [
+        114.7,
+        35.07
+      ],
+      [
+        115.0,
+        35.02
+      ],
+      [
+        115.54,
+        35.08
+      ],
+      [
+        115.72,
+        35.22
+      ],
+      [
+        115.86,
+        35.33
+      ],
+      [
+        116.08,
+        35.58
+      ],
+      [
+        116.16,
+        35.92
+      ],
+      [
+        116.22,
+        36.02
+      ],
+      [
+        116.32,
+        36.26
+      ],
+      [
+        116.52,
+        36.44
+      ],
+      [
+        116.68,
+        36.56
+      ],
+      [
+        117.02,
+        36.74
+      ],
+      [
+        117.2,
+        36.82
+      ],
+      [
+        117.42,
+        36.92
+      ],
+      [
+        117.65,
+        37.05
+      ],
+      [
+        117.85,
+        37.22
+      ],
+      [
+        118.08,
+        37.48
+      ],
+      [
+        118.25,
+        37.72
+      ]
+    ],
+    "jishui_south_he": [
+      [
+        115.86,
+        35.33
+      ],
+      [
+        115.92,
+        35.22
+      ],
+      [
+        116.12,
+        35.14
+      ],
+      [
+        116.32,
+        35.06
+      ],
+      [
+        116.46,
+        35.04
+      ],
+      [
+        116.64,
+        34.98
+      ],
+      [
+        116.76,
+        34.86
+      ],
+      [
+        116.95,
+        34.74
+      ],
+      [
+        117.12,
+        34.56
+      ],
+      [
+        117.2,
+        34.28
+      ],
+      [
+        117.55,
+        34.08
+      ],
+      [
+        117.85,
+        33.92
+      ],
+      [
+        118.22,
+        33.62
+      ]
+    ],
+    "weishui_smooth": [
+      [
+        104.14,
+        35.1
+      ],
+      [
+        104.64,
+        35.02
+      ],
+      [
+        104.88,
+        34.88
+      ],
+      [
+        105.33,
+        34.76
+      ],
+      [
+        105.72,
+        34.58
+      ],
+      [
+        106.28,
+        34.48
+      ],
+      [
+        106.76,
+        34.36
+      ],
+      [
+        107.18,
+        34.36
+      ],
+      [
+        107.56,
+        34.28
+      ],
+      [
+        107.88,
+        34.26
+      ],
+      [
+        108.16,
+        34.25
+      ],
+      [
+        108.48,
+        34.27
+      ],
+      [
+        108.76,
+        34.32
+      ],
+      [
+        108.92,
+        34.38
+      ],
+      [
+        109.12,
+        34.42
+      ],
+      [
+        109.46,
+        34.49
+      ],
+      [
+        109.76,
+        34.53
+      ],
+      [
+        110.08,
+        34.57
+      ],
+      [
+        110.3,
+        34.61
+      ]
+    ],
+    "mianshui_upper_smooth": [
+      [
+        106.25,
+        33.12
+      ],
+      [
+        106.64,
+        33.08
+      ],
+      [
+        107.03,
+        33.04
+      ],
+      [
+        107.55,
+        33.06
+      ],
+      [
+        108.12,
+        32.92
+      ],
+      [
+        108.56,
+        32.82
+      ],
+      [
+        109.02,
+        32.68
+      ],
+      [
+        109.68,
+        32.78
+      ],
+      [
+        110.42,
+        32.88
+      ],
+      [
+        110.8,
+        32.82
+      ],
+      [
+        111.16,
+        32.72
+      ],
+      [
+        111.42,
+        32.55
+      ],
+      [
+        111.66,
+        32.42
+      ],
+      [
+        111.72,
+        32.26
+      ],
+      [
+        111.78,
+        32.16
+      ],
+      [
+        112.02,
+        32.12
+      ],
+      [
+        112.14,
+        32.02
+      ],
+      [
+        112.22,
+        31.96
+      ],
+      [
+        112.26,
+        31.82
+      ],
+      [
+        112.3,
+        31.74
+      ],
+      [
+        112.36,
+        31.66
+      ],
+      [
+        112.56,
+        31.18
+      ],
+      [
+        112.88,
+        30.86
+      ],
+      [
+        113.28,
+        30.68
+      ],
+      [
+        113.86,
+        30.6
+      ],
+      [
+        114.28,
+        30.56
+      ]
+    ],
+    "mianshui_lower_jiang": [
+      [
+        114.28,
+        30.56
+      ],
+      [
+        114.88,
+        30.46
+      ],
+      [
+        115.42,
+        30.18
+      ],
+      [
+        116.0,
+        29.74
+      ],
+      [
+        116.24,
+        29.74
+      ],
+      [
+        116.75,
+        30.2
+      ],
+      [
+        117.18,
+        30.65
+      ],
+      [
+        117.88,
+        31.22
+      ],
+      [
+        118.38,
+        31.42
+      ],
+      [
+        118.46,
+        31.72
+      ],
+      [
+        118.78,
+        32.08
+      ],
+      [
+        119.45,
+        32.22
+      ],
+      [
+        119.95,
+        31.88
+      ],
+      [
+        120.72,
+        31.78
+      ],
+      [
+        121.65,
+        31.38
+      ]
+    ],
+    "huaishui_smooth": [
+      [
+        113.32,
+        32.41
+      ],
+      [
+        113.68,
+        32.3
+      ],
+      [
+        114.08,
+        32.14
+      ],
+      [
+        114.42,
+        32.22
+      ],
+      [
+        114.74,
+        32.34
+      ],
+      [
+        115.16,
+        32.36
+      ],
+      [
+        115.48,
+        32.34
+      ],
+      [
+        115.66,
+        32.46
+      ],
+      [
+        115.92,
+        32.48
+      ],
+      [
+        116.25,
+        32.52
+      ],
+      [
+        116.58,
+        32.56
+      ],
+      [
+        116.79,
+        32.6
+      ],
+      [
+        117.02,
+        32.78
+      ],
+      [
+        117.22,
+        32.95
+      ],
+      [
+        117.5,
+        32.96
+      ],
+      [
+        117.78,
+        32.94
+      ],
+      [
+        118.22,
+        33.12
+      ],
+      [
+        118.62,
+        33.36
+      ],
+      [
+        118.88,
+        33.58
+      ],
+      [
+        119.04,
+        33.62
+      ],
+      [
+        119.45,
+        33.86
+      ],
+      [
+        119.86,
+        34.28
+      ]
+    ],
+    "jiangshui_smooth": [
+      [
+        103.62,
+        32.65
+      ],
+      [
+        103.58,
+        31.82
+      ],
+      [
+        103.62,
+        30.99
+      ],
+      [
+        103.85,
+        30.22
+      ],
+      [
+        103.88,
+        29.55
+      ],
+      [
+        104.22,
+        28.98
+      ],
+      [
+        104.64,
+        28.76
+      ],
+      [
+        105.05,
+        28.78
+      ],
+      [
+        105.44,
+        28.88
+      ],
+      [
+        105.84,
+        28.82
+      ],
+      [
+        106.25,
+        29.18
+      ],
+      [
+        106.58,
+        29.56
+      ],
+      [
+        107.02,
+        29.68
+      ],
+      [
+        107.38,
+        29.72
+      ],
+      [
+        108.05,
+        30.18
+      ],
+      [
+        108.62,
+        30.62
+      ],
+      [
+        109.18,
+        30.92
+      ],
+      [
+        109.56,
+        31.04
+      ],
+      [
+        109.68,
+        31.03
+      ],
+      [
+        109.88,
+        31.06
+      ],
+      [
+        110.32,
+        31.02
+      ],
+      [
+        110.7,
+        30.86
+      ],
+      [
+        111.02,
+        30.78
+      ],
+      [
+        111.28,
+        30.7
+      ],
+      [
+        111.45,
+        30.4
+      ],
+      [
+        111.76,
+        30.42
+      ],
+      [
+        112.18,
+        30.34
+      ],
+      [
+        112.56,
+        30.22
+      ],
+      [
+        112.78,
+        30.08
+      ],
+      [
+        112.46,
+        29.88
+      ],
+      [
+        112.82,
+        29.62
+      ],
+      [
+        113.1,
+        29.42
+      ],
+      [
+        113.18,
+        29.46
+      ],
+      [
+        113.52,
+        29.72
+      ],
+      [
+        113.92,
+        30.08
+      ],
+      [
+        114.28,
+        30.56
+      ],
+      [
+        114.88,
+        30.46
+      ],
+      [
+        114.92,
+        30.4
+      ],
+      [
+        115.22,
+        30.28
+      ],
+      [
+        115.42,
+        30.18
+      ],
+      [
+        115.58,
+        29.88
+      ]
+    ]
+  }
+}

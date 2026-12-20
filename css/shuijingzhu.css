@@ -1,0 +1,1125 @@
+/* 『水經注』歴史水系GIS 専用スタイル（css/style.css 基盤上に上書き・拡張） */
+
+:root {
+  --water-ink: #1f5f8b;
+  --water-ink-soft: rgba(31, 95, 139, 0.12);
+  --river-yellow: #b06a24;
+  --river-luo: #1f5f8b;
+  --river-yi: #2f7f9e;
+  --river-chan: #4f8d68;
+  --river-jian: #6c7ca8;
+  --text-scale: 1;
+  --inv-k: 1;
+  --serif-stack: 'Noto Serif JP', 'Noto Serif SC', 'Yu Mincho', 'Songti SC', serif;
+  --sans-stack: 'Noto Sans JP', 'Noto Sans SC', 'Yu Gothic', 'PingFang SC', sans-serif;
+}
+
+/* ヘッダー周り */
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.control-strip {
+  gap: 5px;
+  padding-right: 4px;
+}
+
+.mode-switch-group {
+  display: inline-flex;
+  background: rgba(43, 38, 34, 0.06);
+  border: 1px solid rgba(43, 38, 34, 0.14);
+  border-radius: 9px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.mode-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 7px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.mode-switch-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.mode-switch-btn.is-active {
+  background: #fff;
+  color: var(--water-ink);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(43, 38, 34, 0.14);
+}
+
+.proto-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--water-ink);
+  background: var(--water-ink-soft);
+  border: 1px solid rgba(31, 95, 139, 0.25);
+  border-radius: 999px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+/* 地図上オーバーレイ：沿線古跡カテゴリバー */
+#lm-cat-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 22;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  background: rgba(251, 248, 241, 0.94);
+  border: 1px solid rgba(31, 95, 139, 0.26);
+  border-radius: 10px;
+  padding: 6px 8px;
+  box-shadow: 0 6px 20px rgba(43, 38, 34, 0.12);
+  backdrop-filter: blur(6px);
+  max-width: calc(100% - 380px);
+}
+
+.lm-cat-pill {
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(43, 38, 34, 0.15);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text-secondary);
+  transition: all 0.15s ease;
+}
+
+.lm-cat-pill:hover {
+  border-color: var(--water-ink);
+  color: var(--water-ink);
+}
+
+.lm-cat-pill.is-active {
+  background: var(--water-ink);
+  color: #fff;
+  border-color: var(--water-ink);
+  font-weight: 600;
+}
+
+/* 地図上オーバーレイ：流下トレース操作バー */
+#trace-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 23;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: rgba(251, 248, 241, 0.96);
+  border: 1px solid rgba(176, 106, 36, 0.35);
+  border-radius: 11px;
+  padding: 7px 11px;
+  box-shadow: 0 8px 24px rgba(43, 38, 34, 0.16);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+}
+
+#trace-bar select,
+.trace-btn {
+  border: 1px solid rgba(43, 38, 34, 0.18);
+  background: #fff;
+  color: var(--text-main);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+.trace-btn.is-primary {
+  background: var(--water-ink);
+  color: #fff;
+  border-color: var(--water-ink);
+  font-weight: 600;
+}
+
+.trace-progress {
+  font-weight: 600;
+  color: var(--vermilion);
+  min-width: 72px;
+  text-align: center;
+}
+
+/* ズーム不変スケール */
+.zi-label {
+  font-family: var(--serif-stack);
+  paint-order: stroke fill;
+  stroke: rgba(248, 244, 234, 0.85);
+  stroke-width: 0.24em;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+  user-select: none;
+}
+
+.river-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.river-line.is-myth {
+  stroke-dasharray: 7 5;
+  opacity: 0.78;
+}
+
+.river-line.is-dimmed {
+  opacity: 0.18;
+}
+
+.river-line-halo {
+  fill: none;
+  stroke: rgba(255, 252, 244, 0.72);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.jing-node-dot {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.jing-node-dot:hover circle.node-core {
+  stroke: #8b2500;
+  stroke-width: 2.2;
+}
+
+.jing-node-dot.is-selected circle.node-core {
+  stroke: #b5452f;
+  stroke-width: 2.6;
+}
+
+.jing-node-dot.is-dimmed {
+  opacity: 0.22;
+}
+
+.lm-marker {
+  cursor: pointer;
+}
+
+.lm-marker.is-interpolated {
+  opacity: 0.78;
+}
+
+.lm-marker.is-yangtu {
+  opacity: 0.92;
+}
+
+/* 地形ベースマップ: 色別標高＋陰影起伏（旧モノクロ陰影より明確に表示） */
+#grp-terrain.is-terrain-color #terrain-relief-img {
+  opacity: 0.82;
+}
+
+#sel-terrain-style {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--text-main);
+  background: rgba(255, 252, 245, 0.9);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 1px 4px;
+}
+
+.lm-marker:hover {
+  opacity: 1;
+}
+
+.conf-line {
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* 右サイドバー #chronicle-pane 拡張 */
+#workspace-body {
+  grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+#workspace-body.pane-collapsed {
+  grid-template-columns: minmax(0, 1fr) 0px;
+}
+
+#workspace-body.pane-collapsed #chronicle-pane {
+  padding: 0;
+  overflow: hidden;
+  border: none;
+}
+
+.search-box-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#inp-search {
+  width: 100%;
+  padding: 7px 30px 7px 11px;
+  border: 1px solid rgba(43, 38, 34, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 12.5px;
+  color: var(--text-main);
+  outline: none;
+}
+
+#inp-search:focus {
+  border-color: var(--water-ink);
+  box-shadow: 0 0 0 2px rgba(31, 95, 139, 0.14);
+}
+
+#act-clear-search {
+  position: absolute;
+  right: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 2px 5px;
+}
+
+.stat-grid-box {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.stat-cell {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(43, 38, 34, 0.1);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.stat-cell .stat-label {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.stat-cell .stat-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 1px;
+}
+
+.cit-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.cit-chip {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(139, 75, 50, 0.08);
+  border: 1px solid rgba(139, 75, 50, 0.22);
+  color: #6b341d;
+  cursor: pointer;
+}
+
+.cit-chip:hover {
+  background: rgba(139, 75, 50, 0.16);
+}
+
+/* サイドバー内 サブフィルタピル（巻・支流絞り込み） */
+.sub-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.sub-filter-pill {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(43, 38, 34, 0.18);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.sub-filter-pill:hover {
+  border-color: var(--water-ink);
+  color: var(--water-ink);
+}
+
+.sub-filter-pill.is-active {
+  background: var(--water-ink);
+  color: #fff;
+  border-color: var(--water-ink);
+  font-weight: 600;
+}
+
+.load-more-btn {
+  display: block;
+  width: 100%;
+  border: 1px dashed rgba(31, 95, 139, 0.45);
+  background: rgba(31, 95, 139, 0.06);
+  color: var(--water-ink);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.load-more-btn:hover {
+  background: rgba(31, 95, 139, 0.14);
+}
+
+/* 第4弾: 引用典籍分布バー・分析グラフ・名文詳説UI */
+#cit-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 23;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  background: rgba(251, 248, 241, 0.96);
+  border: 1px solid rgba(107, 79, 140, 0.35);
+  border-radius: 10px;
+  padding: 6px 9px;
+  box-shadow: 0 6px 20px rgba(43, 38, 34, 0.14);
+  backdrop-filter: blur(6px);
+  max-width: calc(100% - 390px);
+}
+
+.cit-bar-pill {
+  font-size: 11.5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(43, 38, 34, 0.16);
+  background: #fff;
+  color: var(--text-secondary);
+}
+
+.cit-bar-pill.is-active {
+  background: #6b4f8c;
+  color: #fff;
+  border-color: #6b4f8c;
+  font-weight: 700;
+}
+
+#sel-cit-book {
+  border: 1px solid rgba(43, 38, 34, 0.2);
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 11.5px;
+  background: #fff;
+  color: var(--text-main);
+}
+
+.curated-toggle-btn {
+  width: 100%;
+  border: 1px solid rgba(184, 125, 30, 0.42);
+  background: rgba(253, 246, 227, 0.85);
+  color: #7d5008;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+
+.curated-toggle-btn:hover {
+  background: #fcf0cc;
+}
+
+.curated-toggle-btn.is-active {
+  background: #b87d1e;
+  color: #fff;
+  border-color: #8f6012;
+  box-shadow: 0 2px 6px rgba(184, 125, 30, 0.28);
+}
+
+#cit-analytics-box {
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(107, 79, 140, 0.28);
+  border-left: 4px solid #6b4f8c;
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.cit-bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 7px;
+}
+
+.cit-bar-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 26px;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+}
+
+.cit-bar-track {
+  height: 8px;
+  background: rgba(43, 38, 34, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cit-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.curated-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fdf3d7;
+  color: #8a5607;
+  border: 1px solid #d9b05c;
+  margin-right: 4px;
+}
+
+.zhu-tab-row {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 7px;
+}
+
+.zhu-tab-btn {
+  border: 1px solid rgba(176, 106, 36, 0.3);
+  background: rgba(255, 255, 255, 0.72);
+  color: #7d4c17;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.zhu-tab-btn.is-active {
+  background: #b06a24;
+  color: #fff;
+  border-color: #b06a24;
+}
+
+.zhu-ja-panel {
+  background: rgba(255, 253, 246, 0.9);
+  border: 1px solid rgba(184, 125, 30, 0.28);
+  border-radius: 7px;
+  padding: 9px 11px;
+  margin-bottom: 8px;
+  font-size: calc(12.6px * var(--text-scale));
+  line-height: 1.65;
+  color: #2f261c;
+}
+
+.zhu-ja-title {
+  font-weight: 700;
+  font-size: calc(13px * var(--text-scale));
+  color: #8a531a;
+  margin-bottom: 4px;
+}
+
+.zhu-ja-highlights {
+  margin: 6px 0 0 16px;
+  padding: 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #4d4034;
+}
+
+.zhu-quote-box {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: #fff9ec;
+  border-left: 3px solid #b87d1e;
+  border-radius: 5px;
+}
+
+.zhu-quote-zh {
+  font-family: var(--serif-stack);
+  font-size: calc(12.5px * var(--text-scale));
+  font-weight: 600;
+  color: #5c370b;
+  margin-bottom: 4px;
+  line-height: 1.6;
+}
+
+.zhu-quote-ja {
+  font-size: calc(12px * var(--text-scale));
+  color: #362d24;
+  line-height: 1.6;
+}
+
+mark.cit-hit-mark {
+  background: #ffe0cc;
+  color: #8b2500;
+  font-weight: 700;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.related-box {
+  margin-top: 9px;
+  padding: 8px 10px;
+  background: #f0f6fa;
+  border: 1px solid rgba(31, 95, 139, 0.28);
+  border-radius: 7px;
+}
+
+.related-box-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--water-ink);
+  margin-bottom: 5px;
+}
+
+.related-jump-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(31, 95, 139, 0.3);
+  background: #fff;
+  color: var(--text-main);
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: all 0.14s ease;
+}
+
+.related-jump-btn:hover {
+  border-color: var(--vermilion);
+  background: #fff8f4;
+  color: var(--vermilion);
+}
+
+.related-jump-meta {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* 「和訳デフォルト＋原文を読む」UI */
+.sec-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sec-head-row .section-mini-title {
+  margin-bottom: 0;
+}
+
+.read-orig-btn {
+  border: 1px solid rgba(31, 95, 139, 0.35);
+  background: #fff;
+  color: var(--water-ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.read-orig-btn:hover {
+  background: rgba(31, 95, 139, 0.1);
+}
+
+.read-orig-btn.is-open {
+  background: var(--water-ink);
+  color: #fff;
+  border-color: var(--water-ink);
+}
+
+.read-orig-btn.is-zhu {
+  border-color: rgba(176, 106, 36, 0.45);
+  color: #8a531a;
+}
+
+.read-orig-btn.is-zhu:hover {
+  background: rgba(176, 106, 36, 0.12);
+}
+
+.read-orig-btn.is-zhu.is-open {
+  background: #b06a24;
+  color: #fff;
+  border-color: #b06a24;
+}
+
+.zhu-ja-full {
+  font-size: calc(13px * var(--text-scale));
+  line-height: 1.85;
+  color: #2b241d;
+  white-space: pre-wrap;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+#genealogy-card.is-expanded .zhu-ja-full {
+  max-height: 520px;
+}
+
+.orig-reveal-wrap {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(43, 38, 34, 0.2);
+}
+
+.orig-reveal-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.passage-list-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid rgba(43, 38, 34, 0.11);
+  background: rgba(255, 253, 249, 0.85);
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  transition: all 0.14s ease;
+}
+
+.passage-list-item:hover {
+  border-color: var(--water-ink);
+  background: #fff;
+  transform: translateX(2px);
+}
+
+.passage-list-item.is-selected {
+  border-color: var(--vermilion);
+  background: #fff8f5;
+  box-shadow: 0 2px 8px rgba(181, 69, 47, 0.12);
+}
+
+.pli-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.pli-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.pli-jing {
+  font-family: var(--serif-stack);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+/* 詳細ポップアップカード #genealogy-card */
+#genealogy-card {
+  width: 380px;
+  max-height: calc(100% - 76px);
+  top: 14px;
+  right: 14px;
+}
+
+#genealogy-card.is-expanded {
+  width: min(680px, calc(100% - 28px));
+  max-height: calc(100% - 28px);
+}
+
+.card-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.card-nav-btn {
+  flex: 1;
+  border: 1px solid rgba(43, 38, 34, 0.18);
+  background: #fff;
+  color: var(--text-main);
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.card-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.card-nav-btn:not(:disabled):hover {
+  border-color: var(--water-ink);
+  color: var(--water-ink);
+}
+
+.precision-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-right: 5px;
+}
+
+.precision-pill.is-anchor {
+  background: #e6f2ec;
+  color: #1f5d3e;
+  border: 1px solid #9ecdb5;
+}
+
+.precision-pill.is-yangtu {
+  background: #eaf1f8;
+  color: #1f4e79;
+  border: 1px solid #a9c4de;
+}
+
+.precision-pill.is-mythic {
+  background: #f5ece0;
+  color: #8a531a;
+  border: 1px solid #dfc198;
+}
+
+.precision-pill.is-interp {
+  background: #fdf0ed;
+  color: #9e3d2b;
+  border: 1px solid #e6b4a8;
+}
+
+.jing-box {
+  background: #f4f8fb;
+  border: 1px solid rgba(31, 95, 139, 0.24);
+  border-left: 4px solid var(--water-ink);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.section-mini-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--water-ink);
+  margin-bottom: 4px;
+}
+
+.jing-orig {
+  font-family: var(--serif-stack);
+  font-size: calc(14px * var(--text-scale));
+  font-weight: 700;
+  color: #1d2d3b;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.jing-ja {
+  font-size: calc(13px * var(--text-scale));
+  color: #2b2622;
+  line-height: 1.65;
+}
+
+.jing-note {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: #4d5d6b;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.zhu-box {
+  background: #fbf8f1;
+  border: 1px solid rgba(176, 106, 36, 0.26);
+  border-left: 4px solid #b06a24;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.zhu-orig {
+  font-family: var(--serif-stack);
+  font-size: calc(12.8px * var(--text-scale));
+  color: #362e26;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+#genealogy-card.is-expanded .zhu-orig {
+  max-height: 440px;
+}
+
+.gloss-term {
+  display: inline;
+  border: none;
+  background: rgba(31, 95, 139, 0.12);
+  color: #144d75;
+  border-bottom: 1px dashed #1f5f8b;
+  padding: 0 2px;
+  border-radius: 3px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.gloss-term:hover,
+.gloss-term.is-active {
+  background: rgba(181, 69, 47, 0.16);
+  color: #8b2500;
+  border-bottom-color: #8b2500;
+}
+
+#glossary-popup {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: #fffdf7;
+  border: 1px solid rgba(181, 69, 47, 0.35);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(43, 38, 34, 0.1);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.gloss-pop-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.gloss-pop-term {
+  font-weight: 700;
+  color: var(--vermilion);
+  font-size: 13px;
+}
+
+.gloss-pop-cat {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(43, 38, 34, 0.08);
+  color: var(--text-secondary);
+}
+
+.ner-group-block {
+  margin-top: 8px;
+  font-size: 11.5px;
+}
+
+.ner-group-title {
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.ner-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ner-tag {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(43, 38, 34, 0.06);
+  border: 1px solid rgba(43, 38, 34, 0.12);
+  color: var(--text-main);
+}
+
+/* ボトムドック */
+#scrubber-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px;
+}
+
+.sys-dock-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 2px;
+}
+
+.sys-dock-btn {
+  border: 1px solid rgba(43, 38, 34, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.sys-dock-btn:hover {
+  background: #fff;
+  color: var(--text-main);
+  border-color: var(--water-ink);
+}
+
+.sys-dock-btn.is-active {
+  background: var(--water-ink);
+  color: #fff;
+  border-color: var(--water-ink);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(31, 95, 139, 0.25);
+}
+
+/* モーダル */
+.sjw-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(30, 26, 22, 0.48);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.sjw-modal-panel {
+  width: min(720px, 96vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  background: #faf6ed;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  padding: 20px 22px;
+}
+
+.sjw-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.dl-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text-main);
+  background: #fff;
+  border: 1px solid rgba(43, 38, 34, 0.16);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 12px;
+}
+
+.dl-card:hover {
+  border-color: var(--water-ink);
+  color: var(--water-ink);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* 右側折りたたみボタン */
+#act-toggle-pane {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 18;
+  border: 1px solid var(--hairline);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  background: rgba(250, 246, 237, 0.92);
+  color: var(--text-secondary);
+  padding: 10px 4px;
+  font-size: 11px;
+  writing-mode: vertical-rl;
+}
+
+/* canvas bottom-right dock */
+#canvas-br-dock {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+@media (max-width: 960px) {
+  #workspace-body {
+    grid-template-columns: minmax(0, 1fr) 290px;
+  }
+  #genealogy-card {
+    width: calc(100% - 24px);
+    left: 12px;
+    right: 12px;
+  }
+  #lm-cat-bar {
+    max-width: calc(100% - 28px);
+  }
+}

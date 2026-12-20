@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>水經注 · 歴史水系GIS（全四十巻完全版・125水系・713条）</title>
+  <meta name="description" content="北魏・酈道元撰『水經注』（Wikisource底本）の全40巻＋原序（全125水系／項目・713条・8,855沿線スポット）を可視化したインタラクティブ歴史水系GIS完全版。" />
+  <meta name="theme-color" content="#f3eee4" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/shuijingzhu.css" />
+</head>
+<body>
+  <div id="atlas-shell">
+    <header id="nav-bar">
+      <div class="brand-group">
+        <h1 id="site-heading">
+          <a class="home-link" id="act-home" href="./" title="全体表示にリセット">
+            <span class="seal-mark" id="txt-seal">水經注</span>
+          </a>
+          <span class="subtitle-mark" id="txt-subtitle">歴史水系輿図</span>
+        </h1>
+        <span class="proto-badge">全四十巻完全版（125水系）</span>
+      </div>
+
+      <div class="control-strip" role="toolbar" aria-label="解析モードとレイヤー切替">
+        <div class="mode-switch-group" role="group" aria-label="解析表示モード">
+          <button type="button" class="mode-switch-btn is-active" data-mode="atlas" title="復元流路・經文ノード・ズーム時の沿線古跡を表示">水系輿図</button>
+          <button type="button" class="mode-switch-btn" data-mode="trace" title="上流から下流へ1条ずつカメラ追従しながら經注を辿る">流下トレース</button>
+          <button type="button" class="mode-switch-btn" data-mode="network" title="支流合流（注之）と分流（出焉）の方向ベクトルを強調">支流・合流網</button>
+          <button type="button" class="mode-switch-btn" data-mode="landmarks" title="酈道元注から抽出した支流・故城・山岳・関津・祠廟陵墓を表示">沿線古跡</button>
+          <button type="button" class="mode-switch-btn" data-mode="citations" title="『地理志』『山海經』『魏土地記』など引用典籍の地域分布を可視化">典籍分布</button>
+        </div>
+
+        <div class="font-scale-widget" title="地図および解説パネルの文字サイズを調整">
+          <button type="button" id="act-font-dec" class="font-step-btn" title="文字を小さく">A-</button>
+          <input type="range" id="inp-font-scale" min="80" max="150" step="5" value="100" aria-label="文字サイズ調整" />
+          <button type="button" id="act-font-inc" class="font-step-btn" title="文字を大きく">A+</button>
+          <span id="lbl-font-scale" class="font-scale-pct" title="クリックで100%にリセット">100%</span>
+        </div>
+
+        <button id="act-layers-menu" class="action-btn subtle" type="button" aria-expanded="false" aria-controls="layers-popover">
+          <span>レイヤー ▾</span>
+        </button>
+
+        <button id="act-preface-modal" class="action-btn subtle" type="button" title="酈道元『水經注』原序を表示">
+          <span>原序</span>
+        </button>
+
+        <button id="act-data-modal" class="action-btn subtle" type="button" title="GeoJSON・精度レポート・全40巻展開手順を表示">
+          <span>データ・精度</span>
+        </button>
+      </div>
+
+      <div id="layers-popover" class="layers-popover is-hidden" role="dialog" aria-label="地図レイヤー設定">
+        <div class="layers-pop-section">
+          <div class="layers-pop-heading">表示レイヤー</div>
+          <div class="layers-pop-grid">
+            <label><input type="checkbox" id="chk-terrain" checked /> 地形レリーフ</label>
+            <label style="display:flex;align-items:center;gap:4px;width:100%;">地形の表示
+              <select id="sel-terrain-style" aria-label="地形ベースマップの表示スタイル">
+                <option value="color">色別標高＋陰影起伏</option>
+                <option value="mono">モノクロ陰影（旧）</option>
+              </select>
+            </label>
+            <label><input type="checkbox" id="chk-hydro-bg" checked /> 北魏期水系（520年）</label>
+            <label><input type="checkbox" id="chk-provinces" checked /> 現代省境（参考）</label>
+            <label><input type="checkbox" id="chk-myth" checked /> 西域・伏流伝説区間</label>
+            <label><input type="checkbox" id="chk-confluences" checked /> 合流・分流矢印</label>
+            <label><input type="checkbox" id="chk-landmarks" checked /> 注文沿線スポット</label>
+            <label><input type="checkbox" id="chk-node-labels" checked /> 經文ノードラベル</label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="workspace-body">
+      <div id="viewport-frame">
+        <div id="svg-stage-wrap">
+          <svg id="atlas-svg" class="terrain-active" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="水經注 歴史水系GIS">
+            <defs>
+              <linearGradient id="terrain-fade-h" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" class="terrain-edge-stop" />
+                <stop offset="4.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="94.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="100%" class="terrain-edge-stop" />
+              </linearGradient>
+              <linearGradient id="terrain-fade-v" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" class="terrain-edge-stop" />
+                <stop offset="4.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="94.5%" class="terrain-edge-stop" stop-opacity="0" />
+                <stop offset="100%" class="terrain-edge-stop" />
+              </linearGradient>
+              <marker id="arrow-inflow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1f5f8b" />
+              </marker>
+              <marker id="arrow-outflow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b5452f" />
+              </marker>
+            </defs>
+            <rect id="ocean-bg" x="-2000" y="-2000" width="6000" height="6000" />
+            <g id="camera-rig">
+              <g id="grp-terrain">
+                <image id="terrain-relief-img" href="assets/terrain_relief_color.webp" x="-80" y="-40" width="1160" height="780" preserveAspectRatio="none" />
+                <rect x="-80" y="-40" width="1160" height="780" fill="url(#terrain-fade-h)" />
+                <rect x="-80" y="-40" width="1160" height="780" fill="url(#terrain-fade-v)" />
+              </g>
+              <g id="grp-provinces"></g>
+              <g id="grp-hydro-bg"></g>
+              <g id="grp-rivers"></g>
+              <g id="grp-confluences"></g>
+              <g id="grp-landmarks"></g>
+              <g id="grp-citations"></g>
+              <g id="grp-trace-highlight"></g>
+              <g id="grp-jing-nodes"></g>
+              <g id="grp-labels"></g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 沿線古跡カテゴリフィルタバー -->
+        <div id="lm-cat-bar" class="is-hidden" role="group" aria-label="沿線古跡カテゴリ">
+          <button type="button" class="lm-cat-pill is-active" data-cat="ALL">すべて</button>
+          <button type="button" class="lm-cat-pill" data-cat="支流">💧 支流</button>
+          <button type="button" class="lm-cat-pill" data-cat="故城">🏯 故城</button>
+          <button type="button" class="lm-cat-pill" data-cat="山岳">⛰ 山岳</button>
+          <button type="button" class="lm-cat-pill" data-cat="関津">⛩ 関津</button>
+          <button type="button" class="lm-cat-pill" data-cat="祠廟・陵墓">🪦 祠廟・陵墓</button>
+        </div>
+
+        <!-- 引用典籍分布フィルタバー -->
+        <div id="cit-bar" class="is-hidden" role="group" aria-label="引用典籍分布フィルタ">
+          <button type="button" class="cit-bar-pill is-active" data-cit-book="ALL">引用密度（全体）</button>
+          <button type="button" class="cit-bar-pill" data-cit-book="地理志">地理志</button>
+          <button type="button" class="cit-bar-pill" data-cit-book="山海經">山海經</button>
+          <button type="button" class="cit-bar-pill" data-cit-book="竹書紀年">竹書紀年</button>
+          <button type="button" class="cit-bar-pill" data-cit-book="十三州志">十三州志</button>
+          <button type="button" class="cit-bar-pill" data-cit-book="魏土地記">魏土地記</button>
+          <select id="sel-cit-book" aria-label="全22典籍から選択"></select>
+        </div>
+
+        <!-- 流下トレース操作バー -->
+        <div id="trace-bar" class="is-hidden" role="group" aria-label="流下トレース操作">
+          <select id="sel-trace-river" aria-label="トレース対象河川"></select>
+          <button type="button" class="trace-btn" id="act-trace-prev">◀ 上流</button>
+          <button type="button" class="trace-btn is-primary" id="act-trace-play">▶ 自動流下</button>
+          <button type="button" class="trace-btn" id="act-trace-next">下流 ▶</button>
+          <span class="trace-progress" id="lbl-trace-progress">1 / 10</span>
+        </div>
+
+        <div id="map-key" aria-live="polite"></div>
+
+        <div id="canvas-br-dock">
+          <div style="display:flex;gap:4px;align-items:center;">
+            <button id="act-zoom-in" class="canvas-reset-btn" type="button" title="拡大">＋</button>
+            <button id="act-zoom-out" class="canvas-reset-btn" type="button" title="縮小">－</button>
+            <button id="act-reset-camera" class="canvas-reset-btn" type="button" title="現在の水系にリセット">全体表示</button>
+          </div>
+          <div id="scale-bar-box" aria-hidden="true">
+            <div class="scale-label" id="scale-label-text">500 km（約1,205北魏里）</div>
+            <div class="scale-ruler" id="scale-ruler-bar"></div>
+          </div>
+        </div>
+
+        <button id="act-toggle-pane" type="button" title="側欄を開閉">側欄</button>
+
+        <!-- 經注併記・グロッサリー詳細カード -->
+        <div id="genealogy-card" class="is-hidden" role="dialog" aria-label="水經注 經注詳細">
+          <div class="genealogy-header">
+            <div class="genealogy-heading-group">
+              <div class="genealogy-tag" id="txt-card-kicker">水經注 · 經注考証</div>
+              <div id="genealogy-heading" class="genealogy-title"></div>
+            </div>
+            <div class="genealogy-header-actions">
+              <button id="act-expand-card" class="icon-close gen-expand-btn" type="button" title="拡大/縮小">⤢</button>
+              <button id="act-close-card" class="icon-close" type="button" title="閉じる">✕</button>
+            </div>
+          </div>
+          <div id="genealogy-sub" class="genealogy-sub"></div>
+          <div id="genealogy-body" class="genealogy-body"></div>
+        </div>
+
+        <div id="hover-tip" class="is-hidden" role="tooltip"></div>
+        <div id="gesture-guide">ホイール拡大縮小 · ドラッグ移動 · ノードクリックで經文和訳と酈道元注（用語解説付）を表示</div>
+      </div>
+
+      <aside id="chronicle-pane" aria-label="水系・巻別詳細">
+        <div class="search-box-wrap">
+          <input type="text" id="inp-search" placeholder="地名・河川・現代地名・典籍で検索..." aria-label="検索" />
+          <button type="button" id="act-clear-search" class="is-hidden" title="クリア">✕</button>
+        </div>
+        <button type="button" id="act-curated-only" class="curated-toggle-btn" title="手作業による詳説・名文和訳が付いた重要条（53条）のみ表示">
+          ★ 名文・詳説和訳のみ（53条）
+        </button>
+        <div id="cit-analytics-box" class="is-hidden"></div>
+
+        <div class="dynasty-banner" id="sys-banner">
+          <div class="dynasty-title-row">
+            <h2 id="sys-title">全収録水系（プロトタイプ）</h2>
+            <span id="sys-span" class="span-label">卷1〜5・卷15</span>
+          </div>
+          <div class="seat-row">
+            <span class="seat-tag">流路</span>
+            <span id="sys-course" style="font-size:11.5px;"></span>
+          </div>
+        </div>
+
+        <p id="sys-summary" class="dynasty-desc"></p>
+        <p id="sys-note" style="font-size:11.5px;color:var(--text-secondary);margin:0;line-height:1.55;"></p>
+
+        <div id="sys-stats-container"></div>
+
+        <div>
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-secondary);margin-bottom:2px;">主な引用典籍（クリックで検索）</div>
+          <div id="sys-citations" class="cit-chip-row"></div>
+        </div>
+
+        <div class="milestone-section">
+          <h3 id="txt-passages-heading">上流 → 下流 經文一覧</h3>
+          <div id="sub-filter-bar" class="sub-filter-bar is-hidden" role="group" aria-label="巻・支流サブフィルタ"></div>
+          <div id="passage-list-container"></div>
+        </div>
+
+        <div class="disclaimer-box">
+          ※底本：Wikisource『水經注』／基礎地理：taiping-huanyuji-atlas（CHGIS準拠・北魏520年水系）／地形：Natural Earth（パブリックドメイン）／座標：譚其驤『中国歴史地図集』準拠のアンカー＋注文抽出スポットは東洋文庫『水経注図』DB本図の地名座標へ割当（未一致分のみ流路線形補間）。
+        </div>
+      </aside>
+    </main>
+
+    <footer id="scrubber-dock" aria-label="水系・巻切替">
+      <div class="sys-dock-strip" id="sys-dock-list"></div>
+      <div class="year-stepper">
+        <button id="act-sys-prev" class="step-nav-btn" type="button" title="前の水系・巻へ">‹</button>
+        <span class="unit-label" id="lbl-active-sys" style="min-width:86px;text-align:center;font-weight:600;">全収録水系</span>
+        <button id="act-sys-next" class="step-nav-btn" type="button" title="次の水系・巻へ">›</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 原序モーダル -->
+  <div id="preface-modal" class="sjw-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-label="水經注原序">
+    <div class="sjw-modal-panel">
+      <div class="sjw-modal-header">
+        <h2 id="pref-modal-title">『水經注』原序</h2>
+        <button type="button" class="icon-close" id="act-close-preface">✕</button>
+      </div>
+      <div id="pref-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- データ・精度検証モーダル -->
+  <div id="data-modal" class="sjw-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-label="データ・精度レポート">
+    <div class="sjw-modal-panel">
+      <div class="sjw-modal-header">
+        <h2>データ構成・座標精度レポート・全40巻展開</h2>
+        <button type="button" class="icon-close" id="act-close-data">✕</button>
+      </div>
+      <div id="data-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/china_geo_data.js"></script>
+  <script src="js/shuijingzhu_atlas_data.js"></script>
+  <script src="js/shuijingzhu_atlas_texts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

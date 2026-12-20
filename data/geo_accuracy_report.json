@@ -1,0 +1,128 @@
+{
+  "total_volumes": 40,
+  "total_rivers": 125,
+  "total_passages": 713,
+  "anchored_passages": 489,
+  "passage_anchor_breakdown": {
+    "mythic": 6,
+    "anchor": 462,
+    "region": 21,
+    "interpolated": 224
+  },
+  "passage_anchor_rate_pct": 68.6,
+  "jing_ja_translated": 713,
+  "jing_ja_manual": 242,
+  "jing_ja_auto": 471,
+  "jing_ja_coverage_pct": 100.0,
+  "curated_zhu_ja_count": 53,
+  "auto_digest_zhu_ja_count": 585,
+  "zhu_ja_full_count": 638,
+  "zhu_with_text_total": 638,
+  "zhu_ja_full_coverage_pct": 100.0,
+  "no_zhu_count": 75,
+  "citing_passages_total": 465,
+  "citation_catalog_count": 22,
+  "zhu_landmarks_total": 8855,
+  "zhu_landmarks_exact": 294,
+  "zhu_landmarks_ref_geo": 27,
+  "zhu_landmarks_yangtu": 3010,
+  "zhu_landmarks_yangtu_pct": 34.0,
+  "zhu_landmarks_yangtu_levels": {
+    "0": 2275,
+    "1": 636,
+    "2": 90,
+    "3": 9
+  },
+  "zhu_landmarks_interpolated": 5524,
+  "confluences_total": 77,
+  "glossary_terms": 159,
+  "top_citations": [
+    {
+      "name": "地理志",
+      "count": 168
+    },
+    {
+      "name": "春秋",
+      "count": 140
+    },
+    {
+      "name": "左傳",
+      "count": 98
+    },
+    {
+      "name": "山海經",
+      "count": 81
+    },
+    {
+      "name": "竹書紀年",
+      "count": 62
+    },
+    {
+      "name": "史記",
+      "count": 58
+    },
+    {
+      "name": "郡國志",
+      "count": 58
+    },
+    {
+      "name": "漢書",
+      "count": 44
+    },
+    {
+      "name": "地理風俗記",
+      "count": 44
+    },
+    {
+      "name": "十三州志",
+      "count": 39
+    },
+    {
+      "name": "尚書",
+      "count": 39
+    },
+    {
+      "name": "詩",
+      "count": 37
+    },
+    {
+      "name": "魏土地記",
+      "count": 33
+    },
+    {
+      "name": "爾雅",
+      "count": 32
+    },
+    {
+      "name": "晉書",
+      "count": 30
+    },
+    {
+      "name": "尚書・禹貢",
+      "count": 29
+    },
+    {
+      "name": "述征記",
+      "count": 20
+    },
+    {
+      "name": "國語",
+      "count": 19
+    },
+    {
+      "name": "淮南子",
+      "count": 18
+    },
+    {
+      "name": "史記音義",
+      "count": 18
+    }
+  ],
+  "cat_breakdown": {
+    "故城": 2235,
+    "山岳": 1837,
+    "支流": 2523,
+    "関津": 1360,
+    "祠廟・陵墓": 900
+  }
+}

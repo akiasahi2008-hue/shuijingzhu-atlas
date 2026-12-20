@@ -1,0 +1,927 @@
+{
+  "fix_date": "2026-12-20",
+  "source": {
+    "yangtu_db": "東洋文庫水経注図データベース https://static.toyobunko-lab.jp/suikeichuzu/",
+    "index_url": "https://toyobunko-lab.jp/app/suikeichuzu/data/index_river.json",
+    "index_records_total": 23099,
+    "main_map_records": 21245,
+    "main_map_size_px": [
+      43890,
+      38875
+    ],
+    "ink_breakdown": {
+      "朱": 7723,
+      "墨": 13522
+    }
+  },
+  "georeference": {
+    "n_controls": 59,
+    "polynomial_degree": 2,
+    "train_km": {
+      "median": 13.6,
+      "mean": 18.5,
+      "max": 101.0
+    },
+    "loo_km": {
+      "median": 15.1,
+      "mean": 22.4,
+      "max": 171.7
+    },
+    "note": "全体図をWGS84へ2次多項式で近似（scripts/yangtu_geo.py）。残差は図の歪み・接合・制御点の年代差を含む。"
+  },
+  "nodes": {
+    "total": 713,
+    "matched_same_vol": 161,
+    "n": 161,
+    "median_km": 14.9,
+    "mean_km": 17.1,
+    "p90_km": 33.8,
+    "max_km": 49.6,
+    "le_50km_pct": 100.0,
+    "le_100km_pct": 100.0,
+    "gt_100km": 0,
+    "gt_300km": 0,
+    "mismatch_gt_50km": 0,
+    "mismatch_gt_100km": 0,
+    "by_precision": {
+      "anchor": {
+        "n": 152,
+        "median_km": 14.0,
+        "mean_km": 16.1,
+        "p90_km": 33.1,
+        "max_km": 45.6,
+        "le_50km_pct": 100.0,
+        "le_100km_pct": 100.0,
+        "gt_100km": 0,
+        "gt_300km": 0
+      },
+      "interpolated": {
+        "n": 9,
+        "median_km": 29.1,
+        "mean_km": 33.8,
+        "p90_km": 48.2,
+        "max_km": 49.6,
+        "le_50km_pct": 100.0,
+        "le_100km_pct": 100.0,
+        "gt_100km": 0,
+        "gt_300km": 0
+      }
+    }
+  },
+  "landmarks": {
+    "total": 8855,
+    "interpolated_before": 8534,
+    "nearest_total": 5845,
+    "matched_total": 986,
+    "unmatched_total": 4859,
+    "unmatched_by_coord_method": {
+      "interpolated": 4755,
+      "exact": 93,
+      "ref_geo": 11
+    },
+    "by_coord_method": {
+      "exact": {
+        "total": 294,
+        "matched": 201,
+        "unmatched": 93,
+        "n": 201,
+        "median_km": 11.2,
+        "mean_km": 47.8,
+        "p90_km": 36.4,
+        "max_km": 1697.5,
+        "le_50km_pct": 92.5,
+        "le_100km_pct": 93.5,
+        "gt_100km": 13,
+        "gt_300km": 6
+      },
+      "ref_geo": {
+        "total": 27,
+        "matched": 16,
+        "unmatched": 11,
+        "n": 16,
+        "median_km": 37.7,
+        "mean_km": 69.5,
+        "p90_km": 109.2,
+        "max_km": 340.9,
+        "le_50km_pct": 56.2,
+        "le_100km_pct": 87.5,
+        "gt_100km": 2,
+        "gt_300km": 1
+      },
+      "yangtu": {
+        "total": 3010,
+        "assigned": 3010
+      },
+      "interpolated": {
+        "total": 5524,
+        "matched": 769,
+        "unmatched": 4755,
+        "n": 769,
+        "median_km": 259.0,
+        "mean_km": 385.0,
+        "p90_km": 839.1,
+        "max_km": 3830.5,
+        "le_50km_pct": 9.1,
+        "le_100km_pct": 17.7,
+        "gt_100km": 633,
+        "gt_300km": 326
+      }
+    },
+    "yangtu": {
+      "total": 3010,
+      "by_level": {
+        "0": 2275,
+        "1": 636,
+        "2": 90,
+        "3": 9
+      },
+      "d_seg_km": {
+        "p25": 10.7,
+        "p50": 23.1,
+        "p75": 43.0,
+        "p90": 71.4,
+        "p95": 93.0,
+        "p99": 138.7,
+        "max": 217.2,
+        "mean": 31.8
+      },
+      "d_le_50km_pct": 80.5,
+      "d_le_100km_pct": 96.0,
+      "d_gt_100km": 120,
+      "d_gt_150km": 20,
+      "d_gt_100km_anchor": 45,
+      "same_vol": 2952,
+      "water_exact": 2750,
+      "water_partial": 3,
+      "water_none": 257,
+      "far_examples": [
+        {
+          "id": "lm_05871",
+          "name": "柴阜",
+          "vol": 26,
+          "river_name": "汶水",
+          "yangtu_label": "柴阜山",
+          "level": 1,
+          "d_km": 217.2,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
+          "id": "lm_05876",
+          "name": "管寧冢",
+          "vol": 26,
+          "river_name": "汶水",
+          "yangtu_label": "管寍冢",
+          "level": 0,
+          "d_km": 214.0,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
+          "id": "lm_04189",
+          "name": "强水",
+          "vol": 20,
+          "river_name": "漾水",
+          "yangtu_label": "即強水",
+          "level": 1,
+          "d_km": 210.3,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
+          "id": "lm_08282",
+          "name": "第四嶺",
+          "vol": 38,
+          "river_name": "湘水",
+          "yangtu_label": "五嶺之第四嶺",
+          "level": 1,
+          "d_km": 205.9,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
+          "id": "lm_08268",
+          "name": "萌渚之水",
+          "vol": 38,
+          "river_name": "湘水",
+          "yangtu_label": "萌渚水",
+          "level": 1,
+          "d_km": 198.5,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
+          "id": "lm_08288",
+          "name": "萌渚",
+          "vol": 38,
+          "river_name": "湘水",
+          "yangtu_label": "萌渚水",
+          "level": 1,
+          "d_km": 198.5,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
+          "id": "lm_02089",
+          "name": "信成亭",
+          "vol": 9,
+          "river_name": "淇水",
+          "yangtu_label": "信成",
+          "level": 1,
+          "d_km": 192.6,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
+          "id": "lm_02090",
+          "name": "水東城",
+          "vol": 9,
+          "river_name": "淇水",
+          "yangtu_label": "水東城",
+          "level": 0,
+          "d_km": 191.4,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
+          "id": "lm_04499",
+          "name": "潁陰城",
+          "vol": 22,
+          "river_name": "潁水",
+          "yangtu_label": "潁陰",
+          "level": 1,
+          "d_km": 188.1,
+          "same_vol": true,
+          "water_match": 2
+        },
+        {
+          "id": "lm_02086",
+          "name": "界城",
+          "vol": 9,
+          "river_name": "淇水",
+          "yangtu_label": "界城亭",
+          "level": 1,
+          "d_km": 173.4,
+          "same_vol": true,
+          "water_match": 0
+        }
+      ],
+      "same_vol_pct": 98.1,
+      "water_le1": 2753,
+      "water_le1_pct": 91.5,
+      "both_region": 2737,
+      "pct_of_interpolated": 35.3
+    },
+    "all_matched": {
+      "n": 986,
+      "median_km": 195.8,
+      "mean_km": 311.1,
+      "p90_km": 732.5,
+      "max_km": 3830.5,
+      "le_50km_pct": 26.9,
+      "le_100km_pct": 34.3,
+      "gt_100km": 648,
+      "gt_300km": 333
+    },
+    "same_vol_matches": {
+      "n": 514,
+      "median_km": 63.3,
+      "mean_km": 137.8,
+      "p90_km": 350.6,
+      "max_km": 1497.3,
+      "le_50km_pct": 47.1,
+      "le_100km_pct": 55.4,
+      "gt_100km": 229,
+      "gt_300km": 72,
+      "note": "yangtu 以外の同一巻に同名地名があるもの。最も保守的な比較。"
+    },
+    "anchored_exact_refgeo_matches": {
+      "n": 217,
+      "median_km": 12.0,
+      "mean_km": 49.4,
+      "p90_km": 46.1,
+      "max_km": 1697.5,
+      "le_50km_pct": 89.9,
+      "le_100km_pct": 93.1,
+      "gt_100km": 15,
+      "gt_300km": 7,
+      "gt_50km": 22
+    },
+    "interpolated_matches": {
+      "n": 769,
+      "median_km": 259.0,
+      "mean_km": 385.0,
+      "p90_km": 839.1,
+      "max_km": 3830.5,
+      "le_50km_pct": 9.1,
+      "le_100km_pct": 17.7,
+      "gt_100km": 633,
+      "gt_300km": 326
+    },
+    "by_status_same_vol": {
+      "mismatch": 141,
+      "ok": 242,
+      "mismatch_ambiguous": 88,
+      "warn": 43
+    }
+  },
+  "matcher_benchmark": {
+    "n_anchored_total": 321,
+    "n_assigned": 167,
+    "anchor_dist_km": {
+      "p25": 2.6,
+      "p50": 12.3,
+      "p75": 27.0,
+      "p90": 58.6,
+      "p95": 82.4,
+      "p99": 223.3,
+      "max": 650.4,
+      "mean": 25.9
+    },
+    "le_25km_pct": 73.1,
+    "le_50km_pct": 88.6,
+    "le_80km_pct": 94.6,
+    "gt_50km": 19,
+    "gt_80km": 9,
+    "gt_100km": 6,
+    "by_level": {
+      "0": 120,
+      "1": 43,
+      "2": 4
+    },
+    "note": "exact/ref_geo スポットのアンカー座標と、マッチャーが選んだ図ラベル座標との距離。図とアンカーが同じ場所を指していれば小さく、解釈差・誤アンカーがあれば大きくなる。"
+  },
+  "matcher_benchmark_far": [
+    {
+      "id": "lm_07665",
+      "name": "彭城",
+      "cat": "故城",
+      "vol": 35,
+      "river_name": "江水",
+      "coord_method": "exact",
+      "yangtu_label": "彭城口",
+      "level": 1,
+      "d_seg_km": 10.8,
+      "anchor_dist_km": 650.4,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 113.118,
+      "yangtu_lat": 29.5463,
+      "local_lon": 117.2,
+      "local_lat": 34.26
+    },
+    {
+      "id": "lm_01370",
+      "name": "汾水",
+      "cat": "支流",
+      "vol": 6,
+      "river_name": "晉水",
+      "coord_method": "exact",
+      "yangtu_label": "汾水",
+      "level": 0,
+      "d_seg_km": 28.9,
+      "anchor_dist_km": 294.2,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 112.2725,
+      "yangtu_lat": 37.9081,
+      "local_lon": 110.75,
+      "local_lat": 35.56
+    },
+    {
+      "id": "lm_01314",
+      "name": "汾水",
+      "cat": "支流",
+      "vol": 6,
+      "river_name": "文水",
+      "coord_method": "exact",
+      "yangtu_label": "汾水",
+      "level": 0,
+      "d_seg_km": 43.3,
+      "anchor_dist_km": 186.7,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 111.7641,
+      "yangtu_lat": 37.0266,
+      "local_lon": 110.75,
+      "local_lat": 35.56
+    },
+    {
+      "id": "lm_06022",
+      "name": "嶓冢",
+      "cat": "祠廟・陵墓",
+      "vol": 27,
+      "river_name": "沔水",
+      "coord_method": "exact",
+      "yangtu_label": "嶓冢山",
+      "level": 1,
+      "d_seg_km": 14.2,
+      "anchor_dist_km": 136.4,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 106.2872,
+      "yangtu_lat": 32.987,
+      "local_lon": 105.62,
+      "local_lat": 34.08
+    },
+    {
+      "id": "lm_02616",
+      "name": "恒山",
+      "cat": "山岳",
+      "vol": 11,
+      "river_name": "滱水",
+      "coord_method": "exact",
+      "yangtu_label": "恆山",
+      "level": 0,
+      "d_seg_km": 14.4,
+      "anchor_dist_km": 114.8,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 114.5103,
+      "yangtu_lat": 38.8486,
+      "local_lon": 113.72,
+      "local_lat": 39.68
+    },
+    {
+      "id": "lm_08445",
+      "name": "零陵",
+      "cat": "祠廟・陵墓",
+      "vol": 38,
+      "river_name": "灕水",
+      "coord_method": "exact",
+      "yangtu_label": "零陵",
+      "level": 0,
+      "d_seg_km": 30.6,
+      "anchor_dist_km": 104.4,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 110.8902,
+      "yangtu_lat": 25.7477,
+      "local_lon": 111.62,
+      "local_lat": 26.42
+    },
+    {
+      "id": "lm_00911",
+      "name": "漯水",
+      "cat": "支流",
+      "vol": 5,
+      "river_name": "河水",
+      "coord_method": "exact",
+      "yangtu_label": "漯水",
+      "level": 0,
+      "d_seg_km": 5.5,
+      "anchor_dist_km": 93.7,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 115.6767,
+      "yangtu_lat": 36.085,
+      "local_lon": 116.32,
+      "local_lat": 36.75
+    },
+    {
+      "id": "lm_00432",
+      "name": "隰城",
+      "cat": "故城",
+      "vol": 3,
+      "river_name": "河水",
+      "coord_method": "ref_geo",
+      "yangtu_label": "隰城",
+      "level": 0,
+      "d_seg_km": 7.7,
+      "anchor_dist_km": 89.4,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 110.807,
+      "yangtu_lat": 37.5033,
+      "local_lon": 110.84,
+      "local_lat": 36.7
+    },
+    {
+      "id": "lm_05184",
+      "name": "浚城",
+      "cat": "故城",
+      "vol": 24,
+      "river_name": "瓠子河",
+      "coord_method": "ref_geo",
+      "yangtu_label": "浚城",
+      "level": 0,
+      "d_seg_km": 46.3,
+      "anchor_dist_km": 86.0,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 115.2411,
+      "yangtu_lat": 35.4657,
+      "local_lon": 114.31,
+      "local_lat": 35.62
+    },
+    {
+      "id": "lm_06350",
+      "name": "荊城",
+      "cat": "故城",
+      "vol": 28,
+      "river_name": "沔水",
+      "coord_method": "ref_geo",
+      "yangtu_label": "荊城",
+      "level": 0,
+      "d_seg_km": 8.8,
+      "anchor_dist_km": 74.1,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 112.5956,
+      "yangtu_lat": 31.0528,
+      "local_lon": 112.32,
+      "local_lat": 30.43
+    },
+    {
+      "id": "lm_03307",
+      "name": "熊耳山",
+      "cat": "山岳",
+      "vol": 15,
+      "river_name": "洛水",
+      "coord_method": "exact",
+      "yangtu_label": "熊耳山",
+      "level": 0,
+      "d_seg_km": 32.9,
+      "anchor_dist_km": 73.8,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 111.6749,
+      "yangtu_lat": 34.6572,
+      "local_lon": 111.45,
+      "local_lat": 34.02
+    },
+    {
+      "id": "lm_01155",
+      "name": "壺口",
+      "cat": "関津",
+      "vol": 6,
+      "river_name": "汾水",
+      "coord_method": "exact",
+      "yangtu_label": "壺口山",
+      "level": 1,
+      "d_seg_km": 22.4,
+      "anchor_dist_km": 72.7,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 111.2429,
+      "yangtu_lat": 36.0576,
+      "local_lon": 110.44,
+      "local_lat": 36.14
+    },
+    {
+      "id": "lm_05098",
+      "name": "亳城",
+      "cat": "故城",
+      "vol": 24,
+      "river_name": "睢水",
+      "coord_method": "ref_geo",
+      "yangtu_label": "亳城",
+      "level": 0,
+      "d_seg_km": 11.7,
+      "anchor_dist_km": 72.2,
+      "same_vol": true,
+      "water_match": 2,
+      "yangtu_lon": 115.883,
+      "yangtu_lat": 34.2373,
+      "local_lon": 115.95,
+      "local_lat": 33.59
+    },
+    {
+      "id": "lm_01931",
+      "name": "沁水城",
+      "cat": "故城",
+      "vol": 9,
+      "river_name": "沁水",
+      "coord_method": "exact",
+      "yangtu_label": "沁水",
+      "level": 1,
+      "d_seg_km": 13.5,
+      "anchor_dist_km": 70.2,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 112.7538,
+      "yangtu_lat": 35.1535,
+      "local_lon": 113.52,
+      "local_lat": 35.08
+    },
+    {
+      "id": "lm_07886",
+      "name": "青衣水",
+      "cat": "支流",
+      "vol": 36,
+      "river_name": "沫水",
+      "coord_method": "exact",
+      "yangtu_label": "青衣水",
+      "level": 0,
+      "d_seg_km": 4.1,
+      "anchor_dist_km": 66.6,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 103.1185,
+      "yangtu_lat": 29.968,
+      "local_lon": 103.68,
+      "local_lat": 29.62
+    },
+    {
+      "id": "lm_05001",
+      "name": "丹水",
+      "cat": "支流",
+      "vol": 23,
+      "river_name": "獲水",
+      "coord_method": "exact",
+      "yangtu_label": "即丹水",
+      "level": 1,
+      "d_seg_km": 42.8,
+      "anchor_dist_km": 65.4,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 115.9567,
+      "yangtu_lat": 34.7176,
+      "local_lon": 115.34,
+      "local_lat": 34.42
+    },
+    {
+      "id": "lm_06386",
+      "name": "雲夢城",
+      "cat": "故城",
+      "vol": 28,
+      "river_name": "沔水",
+      "coord_method": "exact",
+      "yangtu_label": "雲夢",
+      "level": 1,
+      "d_seg_km": 10.3,
+      "anchor_dist_km": 61.2,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 113.9081,
+      "yangtu_lat": 30.5107,
+      "local_lon": 113.78,
+      "local_lat": 31.05
+    },
+    {
+      "id": "lm_05235",
+      "name": "濟水",
+      "cat": "支流",
+      "vol": 24,
+      "river_name": "瓠子河",
+      "coord_method": "exact",
+      "yangtu_label": "濟水",
+      "level": 0,
+      "d_seg_km": 5.6,
+      "anchor_dist_km": 56.9,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 117.4158,
+      "yangtu_lat": 36.8369,
+      "local_lon": 116.8,
+      "local_lat": 36.7
+    },
+    {
+      "id": "lm_01354",
+      "name": "箕城",
+      "cat": "故城",
+      "vol": 6,
+      "river_name": "洞過水",
+      "coord_method": "ref_geo",
+      "yangtu_label": "箕城",
+      "level": 0,
+      "d_seg_km": 31.7,
+      "anchor_dist_km": 53.4,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 112.6608,
+      "yangtu_lat": 37.3451,
+      "local_lon": 113.2,
+      "local_lat": 37.13
+    },
+    {
+      "id": "lm_01384",
+      "name": "沁水",
+      "cat": "支流",
+      "vol": 7,
+      "river_name": "濟水",
+      "coord_method": "exact",
+      "yangtu_label": "沁水",
+      "level": 0,
+      "d_seg_km": 12.3,
+      "anchor_dist_km": 46.4,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 113.0099,
+      "yangtu_lat": 35.0884,
+      "local_lon": 113.52,
+      "local_lat": 35.08
+    },
+    {
+      "id": "lm_00398",
+      "name": "圁水",
+      "cat": "支流",
+      "vol": 3,
+      "river_name": "河水",
+      "coord_method": "exact",
+      "yangtu_label": "圁水",
+      "level": 0,
+      "d_seg_km": 39.9,
+      "anchor_dist_km": 43.6,
+      "same_vol": true,
+      "water_match": 0,
+      "yangtu_lon": 110.3058,
+      "yangtu_lat": 38.4056,
+      "local_lon": 110.52,
+      "local_lat": 38.76
+    }
+  ],
+  "residual_interpolated": {
+    "total": 5524,
+    "reasons": {
+      "no_candidate": 4581,
+      "far": 335,
+      "unique_far_noregion": 268,
+      "type_conflict": 99,
+      "unique_too_far": 96,
+      "far2": 58,
+      "no_region": 48,
+      "ambiguous": 26,
+      "far3": 9,
+      "far4": 1,
+      "ambiguous2": 1,
+      "no_region2": 1,
+      "cat2": 1
+    },
+    "no_candidate_examples": {
+      "陂水": 22,
+      "枝津": 19,
+      "湖水": 12,
+      "斯水": 12,
+      "山水": 10,
+      "側城": 8,
+      "枝渠": 7,
+      "池水": 7,
+      "立祠": 7,
+      "穀水": 7,
+      "立廟": 6,
+      "枝水": 5,
+      "立碑": 5,
+      "斯城": 5,
+      "以水": 5,
+      "引水": 5,
+      "淵潭": 5,
+      "側水": 5,
+      "春夏水": 5,
+      "言水": 5,
+      "溪澗": 4,
+      "夾山": 4,
+      "斯阜": 4,
+      "平丘": 4,
+      "雍丘": 4
+    }
+  },
+  "anchored_homonym_suspects": {
+    "criterion": "coord_method が exact/ref_geo、同一巻照合、距離 100km 超",
+    "n_names": 4,
+    "n_records": 4,
+    "collisions": [
+      {
+        "name": "陽山",
+        "n_records": 1,
+        "max_distance_km": 275.0,
+        "local": [
+          113.2,
+          26.9
+        ],
+        "occurrences": [
+          {
+            "vol": 39,
+            "river_name": "洣水",
+            "distance_km": 275.0
+          }
+        ]
+      },
+      {
+        "name": "鄧城",
+        "n_records": 1,
+        "max_distance_km": 240.2,
+        "local": [
+          112.23,
+          32.19
+        ],
+        "occurrences": [
+          {
+            "vol": 31,
+            "river_name": "淯水",
+            "distance_km": 240.2
+          }
+        ]
+      },
+      {
+        "name": "丹水",
+        "n_records": 1,
+        "max_distance_km": 216.7,
+        "local": [
+          115.34,
+          34.42
+        ],
+        "occurrences": [
+          {
+            "vol": 23,
+            "river_name": "獲水",
+            "distance_km": 216.7
+          }
+        ]
+      },
+      {
+        "name": "安陽城",
+        "n_records": 1,
+        "max_distance_km": 187.2,
+        "local": [
+          114.45,
+          36.12
+        ],
+        "occurrences": [
+          {
+            "vol": 9,
+            "river_name": "洹水",
+            "distance_km": 187.2
+          }
+        ]
+      }
+    ]
+  },
+  "node_mismatches": [],
+  "rivers": {
+    "n_features": 126,
+    "n_rivers": 120,
+    "median_sinuosity": 1.02,
+    "p90_sinuosity": 1.65,
+    "rivers_sinuosity_lt_1_05": 70,
+    "rivers_le_3_points": 63,
+    "rivers_max_segment_gt_300km": 5,
+    "largest_jumps": [
+      {
+        "river_name": "沅水",
+        "n_points": 3,
+        "length_km": 624.0,
+        "endpoint_km": 546.1,
+        "sinuosity": 1.1,
+        "max_segment_km": 466.5
+      },
+      {
+        "river_name": "濟水",
+        "n_points": 40,
+        "length_km": 1366.3,
+        "endpoint_km": 582.3,
+        "sinuosity": 2.3,
+        "max_segment_km": 340.9
+      },
+      {
+        "river_name": "沮水",
+        "n_points": 4,
+        "length_km": 630.2,
+        "endpoint_km": 626.2,
+        "sinuosity": 1.0,
+        "max_segment_km": 326.1
+      },
+      {
+        "river_name": "泿水",
+        "n_points": 7,
+        "length_km": 1086.3,
+        "endpoint_km": 659.8,
+        "sinuosity": 1.6,
+        "max_segment_km": 321.7
+      },
+      {
+        "river_name": "益州葉榆河",
+        "n_points": 5,
+        "length_km": 869.3,
+        "endpoint_km": 824.2,
+        "sinuosity": 1.1,
+        "max_segment_km": 301.0
+      },
+      {
+        "river_name": "陰溝水",
+        "n_points": 3,
+        "length_km": 448.9,
+        "endpoint_km": 206.3,
+        "sinuosity": 2.2,
+        "max_segment_km": 280.7
+      },
+      {
+        "river_name": "灕水",
+        "n_points": 3,
+        "length_km": 247.1,
+        "endpoint_km": 247.1,
+        "sinuosity": 1.0,
+        "max_segment_km": 247.1
+      },
+      {
+        "river_name": "沫水",
+        "n_points": 4,
+        "length_km": 546.1,
+        "endpoint_km": 155.3,
+        "sinuosity": 3.5,
+        "max_segment_km": 244.9
+      }
+    ],
+    "note": "rivers.geojson は scripts/03 の L562-571 で経文ノードのアンカー座標を直線で結んだもの。蛇行係数（全長÷両端直線距離）の中央値が自然河川より小さく、測点2〜3点の河川が多い。ただし短い支流では本来1に近づくため、係数のみで誤りとは断定できない。"
+  }
+}
