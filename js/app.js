@@ -101,7 +101,7 @@
       this.traceTimer = null;
 
       // アセット更新時は必ず変更する（静的ファイルは max-age=86400 でキャッシュされるため）
-      this.ASSET_VER = '20261222';
+      this.ASSET_VER = '20261222b';
       this._scriptPromises = new Map();
       this._loadedTextSys = new Set();
       this._allTextsLoaded = false;
@@ -362,14 +362,22 @@
     }
 
     _renderStaticBase() {
-      // 現代省境（参考）
-      const provs = window.CHINA_PROVINCES || [];
+      // 現代省境（参考）: china_geo_data.js の PROVINCE_OUTLINES（polygons -> rings）を描画
+      const provs = window.PROVINCE_OUTLINES || window.CHINA_PROVINCES || [];
       let provHtml = '';
       for (const p of provs) {
         let d = '';
-        for (const r of p.rings || []) d += this.projector.ringToSvgPath(r);
+        for (const poly of p.rings || []) {
+          const rings = Array.isArray(poly) && Array.isArray(poly[0]) && Array.isArray(poly[0][0])
+            ? poly
+            : [poly];
+          for (const ring of rings) {
+            if (Array.isArray(ring) && ring.length) d += this.projector.ringToSvgPath(ring);
+          }
+        }
         if (d) {
-          provHtml += `<path d="${d}" fill="none" stroke="rgba(120,108,92,0.28)" stroke-width="0.65" stroke-dasharray="2.5 2.5" vector-effect="non-scaling-stroke"/>`;
+          provHtml += `<path class="province-boundary-casing" d="${d}"/>`;
+          provHtml += `<path class="province-boundary-interior" d="${d}"/>`;
         }
       }
       this.grpProvinces.innerHTML = provHtml;
