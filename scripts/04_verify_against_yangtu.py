@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Step 4: 東洋文庫水経注図データベース（楊守敬・熊会貞『水経注図』1905）との照合・検証。
+Step 4: 水経注図データベース（楊守敬・熊会貞『水経注図』1905）との照合・検証。
 
 やること:
-  1. 東洋文庫水経注図DBの検索インデックス index_river.json（全23,099件、うち「本図」21,245件）を取得し、
+  1. 水経注図DBの検索インデックス index_river.json（全23,099件、うち「本図」21,245件）を取得し、
      scripts/yangtu_geo.py の共通ジオリファレンス（制御点59点・2次多項式）で本図全地名を WGS84 経緯度へ変換。
   2. 経文ノード（jing_nodes）のラベルを図の同名地名と突き合わせ、距離を算出。
   3. 注文スポット（zhu_landmarks）を coord_method 別に検証:
@@ -352,7 +352,7 @@ def build_report(summary: dict) -> str:
     ex, rg, it, yc = by_cm["exact"], by_cm["ref_geo"], by_cm["interpolated"], by_cm["yangtu"]
     allm = l["all_matched"]
     lines = []
-    lines.append("# 本地図 × 東洋文庫『水経注図』照合・検証レポート\n")
+    lines.append("# 本地図 × 『水経注図』照合・検証レポート\n")
     lines.append(f"- 照合元: {summary['source']['yangtu_db']}")
     lines.append(f"- 図データ: 本図 {summary['source']['main_map_records']:,} 点（墨 {summary['source']['ink_breakdown'].get('墨', 0):,} / 朱 {summary['source']['ink_breakdown'].get('朱', 0):,}）、全体図 {summary['source']['main_map_size_px'][0]}×{summary['source']['main_map_size_px'][1]}px")
     lines.append(f"- ジオリファレンス: 制御点 {g['n_controls']} 点・{g['polynomial_degree']}次多項式、訓練残差 中央値 {g['train_km']['median']}km / 平均 {g['train_km']['mean']}km、LOO 中央値 {g['loo_km']['median']}km / 平均 {g['loo_km']['mean']}km（最大 {g['loo_km']['max']}km）。`scripts/yangtu_geo.py` を 03・04 で共用。")
@@ -697,7 +697,7 @@ def main() -> int:
     summary = {
         "fix_date": "2026-12-20",
         "source": {
-            "yangtu_db": "東洋文庫水経注図データベース https://static.toyobunko-lab.jp/suikeichuzu/",
+            "yangtu_db": "水経注図データベース https://static.toyobunko-lab.jp/suikeichuzu/",
             "index_url": INDEX_URL,
             "index_records_total": len(data),
             "main_map_records": len(main_pts),
