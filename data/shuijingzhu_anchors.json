@@ -2944,6 +2944,276 @@
       "modern_loc": "山東省臨沂市沂水県・淄博市沂源県一帯（古・泰山郡蓋県、図は沂山を泰山とする）",
       "segment_type": "real",
       "precision": "anchor"
+    },
+    "v10_r01_11": {
+      "label": "堂陽縣西",
+      "coord": [
+        115.32,
+        37.37
+      ],
+      "modern_loc": "河北省邢台市新河県・寧晋県付近（古・堂陽県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v10_r01_12": {
+      "label": "扶柳・信都",
+      "coord": [
+        115.58,
+        37.55
+      ],
+      "modern_loc": "河北省衡水市冀州区（古・信都・扶柳県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v10_r01_13": {
+      "label": "下博縣西",
+      "coord": [
+        115.65,
+        37.98
+      ],
+      "modern_loc": "河北省衡水市深州市東（古・下博県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v10_r01_14": {
+      "label": "阜城縣北",
+      "coord": [
+        116.15,
+        37.87
+      ],
+      "modern_loc": "河北省衡水市阜城県（古・阜城県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v10_r01_17": {
+      "label": "章武・平舒入海",
+      "coord": [
+        116.95,
+        38.7
+      ],
+      "modern_loc": "河北省廊坊市大城県〜滄州市渤海沿岸（古・章武・平舒）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v22_r01_05": {
+      "label": "臨潁・㶏强",
+      "coord": [
+        114.0,
+        33.82
+      ],
+      "modern_loc": "河南省漯河市臨潁県付近（古・汝南郡㶏强県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v22_r01_06": {
+      "label": "西華縣北",
+      "coord": [
+        114.52,
+        33.78
+      ],
+      "modern_loc": "河南省周口市西華県（古・西華県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v22_r01_08": {
+      "label": "南頓縣北",
+      "coord": [
+        114.88,
+        33.3
+      ],
+      "modern_loc": "河南省周口市項城市西（古・南頓県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v09_r03_04": {
+      "label": "館陶縣北",
+      "coord": [
+        115.29,
+        36.54
+      ],
+      "modern_loc": "河北省邯鄲市館陶県（古・館陶県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v09_r03_05": {
+      "label": "廣宗縣東",
+      "coord": [
+        115.14,
+        37.07
+      ],
+      "modern_loc": "河北省邢台市広宗県（古・広宗県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v09_r03_07": {
+      "label": "廣川縣東",
+      "coord": [
+        116.22,
+        37.65
+      ],
+      "modern_loc": "河北省衡水市景県付近（古・広川県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v09_r03_09": {
+      "label": "南皮縣西",
+      "coord": [
+        116.71,
+        38.04
+      ],
+      "modern_loc": "河北省滄州市南皮県（古・南皮県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v09_r03_10": {
+      "label": "浮陽縣西",
+      "coord": [
+        116.86,
+        38.31
+      ],
+      "modern_loc": "河北省滄州市（古・浮陽県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v09_r03_14": {
+      "label": "漂榆邑",
+      "coord": [
+        117.55,
+        38.45
+      ],
+      "modern_loc": "河北省滄州市黄驊市渤海口付近（古・漂榆邑）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v11_r02_08": {
+      "label": "易水合流（安新・雄県）",
+      "coord": [
+        116.05,
+        38.92
+      ],
+      "modern_loc": "河北省保定市安新県・雄県付近（古・易水合流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v32_r08_01": {
+      "label": "房陵淮山（沮水源）",
+      "coord": [
+        111.26,
+        31.8
+      ],
+      "modern_loc": "湖北省襄陽市保康県南（古・房陵淮山・沮水源）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v36_r04_02": {
+      "label": "漢源・大渡河中流",
+      "coord": [
+        102.65,
+        29.35
+      ],
+      "modern_loc": "四川省雅安市漢源県（古・大渡河／沫水中流）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v36_r03_02": {
+      "label": "雅礱江中流（冕寧・鹽源）",
+      "coord": [
+        101.65,
+        28.15
+      ],
+      "modern_loc": "四川省涼山州冕寧県・塩源県付近（古・若水）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v38_r01_01": {
+      "label": "都梁縣路山（武岡）",
+      "coord": [
+        110.63,
+        26.73
+      ],
+      "modern_loc": "湖南省邵陽市武岡市（古・零陵郡都梁県路山）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v38_r01_02": {
+      "label": "夫夷縣（新寧）",
+      "coord": [
+        110.95,
+        26.85
+      ],
+      "modern_loc": "湖南省邵陽市新寧県付近（古・夫夷県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v38_r01_03": {
+      "label": "邵陵縣（邵陽）",
+      "coord": [
+        111.47,
+        27.24
+      ],
+      "modern_loc": "湖南省邵陽市（古・邵陵県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v38_r01_04": {
+      "label": "益陽縣北",
+      "coord": [
+        112.35,
+        28.59
+      ],
+      "modern_loc": "湖南省益陽市（古・益陽県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v38_r01_05": {
+      "label": "資水・洞庭湖口",
+      "coord": [
+        112.58,
+        28.88
+      ],
+      "modern_loc": "湖南省益陽市沅江市南洞庭湖口付近",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v39_r05_02": {
+      "label": "茶陵（洣水）",
+      "coord": [
+        113.54,
+        26.79
+      ],
+      "modern_loc": "湖南省株洲市茶陵県（古・長沙郡茶陵県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v39_r09_01": {
+      "label": "豫章南野縣（贛州・南康）",
+      "coord": [
+        114.76,
+        25.66
+      ],
+      "modern_loc": "江西省贛州市南康区付近（古・豫章郡南野県）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v39_r09_06": {
+      "label": "鄱陽湖口・湖口",
+      "coord": [
+        116.22,
+        29.74
+      ],
+      "modern_loc": "江西省九江市湖口県付近（古・彭澤／鄱陽湖口）",
+      "segment_type": "real",
+      "precision": "anchor"
+    },
+    "v39_r09_07": {
+      "label": "北入于江（湖口）",
+      "coord": [
+        116.3,
+        29.8
+      ],
+      "modern_loc": "江西省九江市湖口県長江合流点",
+      "segment_type": "real",
+      "precision": "anchor"
     }
   },
   "landmark_anchors": {

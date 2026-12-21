@@ -100,7 +100,7 @@
       this.traceIndex = 0;
       this.traceTimer = null;
 
-      this.ASSET_VER = '20261220b';
+      this.ASSET_VER = '20261221';
       this._scriptPromises = new Map();
       this._loadedTextSys = new Set();
       this._allTextsLoaded = false;
@@ -371,12 +371,22 @@
       }
       this.grpProvinces.innerHTML = provHtml;
 
-      // 北魏・酈道元期（西暦520年）水系データ
+      // 背景水系: HydroRIVERS v1.0 オープン現代河網（CC-BY-4.0）＋ 北魏・酈道元期（西暦520年）水系データ
+      let hHtml = '';
+      const openBg = window.HYDRO_OPEN_RIVERS || [];
+      for (const item of openBg) {
+        const rk = item[0];
+        const ln = item[1];
+        const d = this.projector.lineToSvgPath(ln);
+        if (!d) continue;
+        const sw = rk === 1 ? 1.25 : rk === 2 ? 0.85 : 0.55;
+        const op = rk === 1 ? 0.40 : rk === 2 ? 0.30 : 0.22;
+        hHtml += `<path d="${d}" fill="none" stroke="rgba(70,122,145,${op})" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+      }
       const hydro = window.HYDRO_DATA;
       if (hydro) {
         const yr = 520;
         const boost = this.hydroBoost !== false;
-        let hHtml = '';
         for (const l of hydro.lakes || []) {
           if ((l.appear != null && yr < l.appear) || (l.vanish != null && yr >= l.vanish)) continue;
           let d = '';
@@ -403,8 +413,8 @@
             hHtml += `<path d="${d}" fill="none" stroke="rgba(38,104,136,${op})" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
           }
         }
-        this.grpHydroBg.innerHTML = hHtml;
       }
+      this.grpHydroBg.innerHTML = hHtml;
     }
 
     _populateTraceSelect() {

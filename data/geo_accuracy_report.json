@@ -2,14 +2,14 @@
   "total_volumes": 40,
   "total_rivers": 125,
   "total_passages": 713,
-  "anchored_passages": 489,
+  "anchored_passages": 506,
   "passage_anchor_breakdown": {
     "mythic": 6,
-    "anchor": 462,
+    "anchor": 479,
     "region": 21,
-    "interpolated": 224
+    "interpolated": 207
   },
-  "passage_anchor_rate_pct": 68.6,
+  "passage_anchor_rate_pct": 71.0,
   "jing_ja_translated": 713,
   "jing_ja_manual": 242,
   "jing_ja_auto": 471,
@@ -23,17 +23,17 @@
   "citing_passages_total": 465,
   "citation_catalog_count": 22,
   "zhu_landmarks_total": 8855,
-  "zhu_landmarks_exact": 294,
+  "zhu_landmarks_exact": 293,
   "zhu_landmarks_ref_geo": 27,
-  "zhu_landmarks_yangtu": 3010,
-  "zhu_landmarks_yangtu_pct": 34.0,
+  "zhu_landmarks_yangtu": 3036,
+  "zhu_landmarks_yangtu_pct": 34.3,
   "zhu_landmarks_yangtu_levels": {
-    "0": 2275,
-    "1": 636,
+    "0": 2292,
+    "1": 644,
     "2": 90,
-    "3": 9
+    "3": 10
   },
-  "zhu_landmarks_interpolated": 5524,
+  "zhu_landmarks_interpolated": 5499,
   "confluences_total": 77,
   "glossary_terms": 159,
   "top_citations": [

@@ -27,3 +27,6 @@ Thumbs.db
 
 # Large external cache
 verification/_cache/
+
+# Local third-party reference PDFs (audit only, never commit/publish)
+全部入り/

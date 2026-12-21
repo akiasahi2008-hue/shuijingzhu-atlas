@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/style.css?v=20261220b" />
-  <link rel="stylesheet" href="css/shuijingzhu.css?v=20261220b" />
+  <link rel="stylesheet" href="css/style.css?v=20261221" />
+  <link rel="stylesheet" href="css/shuijingzhu.css?v=20261221" />
 </head>
 <body>
   <div id="atlas-shell">
@@ -67,7 +67,7 @@
                 <option value="mono">モノクロ陰影（旧）</option>
               </select>
             </label>
-            <label><input type="checkbox" id="chk-hydro-bg" checked /> 北魏期水系（520年）</label>
+            <label><input type="checkbox" id="chk-hydro-bg" checked /> 背景水系（北魏520年＋現代河網）</label>
             <label style="display:flex;align-items:center;gap:4px;width:100%;"><input type="checkbox" id="chk-hydro-boost" checked /> 水系を強調（太線＋白縁取り）</label>
             <label><input type="checkbox" id="chk-provinces" checked /> 現代省境（参考）</label>
             <label><input type="checkbox" id="chk-myth" checked /> 西域・伏流伝説区間</label>
@@ -106,7 +106,7 @@
             <rect id="ocean-bg" x="-2000" y="-2000" width="6000" height="6000" />
             <g id="camera-rig">
               <g id="grp-terrain">
-                <image id="terrain-relief-img" href="assets/terrain_relief_color.webp?v=20261220b" x="-80" y="-40" width="1160" height="780" preserveAspectRatio="none" />
+                <image id="terrain-relief-img" href="assets/terrain_relief_color.webp?v=20261221" x="-80" y="-40" width="1160" height="780" preserveAspectRatio="none" />
                 <rect x="-80" y="-40" width="1160" height="780" fill="url(#terrain-fade-h)" />
                 <rect x="-80" y="-40" width="1160" height="780" fill="url(#terrain-fade-v)" />
               </g>
@@ -264,8 +264,9 @@
     </div>
   </div>
 
-  <script defer src="js/china_geo_data.js?v=20261220b"></script>
-  <script defer src="js/shuijingzhu_atlas_data.js?v=20261220b"></script>
-  <script defer src="js/app.js?v=20261220b"></script>
+  <script defer src="js/china_geo_data.js?v=20261221"></script>
+  <script defer src="js/hydro_bg_open.js?v=20261221"></script>
+  <script defer src="js/shuijingzhu_atlas_data.js?v=20261221"></script>
+  <script defer src="js/app.js?v=20261221"></script>
 </body>
 </html>

@@ -49,6 +49,50 @@ PICKLE_PATH = CACHE_DIR / "hydrorivers_china_ord3.pkl"
 BASELINE_PATH = DATA_DIR / "rivers_baseline_waypoints.json"
 OUT_PATHS_JSON = DATA_DIR / "shuijingzhu_hydro_paths.json"
 OUT_REPORT_MD = VERIF_DIR / "hydro_routing_report.md"
+OUT_BG_JS = BASE_DIR / "js" / "hydro_bg_open.js"
+
+# 測点が2〜3点しかなく1区間が長大な実河川向けの公開地理経由点（ノード始終点と整合する範囲のみ）
+OPEN_VIA_WAYPOINTS: dict[str, list[list[float]]] = {
+    "r_v40_01_main": [  # 漸江水（銭塘江・新安江）
+        [117.92, 29.88], [118.43, 29.87], [119.04, 29.61], [119.69, 29.79], [119.85, 30.26],
+    ],
+    "r_v32_12_main": [  # 涪水（涪江）
+        [104.25, 32.78], [104.53, 32.41], [104.74, 31.78], [105.16, 31.64],
+    ],
+    "jushui_v32_main": [  # 沮水（湖北沮河）
+        [111.26, 31.80], [111.64, 31.06], [111.79, 30.82], [111.76, 30.42],
+    ],
+    "r_v09_05_main": [  # 洹水（安陽河）
+        [113.85, 36.12], [114.35, 36.10], [114.42, 36.32], [114.92, 35.96],
+    ],
+    "r_v25_02_main": [  # 沂水
+        [118.65, 36.15], [118.63, 35.79], [118.36, 35.06], [118.34, 34.62], [117.98, 34.18],
+    ],
+    "r_v26_06_main": [  # 膠水（膠萊河）
+        [120.02, 36.28], [119.75, 36.38], [119.62, 36.80], [119.78, 37.16],
+    ],
+    "r_v14_07_main": [  # 浿水（大同江）
+        [126.85, 39.65], [126.31, 39.77], [125.93, 39.42], [125.75, 39.03], [125.18, 38.68],
+    ],
+    "r_v14_04_main": [  # 濡水（灤河下流）
+        [118.68, 39.86], [118.73, 39.74], [118.68, 39.48],
+    ],
+    "jushui_v16_main": [  # 沮水（陝西沮河）
+        [109.18, 35.62], [109.28, 35.25], [109.00, 34.91], [109.35, 34.75],
+    ],
+    "r_v39_03_main": [  # 鍾水（舂陵水）
+        [113.02, 25.78], [112.73, 25.75], [112.60, 26.15], [112.78, 26.52],
+    ],
+    "r_v39_06_main": [  # 漉水（渌水）
+        [113.68, 27.22], [113.50, 27.65], [113.18, 27.72],
+    ],
+    "r_v39_02_main": [  # 深水（瀟水）
+        [113.02, 25.78], [112.25, 25.75], [111.66, 25.96], [111.62, 26.42],
+    ],
+    "r_v36_02_main": [  # 桓水（既存ノード区間の中間点）
+        [100.85, 30.45], [101.18, 29.85], [101.62, 29.12],
+    ],
+}
 
 CHINA_BBOX = (70.0, 17.0, 136.0, 46.0)  # (lon_min, lat_min, lon_max, lat_max)
 MIN_STRAHLER = 3
@@ -397,10 +441,10 @@ def candidate_nodes(
     tree_all: cKDTree,
     major_nodes: list,
     tree_major: cKDTree,
-    max_deg: float = 0.40,
-    k: int = 10,
+    max_deg: float = 0.45,
+    k: int = 12,
 ) -> list[tuple[tuple[float, float], float]]:
-    """Returns [(node_key, snap_km), ...] sorted by suitability."""
+    """純粋最近傍候補と流量優先候補をバランス良く混合して返す（小河川の大河誤スナップを防止）。"""
     results: dict[tuple[float, float], float] = {}
 
     if rank <= 2:
@@ -421,15 +465,23 @@ def candidate_nodes(
             if nk not in results:
                 results[nk] = haversine_km(pt[0], pt[1], nk[0], nk[1])
 
-    def sort_key(item):
+    items = list(results.items())
+    # 半分は純粋距離順（小河川・支流保護）、半分は流量ボーナス込み（幹線優先）
+    half = max(4, k // 2)
+    by_dist = sorted(items, key=lambda it: it[1])[:half]
+
+    def dis_score(item):
         nk, skm = item
-        ord_v, dis_v, _mr = node_meta[nk]
-        # Prefer nearby high-discharge trunk nodes for major rivers
-        bonus = (12.0 if rank == 1 else 7.0 if rank == 2 else 3.0) * math.log1p(dis_v)
+        _ord_v, dis_v, _mr = node_meta[nk]
+        bonus = (10.0 if rank == 1 else 6.0 if rank == 2 else 2.2) * math.log1p(dis_v)
         return skm - bonus
 
-    ranked = sorted(results.items(), key=sort_key)
-    return ranked[:k]
+    by_dis = sorted(items, key=dis_score)[:half]
+    merged: dict[tuple[float, float], float] = {}
+    for nk, skm in by_dist + by_dis:
+        if nk not in merged:
+            merged[nk] = skm
+    return list(merged.items())[:k]
 
 
 def route_pair(
@@ -475,9 +527,9 @@ def route_pair(
 
     # Build top candidate pairs: same MAIN_RIV first, then by combined snap distance
     pairs = []
-    for na, sa in cands_a[:7]:
+    for na, sa in cands_a[:9]:
         ma = node_meta[na][2]
-        for nb, sb in cands_b[:7]:
+        for nb, sb in cands_b[:9]:
             if na == nb:
                 continue
             mb = node_meta[nb][2]
@@ -498,7 +550,7 @@ def route_pair(
     tried = 0
 
     for _same_mr, _p_score, na, nb, sa, sb in pairs:
-        if tried >= 8:
+        if tried >= 16:
             break
         tried += 1
 
@@ -681,14 +733,15 @@ def main() -> int:
             source = "historical_course"
             ok_cnt, tot_cnt = 0, 0
         else:
+            use_coords = OPEN_VIA_WAYPOINTS.get(sid, orig_coords)
             routed_c, ok_cnt, tot_cnt, reasons = route_waypoint_chain(
-                G, node_meta, all_nodes, tree_all, major_nodes, tree_major, orig_coords, rank=rank
+                G, node_meta, all_nodes, tree_all, major_nodes, tree_major, use_coords, rank=rank
             )
             if ok_cnt > 0:
                 final_coords = dedup_coords(dp_simplify(routed_c, tol_deg=tol))
                 source = "hydrorivers" if ok_cnt == tot_cnt else "hydrorivers_partial"
             else:
-                final_coords = dedup_coords(dp_simplify(catmull_rom_smooth(orig_coords, samples_per_seg=3), tol_deg=tol))
+                final_coords = dedup_coords(dp_simplify(catmull_rom_smooth(use_coords, samples_per_seg=3), tol_deg=tol))
                 source = "baseline_smoothed"
             for rsn in reasons:
                 fallback_notes.append(f"{sid} ({rname}) {rsn}")
@@ -780,7 +833,80 @@ def main() -> int:
     print(f"Sinuosity med  : {med_orig_sin:.2f} -> {med_new_sin:.2f} (max={max_new_sin:.2f})")
     print(f"Saved JSON     : {OUT_PATHS_JSON} ({OUT_PATHS_JSON.stat().st_size/1024:.1f} KB)")
     print(f"Saved Report   : {OUT_REPORT_MD}")
+
+    build_open_bg_layer(reaches)
     return 0
+
+
+def build_open_bg_layer(
+    reaches: list[dict],
+    min_ord: int = 5,
+    min_dis: float = 25.0,
+    tol_deg: float = 0.032,
+    min_chain_km: float = 35.0,
+) -> None:
+    """HydroRIVERS v1.0 (CC-BY-4.0) の主要河網を連続チェーンへ結合・簡略化し js/hydro_bg_open.js に出力。"""
+    sub = [r for r in reaches if r["ord"] >= min_ord and r["dis"] >= min_dis]
+    by_id = {r["id"]: r for r in sub}
+    in_deg: dict[int, int] = defaultdict(int)
+    for r in sub:
+        nxt = r["next"]
+        if nxt in by_id:
+            in_deg[nxt] += 1
+
+    # 分岐点または最上流から下流へ連続チェーン化（ランクが同じか近い区間をまとめる）
+    def dis_rank(dis: float) -> int:
+        if dis >= 500.0:
+            return 1
+        if dis >= 100.0:
+            return 2
+        return 3
+
+    visited: set[int] = set()
+    chains: list[list] = []
+
+    def trace_from(start_r: dict) -> None:
+        cur = start_r
+        cur_rk = dis_rank(cur["dis"])
+        pts = list(cur["coords"])
+        total_km = cur["len_km"]
+        visited.add(cur["id"])
+        while True:
+            nxt_id = cur["next"]
+            if nxt_id not in by_id or nxt_id in visited:
+                break
+            nxt_r = by_id[nxt_id]
+            # 合流点（in_deg > 1）またはランク変化点ではチェーンを切って見やすくする
+            if in_deg[nxt_id] > 1 or dis_rank(nxt_r["dis"]) != cur_rk:
+                pts.append(nxt_r["coords"][0])
+                break
+            visited.add(nxt_id)
+            pts.extend(nxt_r["coords"][1:])
+            total_km += nxt_r["len_km"]
+            cur = nxt_r
+        if total_km < min_chain_km or len(pts) < 2:
+            return
+        simp = dp_simplify(pts, tol_deg=tol_deg)
+        rounded = [[round(c[0], 3), round(c[1], 3)] for c in simp]
+        if len(rounded) >= 2:
+            chains.append([cur_rk, rounded])
+
+    # 1) 源流・合流直後を優先してトレース
+    for r in sub:
+        if r["id"] not in visited and in_deg[r["id"]] != 1:
+            trace_from(r)
+    # 2) 取り残し（ループ等）があれば回収
+    for r in sub:
+        if r["id"] not in visited:
+            trace_from(r)
+
+    chains.sort(key=lambda x: x[0])
+    payload = "window.HYDRO_OPEN_RIVERS=" + json.dumps(chains, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    OUT_BG_JS.write_text(payload, encoding="utf-8")
+    raw_kb = len(payload.encode("utf-8")) / 1024.0
+    import gzip
+    gz_kb = len(gzip.compress(payload.encode("utf-8"), 9)) / 1024.0
+    print(f"Saved Open BG  : {OUT_BG_JS} ({len(chains):,} chains, raw={raw_kb:.1f} KB, gz={gz_kb:.1f} KB)")
 
 
 if __name__ == "__main__":

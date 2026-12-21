@@ -25,6 +25,7 @@ VERIFY_REL_PATHS = [
     "index.html",
     ".htaccess",
     "js/app.js",
+    "js/hydro_bg_open.js",
     "js/shuijingzhu_atlas_data.js",
     "js/shuijingzhu_atlas_landmarks.js",
     "js/texts/he_all.js",
