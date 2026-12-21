@@ -101,4 +101,5 @@ python scripts/ftp_upload_shuijingzhu.py --with-portal  # FTPアップロード�
 - **地形データ**：Natural Earth（パブリックドメイン）
 - **座標照合参照**：『水経注図』データベース（https://static.toyobunko-lab.jp/suikeichuzu/）
 - **高密度水系レイヤー**：『水経注図』本図のベクター白線抽出・ジオリファレンス済み（`geojson/suikeichuzu_hydro_dense.geojson`、`js/suikeichuzu_hydro_lines.js`。詳細は `verification/suikeichuzu_hydro_report.md`）
+- **長城レイヤー（データ）**：『水経注図』本図の長城レイヤー抽出・ジオリファレンス済み（`geojson/suikeichuzu_wall.geojson`、`js/suikeichuzu_wall_lines.js`。詳細は `verification/suikeichuzu_wall_report.md`。現状はWebGIS未表示）
 - **開発**：`akiasahi2008-hue`

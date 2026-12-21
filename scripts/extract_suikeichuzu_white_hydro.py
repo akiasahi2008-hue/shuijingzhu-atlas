@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-『水経注図_合成.pdf』（東洋文庫『水経注図』データベース本図のベクター合成版）から
-白線ストローク（河川・海岸線の描画線）を抽出し、WGS84 経緯度付き GeoJSON と
-WebGIS 用 JS バンドルを生成する。
+『水経注図』本図ベクターPDF（全体図_2.pdf / 中原図_2.pdf）から、名前付き
+レイヤー「河川レイヤー統合」「河川レイヤー」「河川」の白線ストロークだけを
+抽出し、WGS84 経緯度付き GeoJSON と WebGIS 用 JS バンドルを生成する。
 
 処理の概要:
-  1. 合成PDFのテキストスパン（漢字地名ラベル）を抽出
-  2. 東洋文庫DBの地名座標（verification/_cache/index_river.json、全体図43890x38875px）
+  1. 合成PDF（水経注図_合成.pdf）のテキストスパン（漢字地名ラベル）を抽出
+  2. DBの地名座標（verification/_cache/index_river.json、全体図43890x38875px）
      と同名ラベルで対応付け、RANSAC＋最小二乗で PDF(pt) -> DB(px) アフィン変換を推定
   3. DB -> WGS84 は scripts/yangtu_geo.py の制御点59点・2次多項式を再利用
-  4. 白ストロークをパス単位で収集（同一ジオメトリの重複描画は除去）、
-     部分パスごとに折れ線化 -> RDP 簡略化 -> 経緯度変換
-  5. GeoJSON / JS バンドル / QAオーバーレイPNG / レポートを出力
+  4. ソースPDFをレイヤー名で絞り込み（拡大図はりつけ等は除外）、
+     merge_suikeichuzu_pdf.py と同じアフィン変換で合成PDF座標へ写像。
+     中原図は合成時の3パッチ矩形の内側、全体図はその外側だけを可視領域として
+     ジオメトリをクリップ（クリップ外の幽霊パス・3重複を除去）
+  5. 部分パスごとに折れ線化 -> RDP 簡略化 -> 経緯度変換
+  6. GeoJSON / JS バンドル / QAオーバーレイPNG / レポートを出力
 
 出力:
   geojson/suikeichuzu_hydro_dense.geojson
@@ -43,6 +46,8 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 import yangtu_geo  # noqa: E402  (DB px -> WGS84 の2次多項式)
 
 PDF_PATH = BASE_DIR / "全部入り" / "水経注図_合成.pdf"
+ZENTAI_PDF = BASE_DIR / "全部入り" / "全体図_2.pdf"
+CHUGEN_PDF = BASE_DIR / "全部入り" / "中原図_2.pdf"
 DB_INDEX_CACHE = BASE_DIR / "verification" / "_cache" / "index_river.json"
 CACHE_DIR = BASE_DIR / "verification" / "_cache"
 OUT_GEOJSON = BASE_DIR / "geojson" / "suikeichuzu_hydro_dense.geojson"
@@ -55,11 +60,22 @@ MAP_RECT = (122.2, 56.3, 6145.9, 5463.2)
 
 # 中原図オーバーレイの3矩形（merge_suikeichuzu_pdf.py の PATCHES）。ここ内の
 # ラベルは全体図座標系ではないためジオリファレンス照合から除外する。
+# 抽出ではこの矩形の内側が中原図の可視領域、外側が全体図の可視領域になる。
 CHUGEN_PATCHES = [
     (3162.84, 1661.54, 4442.60, 1829.67),
     (3162.84, 1829.67, 3773.86, 2281.17),
     (1827.42, 2112.26, 3162.84, 2281.17),
 ]
+
+# 中原図 pt -> 全体図 pt のアフィン変換（merge_suikeichuzu_pdf.py と同一）
+CHUGEN_SCALE_X = 334.650 / 623.41375
+CHUGEN_SCALE_Y = 225.2866667 / 449.6933333
+CHUGEN_ORIGIN_X = 1795.48 - 162.18 * CHUGEN_SCALE_X
+CHUGEN_ORIGIN_Y = 1633.33 - 165.86 * CHUGEN_SCALE_Y
+
+# 抽出対象のレイヤー名。拡大図はりつけ・海岸線・長城などは含めない。
+HYDRO_LAYERS = {"河川レイヤー統合", "河川レイヤー", "河川"}
+WALL_LAYER = "長城"
 
 # 図の中の小図（インセット）・凡例ボックス。主図以外の描画はWebGISでは
 # 地理的に誤った位置に浮くため除外する。
@@ -319,99 +335,272 @@ def georeference(pdf_labels, db_records):
 
 
 # ---------------------------------------------------------------------------
-# 4) 白ストローク抽出 -> 折れ線
+# 4) レイヤー限定ストローク抽出 -> 折れ線（可視領域クリップ付き）
 # ---------------------------------------------------------------------------
-def collect_white_paths():
-    doc = fitz.open(PDF_PATH)
-    page = doc[0]
-    drawings = page.get_drawings()
-    doc.close()
+def _px(p):
+    return getattr(p, "x", getattr(p, "x0", 0.0))
 
-    seen = set()
-    n_dup = n_margin = 0
-    paths = []
-    n_items_type = defaultdict(int)
-    for d in drawings:
-        col = d.get("color")
-        if col is None or not all(c > 0.97 for c in col):
-            continue
-        if d.get("fill") is not None:
-            continue
-        r = d["rect"]
-        cx, cy = (r.x0 + r.x1) / 2.0, (r.y0 + r.y1) / 2.0
-        if not (MAP_RECT[0] <= cx <= MAP_RECT[2] and MAP_RECT[1] <= cy <= MAP_RECT[3]):
-            n_margin += 1
-            continue
-        if in_rects(cx, cy, INSET_RECTS):
-            n_margin += 1
-            continue
-        sig = path_signature(d)
-        if sig in seen:
-            n_dup += 1
-            continue
-        seen.add(sig)
-        # 折れ線化（アイテム間の接続は「前アイテム終点との連続性」で判定）
-        subpaths = []
+
+def _py(p):
+    return getattr(p, "y", getattr(p, "y0", 0.0))
+
+
+def drawing_to_subpaths(d: dict) -> list[list[tuple[float, float]]]:
+    """drawing の items を連続する部分パス（点列）に変換する。
+
+    ベジェは始点・t=0.5 中点・終点で近似（従来と同じ）。
+    """
+    subpaths: list[list[tuple[float, float]]] = []
+    cur: list[tuple[float, float]] = []
+
+    def flush():
+        nonlocal cur
+        if len(cur) >= 2:
+            subpaths.append(cur)
         cur = []
 
-        def px(p):
-            return getattr(p, "x", getattr(p, "x0", 0.0))
+    def add_pt(x, y):
+        if cur and abs(x - cur[-1][0]) < 1e-9 and abs(y - cur[-1][1]) < 1e-9:
+            return
+        cur.append((x, y))
 
-        def py(p):
-            return getattr(p, "y", getattr(p, "y0", 0.0))
-
-        def flush():
-            nonlocal cur
-            if len(cur) >= 2:
-                subpaths.append(cur)
-            cur = []
-
-        def add_pt(x, y):
-            if cur and abs(x - cur[-1][0]) < 1e-9 and abs(y - cur[-1][1]) < 1e-9:
-                return
-            cur.append((x, y))
-
-        last = None
-        for item in d["items"]:
-            n_items_type[item[0]] += 1
-            if item[0] == "l":
-                p1, p2 = item[1], item[2]
-                start, end = (px(p1), py(p1)), (px(p2), py(p2))
-            elif item[0] == "c":
-                # 3次ベジェ: 始点で接続し、中点＋終点で近似
-                p1, p2, p3, p4 = item[1], item[2], item[3], item[4]
-                start = (px(p1), py(p1))
-                end = (px(p4), py(p4))
-                mid = ((start[0] + 3 * px(p2) + 3 * px(p3) + end[0]) / 8.0,
-                       (start[1] + 3 * py(p2) + 3 * py(p3) + end[1]) / 8.0)
-                if last is None or math.hypot(start[0] - last[0], start[1] - last[1]) > 0.05:
-                    flush()
-                add_pt(*start)
-                add_pt(*mid)
-                add_pt(*end)
-                last = end
-                continue
-            elif item[0] == "re":
-                flush()
-                last = None
-                continue
-            else:
-                continue
+    last = None
+    for item in d.get("items", []):
+        if item[0] == "l":
+            p1, p2 = item[1], item[2]
+            start, end = (_px(p1), _py(p1)), (_px(p2), _py(p2))
+        elif item[0] == "c":
+            p1, p2, p3, p4 = item[1], item[2], item[3], item[4]
+            start = (_px(p1), _py(p1))
+            end = (_px(p4), _py(p4))
+            mid = ((start[0] + 3 * _px(p2) + 3 * _px(p3) + end[0]) / 8.0,
+                   (start[1] + 3 * _py(p2) + 3 * _py(p3) + end[1]) / 8.0)
             if last is None or math.hypot(start[0] - last[0], start[1] - last[1]) > 0.05:
                 flush()
             add_pt(*start)
+            add_pt(*mid)
             add_pt(*end)
             last = end
-        flush()
+            continue
+        elif item[0] == "re":
+            flush()
+            last = None
+            continue
+        else:
+            continue
+        if last is None or math.hypot(start[0] - last[0], start[1] - last[1]) > 0.05:
+            flush()
+        add_pt(*start)
+        add_pt(*end)
+        last = end
+    flush()
+    return subpaths
 
-        width = float(d.get("width") or 0.0)
-        paths.append({
-            "w": round(width, 3),
-            "subpaths": subpaths,
-        })
-    print(f"white strokes in map: {len(paths)} (dup removed: {n_dup}, margin: {n_margin})")
-    print(f"item types: {dict(n_items_type)}")
-    return paths
+
+def _merge_intervals(ivals):
+    out = []
+    for a, b in sorted(ivals):
+        if b <= a + 1e-12:
+            continue
+        if out and a <= out[-1][1] + 1e-9:
+            out[-1] = (out[-1][0], max(out[-1][1], b))
+        else:
+            out.append((a, b))
+    return out
+
+
+def _segment_inside_intervals(p0, p1, rects):
+    """線分 p0-p1 のうち rects の和集合の内側にある t 区間（0..1）。"""
+    x0, y0 = p0
+    x1, y1 = p1
+    dx, dy = x1 - x0, y1 - y0
+    res = []
+    for rx0, ry0, rx1, ry1 in rects:
+        t0, t1 = 0.0, 1.0
+        ok = True
+        for p, q in ((-dx, x0 - rx0), (dx, rx1 - x0), (-dy, y0 - ry0), (dy, ry1 - y0)):
+            if abs(p) < 1e-12:
+                if q < 0:
+                    ok = False
+                    break
+            else:
+                r = q / p
+                if p < 0:
+                    if r > t1:
+                        ok = False
+                        break
+                    if r > t0:
+                        t0 = r
+                else:
+                    if r < t0:
+                        ok = False
+                        break
+                    if r < t1:
+                        t1 = r
+        if ok and t1 > t0 + 1e-12:
+            res.append((max(0.0, t0), min(1.0, t1)))
+    return _merge_intervals(res)
+
+
+def _complement_intervals(ivals):
+    out = []
+    cur = 0.0
+    for a, b in ivals:
+        if a > cur + 1e-9:
+            out.append((cur, a))
+        cur = max(cur, b)
+    if cur < 1.0 - 1e-9:
+        out.append((cur, 1.0))
+    return out
+
+
+def _clip_polyline(poly, rects, keep_inside: bool):
+    if len(poly) < 2:
+        return []
+    out: list[list[tuple[float, float]]] = []
+    cur: list[tuple[float, float]] = []
+
+    def flush():
+        nonlocal cur
+        if len(cur) >= 2:
+            clean = [cur[0]]
+            for p in cur[1:]:
+                if abs(p[0] - clean[-1][0]) > 1e-9 or abs(p[1] - clean[-1][1]) > 1e-9:
+                    clean.append(p)
+            if len(clean) >= 2:
+                out.append(clean)
+        cur = []
+
+    for i in range(len(poly) - 1):
+        p0 = poly[i]
+        p1 = poly[i + 1]
+        dx = p1[0] - p0[0]
+        dy = p1[1] - p0[1]
+        ivals = _segment_inside_intervals(p0, p1, rects)
+        if not keep_inside:
+            ivals = _complement_intervals(ivals)
+        if not ivals:
+            flush()
+            continue
+        for j, (ta, tb) in enumerate(ivals):
+            pa = (p0[0] + dx * ta, p0[1] + dy * ta)
+            pb = (p0[0] + dx * tb, p0[1] + dy * tb)
+            if j == 0 and ta <= 1e-9 and cur:
+                if abs(cur[-1][0] - p0[0]) > 1e-6 or abs(cur[-1][1] - p0[1]) > 1e-6:
+                    flush()
+            else:
+                flush()
+            if not cur:
+                cur.append(pa)
+            elif abs(cur[-1][0] - pa[0]) > 1e-9 or abs(cur[-1][1] - pa[1]) > 1e-9:
+                cur.append(pa)
+            if abs(cur[-1][0] - pb[0]) > 1e-9 or abs(cur[-1][1] - pb[1]) > 1e-9:
+                cur.append(pb)
+        if ivals[-1][1] < 1.0 - 1e-9:
+            flush()
+    flush()
+    return out
+
+
+def clip_subpaths(subpaths, rects, keep_inside: bool):
+    out = []
+    for sp in subpaths:
+        out.extend(_clip_polyline(sp, rects, keep_inside))
+    return out
+
+
+def transform_subpaths(subpaths, sx: float, sy: float, ox: float, oy: float):
+    return [[(ox + x * sx, oy + y * sy) for x, y in sp] for sp in subpaths]
+
+
+def subpaths_signature(subpaths) -> tuple | None:
+    pts = [p for sp in subpaths for p in sp]
+    if not pts:
+        return None
+    return (
+        round(pts[0][0], 1), round(pts[0][1], 1),
+        round(pts[-1][0], 1), round(pts[-1][1], 1),
+        len(pts), round(sum(p[0] for p in pts), 1), round(sum(p[1] for p in pts), 1),
+    )
+
+
+def _visible_center(r, transform):
+    if transform is None:
+        return (r.x0 + r.x1) / 2.0, (r.y0 + r.y1) / 2.0
+    sx, sy, ox, oy = transform
+    return ox + (r.x0 + r.x1) / 2.0 * sx, oy + (r.y0 + r.y1) / 2.0 * sy
+
+
+def collect_white_paths():
+    """河川レイヤーの白ストロークをソースPDFから抽出する。
+
+    - 全体図_2.pdf: `河川レイヤー統合` / `河川` レイヤー。中原図パッチ矩形の外側だけ残す。
+    - 中原図_2.pdf: `河川レイヤー` / `河川` レイヤー。全体図座標へ変換し、パッチ矩形の
+      内側だけ残す（合成PDFのクリップ外コピー3重複を避けるため）。
+    - `拡大図はりつけ` など他のレイヤーは抽出しない。
+    """
+    stats = defaultdict(int)
+    seen = set()
+    paths = []
+    items_type = defaultdict(int)
+    sources = [
+        ("zentai", ZENTAI_PDF, {"河川レイヤー統合", "河川"}, False, None),
+        ("chugen", CHUGEN_PDF, {"河川レイヤー", "河川"}, True,
+         (CHUGEN_SCALE_X, CHUGEN_SCALE_Y, CHUGEN_ORIGIN_X, CHUGEN_ORIGIN_Y)),
+    ]
+    for src_name, pdf_path, allowed_layers, keep_inside, xf in sources:
+        doc = fitz.open(pdf_path)
+        page = doc[0]
+        drawings = page.get_drawings(extended=True)
+        doc.close()
+        for d in drawings:
+            layer = d.get("layer")
+            if layer not in allowed_layers:
+                continue
+            if d.get("type") != "s":
+                continue
+            if d.get("fill") is not None:
+                continue
+            col = d.get("color")
+            if col is None or not all(c > 0.97 for c in col):
+                continue
+            r = d.get("rect")
+            if r is None:
+                continue
+            cx, cy = _visible_center(r, xf)
+            if not (MAP_RECT[0] <= cx <= MAP_RECT[2] and MAP_RECT[1] <= cy <= MAP_RECT[3]):
+                stats[f"{src_name}:margin_out"] += 1
+                continue
+            if in_rects(cx, cy, INSET_RECTS):
+                stats[f"{src_name}:inset"] += 1
+                continue
+            subpaths = drawing_to_subpaths(d)
+            for item in d.get("items", []):
+                items_type[item[0]] += 1
+            if xf is not None:
+                subpaths = transform_subpaths(subpaths, *xf)
+            subpaths = clip_subpaths(subpaths, CHUGEN_PATCHES, keep_inside=keep_inside)
+            subpaths = [sp for sp in subpaths if len(sp) >= 2]
+            if not subpaths:
+                stats[f"{src_name}:clipped_out"] += 1
+                continue
+            sig = subpaths_signature(subpaths)
+            if sig in seen:
+                stats[f"{src_name}:dup"] += 1
+                continue
+            seen.add(sig)
+            paths.append({
+                "w": round(float(d.get("width") or 0.0), 3),
+                "subpaths": subpaths,
+                "src": src_name,
+                "layer": layer,
+            })
+            stats[f"{src_name}:{layer}:drawings"] += 1
+    print(f"white strokes from river layers: {len(paths)}")
+    for k in sorted(stats):
+        print(f"  {k}: {stats[k]}")
+    print(f"item types: {dict(items_type)}")
+    return paths, dict(stats)
 
 
 def build_lines(paths):
@@ -455,7 +644,7 @@ def make_pdf_to_wgs84(params):
 # ---------------------------------------------------------------------------
 # 6) 出力
 # ---------------------------------------------------------------------------
-def write_outputs(lines, to_wgs84, params, georef_stats):
+def write_outputs(lines, to_wgs84, params, georef_stats, extract_stats=None):
     feats = []
     js_lines = []
     n_out = 0
@@ -507,12 +696,24 @@ def write_outputs(lines, to_wgs84, params, georef_stats):
         cls_counts[cls] += 1
     n_pts = sum(len(c) for _, c in js_lines)
     a, b, c, d = params
+    extract_stats = extract_stats or {}
+    kept_layers = " / ".join(
+        f"{k.rsplit(':', 2)[0]} {k.rsplit(':', 2)[1]}: {v:,}"
+        for k, v in sorted(extract_stats.items())
+        if k.endswith(":drawings")
+    )
     report = f"""# 『水経注図』白線水系 抽出・ジオリファレンスレポート
 
 ## 概要
 
-- ソース: `全部入り/水経注図_合成.pdf`（東洋文庫『水経注図』DB本図のベクター合成版）
-- 抽出: 白ストローク（RGB≈1,1,1）のパスを収集し、同一ジオメトリの重複描画を除去
+- ソース: `全部入り/全体図_2.pdf`・`全部入り/中原図_2.pdf`（ベクターPDF、名前付きレイヤー付き）
+  ※ラベル抽出・QA描画には `全部入り/水経注図_合成.pdf` を使用
+- 抽出: 白ストローク（RGB≈1,1,1）のうち、河川レイヤー（`河川レイヤー統合` / `河川レイヤー` / `河川`）だけを収集。
+  `拡大図はりつけ`・`長城`・`海岸線`など他レイヤーは除外
+- 可視領域: 合成PDFと同じアフィン変換で全体図座標へ写像し、中原図は合成時の3パッチ矩形の内側、
+  全体図はその外側だけにジオメトリをクリップ（クリップ外の幽霊パス・重複コピーを除去）
+- 抽出内訳（クリップ後・重複除去後）: {kept_layers}
+- 可視領域外除外: 全体図パッチ矩形内 {extract_stats.get('zentai:clipped_out', 0):,} / 中原図パッチ矩形外 {extract_stats.get('chugen:clipped_out', 0):,} / 全体図インセット内 {extract_stats.get('zentai:inset', 0):,}
 - ジオリファレンス: PDFラベル ↔ DB地名ラベル（`index_river.json` 本図21,245点）の同名対応から
   PDF(pt)->DB(px) アフィンを推定し、`scripts/yangtu_geo.py` の制御点59点・2次多項式で WGS84 へ
 
@@ -543,7 +744,8 @@ db_y = {c:.6f} * pdf_y + {d:.3f}
 
 - 『水経注図』自体の歪み（計里画方格子と経緯度の非線形差）により、局的に数十kmのズレがある
 - 中原図オーバーレイ領域は本図より高精細な線が入るが、座標系は同一パラメータで接合済み
-- 白線には河川のほか海岸線・湖岸・一部の記号線を含む（名称は付与していない）
+- 抽出対象は河川レイヤーの白ストロークで、河川のほか一部の湖岸・水部の辺を含む（名称は付与していない）
+- 長城レイヤーは白線水系に含めない（別レイヤー `geojson/suikeichuzu_wall.geojson` として抽出）
 """
     OUT_REPORT.write_text(report, encoding="utf-8")
     print(f"saved {OUT_REPORT.name}")
@@ -607,13 +809,13 @@ def main():
     params, georef_stats, _ = georeference(pdf_labels, db_records)
     print("params:", [round(v, 6) for v in params])
     print("== 4. white strokes ==")
-    paths = collect_white_paths()
+    paths, extract_stats = collect_white_paths()
     lines = build_lines(paths)
     total_pts = sum(len(l["pts"]) for l in lines)
     print(f"subpath lines after simplify: {len(lines)} / points {total_pts}")
     print("== 5. outputs ==")
     to_wgs84 = make_pdf_to_wgs84(params)
-    write_outputs(lines, to_wgs84, params, georef_stats)
+    write_outputs(lines, to_wgs84, params, georef_stats, extract_stats)
     write_overlay(lines)
     print("done.")
 
