@@ -420,7 +420,7 @@
     }
 
     _renderHydroYangtu() {
-      // 『水経注図』白線水系（東洋文庫DB本図ベクター抽出・ジオリファレンス済み）
+      // 『水経注図』白線水系（本図ベクター抽出・ジオリファレンス済み）
       // this._yangtuLines = [[cls, [[lon,lat],...]], ...]
       const lines = this._yangtuLines;
       if (!lines) return;

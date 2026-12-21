@@ -493,7 +493,7 @@ def write_outputs(lines, to_wgs84, params, georef_stats):
         flat = ",".join(f"{round(lo,3)} {round(la,3)}" for lo, la in coords)
         parts.append(f"[{cls},'{flat}']")
     js = (
-        "// 『水経注図』本図 白線水系（東洋文庫水経注図データベース本図のベクター抽出・ジオリファレンス済み）\n"
+        "// 『水経注図』本図 白線水系（本図ベクター抽出・ジオリファレンス済み）\n"
         "// 形式: window.SUIKEICHUZU_HYDRO_LINES = [[cls, 'lon lat,lon lat,...'], ...]\n"
         "// cls: 0=太(幅>=1.5pt) 1=中(>=0.9) 2=細(>=0.45) 3=極細 / 座標は WGS84 (lon lat) 小数3桁\n"
         "window.SUIKEICHUZU_HYDRO_LINES=[\n" + ",\n".join(parts) + "\n];\n"

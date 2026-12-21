@@ -1,4 +1,4 @@
-// 『水経注図』本図 白線水系（東洋文庫水経注図データベース本図のベクター抽出・ジオリファレンス済み）
+// 『水経注図』本図 白線水系（本図ベクター抽出・ジオリファレンス済み）
 // 形式: window.SUIKEICHUZU_HYDRO_LINES = [[cls, 'lon lat lon lat ...'], ...]
 // cls: 0=太(幅>=1.5pt) 1=中(>=0.9) 2=細(>=0.45) 3=極細 / 座標は WGS84 (lon lat) 小数3桁
 window.SUIKEICHUZU_HYDRO_LINES=[
