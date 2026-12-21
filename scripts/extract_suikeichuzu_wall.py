@@ -162,7 +162,8 @@ def main() -> int:
   全体図はその外側だけにジオメトリをクリップ（クリップ外コピー・重複を除去）
 - 抽出内訳（クリップ後）: 全体図 {extract_stats.get('zentai:drawings', 0):,} / 中原図 {extract_stats.get('chugen:drawings', 0):,} ストローク
   （クリップ外除外: 全体図 {extract_stats.get('zentai:clipped_out', 0):,} / 中原図 {extract_stats.get('chugen:clipped_out', 0):,}）
-- ジオリファレンス: 白線水系と同じ PDF(pt)->DB(px) アフィン・`scripts/yangtu_geo.py` の WGS84 変換を再利用
+- ジオリファレンス: 白線水系と同じ PDF(pt)->DB(px) アフィン・`scripts/yangtu_geo.py` の WGS84 変換
+  （2次多項式＋山東周辺の局所残差TPS補正）を再利用
 - ソースPDFの `長城` レイヤーは識別しやすいよう朱赤（CMYK 0/0.85/0.85/0.1）で描画されている
   （本抽出は色ではなくレイヤー名で判定）
 
@@ -190,6 +191,8 @@ db_y = {c:.6f} * pdf_y + {d:.3f}
 ## 既知の限界
 
 - ジオリファレンス精度は白線水系と同等（局的に数十kmのズレがあり得る）
+- 山東周辺には局所残差TPS補正を適用しているが、琅邪付近などでは現代海岸線ポリゴンとの形状差により
+  海側に落ちる頂点が残る
 - 長城は短いストロークの集合で、連続した一本の折れ線には統合していない
 """
     OUT_REPORT.write_text(report, encoding="utf-8")

@@ -11,7 +11,8 @@
 - 抽出内訳（クリップ後・重複除去後）: chugen 河川: 1 / chugen 河川レイヤー: 849 / zentai 河川レイヤー統合: 2,004
 - 可視領域外除外: 全体図パッチ矩形内 1 / 中原図パッチ矩形外 305 / 全体図インセット内 1
 - ジオリファレンス: PDFラベル ↔ DB地名ラベル（`index_river.json` 本図21,245点）の同名対応から
-  PDF(pt)->DB(px) アフィンを推定し、`scripts/yangtu_geo.py` の制御点59点・2次多項式で WGS84 へ
+  PDF(pt)->DB(px) アフィンを推定し、`scripts/yangtu_geo.py` の制御点59点・2次多項式
+  （山東周辺は追加24点の局所残差TPS補正を加算）で WGS84 へ
 
 ## アフィン変換（PDF pt -> DB px）
 
@@ -22,7 +23,8 @@ db_y = 6.904290 * pdf_y + -393.496
 
 - ラベル照合ペア: 2,274（ブートストラップ一意名1,135組＋RANSAC/反復精緻化、最終許容60px・残差60px以上を除外）
 - 照合残差（DB px）: median 31.1 / mean 31.6 / p90 53.0 / max 60.1
-- 参考: 1 DB px ≈ 0.078 km（DB→WGS84多項式自体の残差は LOO 中央値 15.1km、`verification/REPORT.md`）
+- 参考: 1 DB px ≈ 0.078 km（base2 多項式の LOO は中央値 15.1km、`verification/REPORT.md`）。
+  山東周辺（約117.6–123.2E・34.0–38.8Nの余弦窓内）には追加24制御点による局所残差TPS補正を加算
 
 ## 抽出結果
 

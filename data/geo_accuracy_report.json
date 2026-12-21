@@ -25,15 +25,15 @@
   "zhu_landmarks_total": 8855,
   "zhu_landmarks_exact": 296,
   "zhu_landmarks_ref_geo": 27,
-  "zhu_landmarks_yangtu": 3033,
+  "zhu_landmarks_yangtu": 3034,
   "zhu_landmarks_yangtu_pct": 34.3,
   "zhu_landmarks_yangtu_levels": {
     "0": 2289,
     "1": 644,
-    "2": 90,
+    "2": 91,
     "3": 10
   },
-  "zhu_landmarks_interpolated": 5499,
+  "zhu_landmarks_interpolated": 5498,
   "confluences_total": 77,
   "glossary_terms": 159,
   "top_citations": [

@@ -27,15 +27,58 @@
       "mean": 22.4,
       "max": 171.7
     },
-    "note": "全体図をWGS84へ2次多項式で近似（scripts/yangtu_geo.py）。残差は図の歪み・接合・制御点の年代差を含む。"
+    "local_correction": {
+      "method": "base2 + 山東局所残差補正（thin-plate spline, 余弦窓）",
+      "date": "2026-12-21",
+      "extra_controls": 24,
+      "smoothing": 0.01,
+      "window": {
+        "center": [
+          120.4,
+          36.4
+        ],
+        "inner_halfwidth_deg": [
+          1.8,
+          1.5
+        ],
+        "outer_halfwidth_deg": [
+          2.8,
+          2.4
+        ],
+        "taper": "cosine"
+      },
+      "extra_controls_train_km": {
+        "median": 2.5,
+        "mean": 3.9,
+        "p90": 9.5,
+        "max": 18.4
+      },
+      "extra_controls_loo_km": {
+        "median": 9.7,
+        "mean": 9.9,
+        "p90": 16.7,
+        "max": 20.6
+      },
+      "note": "追加制御点24点（清代山東主要府県城ラベル↔現代市街地）での訓練残差・LOO。窓外は base2 のまま。",
+      "main_records_shift_vs_base_km": {
+        "median": 0.0,
+        "mean": 0.5,
+        "p90": 0.0,
+        "max": 34.6,
+        "p99": 18.2,
+        "gt_5km_pct": 3.2,
+        "gt_10km_pct": 2.1
+      }
+    },
+    "note": "全体図をWGS84へ2次多項式で近似し、山東周辺は追加24点の局所残差TPS補正を加算（scripts/yangtu_geo.py）。残差は図の歪み・接合・制御点の年代差を含む。"
   },
   "nodes": {
     "total": 713,
     "matched_same_vol": 164,
     "n": 164,
-    "median_km": 15.1,
+    "median_km": 15.3,
     "mean_km": 17.3,
-    "p90_km": 33.8,
+    "p90_km": 36.7,
     "max_km": 49.6,
     "le_50km_pct": 100.0,
     "le_100km_pct": 100.0,
@@ -46,9 +89,9 @@
     "by_precision": {
       "anchor": {
         "n": 155,
-        "median_km": 14.1,
+        "median_km": 14.2,
         "mean_km": 16.3,
-        "p90_km": 32.9,
+        "p90_km": 33.8,
         "max_km": 45.6,
         "le_50km_pct": 100.0,
         "le_100km_pct": 100.0,
@@ -71,11 +114,11 @@
   "landmarks": {
     "total": 8855,
     "interpolated_before": 8532,
-    "nearest_total": 5822,
+    "nearest_total": 5821,
     "matched_total": 966,
-    "unmatched_total": 4856,
+    "unmatched_total": 4855,
     "unmatched_by_coord_method": {
-      "interpolated": 4752,
+      "interpolated": 4751,
       "exact": 93,
       "ref_geo": 11
     },
@@ -85,8 +128,8 @@
         "matched": 203,
         "unmatched": 93,
         "n": 203,
-        "median_km": 11.6,
-        "mean_km": 47.7,
+        "median_km": 11.9,
+        "mean_km": 47.9,
         "p90_km": 36.4,
         "max_km": 1697.5,
         "le_50km_pct": 92.6,
@@ -109,74 +152,52 @@
         "gt_300km": 1
       },
       "yangtu": {
-        "total": 3033,
-        "assigned": 3033
+        "total": 3034,
+        "assigned": 3034
       },
       "interpolated": {
-        "total": 5499,
+        "total": 5498,
         "matched": 747,
-        "unmatched": 4752,
+        "unmatched": 4751,
         "n": 747,
-        "median_km": 250.7,
-        "mean_km": 387.1,
+        "median_km": 248.6,
+        "mean_km": 386.9,
         "p90_km": 854.1,
         "max_km": 3830.5,
         "le_50km_pct": 9.8,
-        "le_100km_pct": 18.6,
-        "gt_100km": 608,
+        "le_100km_pct": 18.3,
+        "gt_100km": 610,
         "gt_300km": 313
       }
     },
     "yangtu": {
-      "total": 3033,
+      "total": 3034,
       "by_level": {
         "0": 2289,
         "1": 644,
-        "2": 90,
+        "2": 91,
         "3": 10
       },
       "d_seg_km": {
         "p25": 10.5,
-        "p50": 22.7,
+        "p50": 22.5,
         "p75": 41.8,
-        "p90": 68.7,
-        "p95": 88.1,
-        "p99": 128.9,
-        "max": 217.2,
+        "p90": 68.6,
+        "p95": 88.4,
+        "p99": 129.6,
+        "max": 210.3,
         "mean": 30.7
       },
-      "d_le_50km_pct": 81.3,
-      "d_le_100km_pct": 96.7,
-      "d_gt_100km": 100,
-      "d_gt_150km": 13,
-      "d_gt_100km_anchor": 45,
-      "same_vol": 2974,
-      "water_exact": 2772,
+      "d_le_50km_pct": 81.6,
+      "d_le_100km_pct": 96.6,
+      "d_gt_100km": 103,
+      "d_gt_150km": 14,
+      "d_gt_100km_anchor": 47,
+      "same_vol": 2976,
+      "water_exact": 2773,
       "water_partial": 3,
       "water_none": 258,
       "far_examples": [
-        {
-          "id": "lm_05871",
-          "name": "柴阜",
-          "vol": 26,
-          "river_name": "汶水",
-          "yangtu_label": "柴阜山",
-          "level": 1,
-          "d_km": 217.2,
-          "same_vol": true,
-          "water_match": 0
-        },
-        {
-          "id": "lm_05876",
-          "name": "管寧冢",
-          "vol": 26,
-          "river_name": "汶水",
-          "yangtu_label": "管寍冢",
-          "level": 0,
-          "d_km": 214.0,
-          "same_vol": true,
-          "water_match": 0
-        },
         {
           "id": "lm_04189",
           "name": "强水",
@@ -200,6 +221,17 @@
           "water_match": 0
         },
         {
+          "id": "lm_05880",
+          "name": "孫賓碩兄弟墓",
+          "vol": 26,
+          "river_name": "汶水",
+          "yangtu_label": "孫賓碩兄弟墓",
+          "level": 0,
+          "d_km": 200.3,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
           "id": "lm_08268",
           "name": "萌渚之水",
           "vol": 38,
@@ -218,6 +250,28 @@
           "yangtu_label": "萌渚水",
           "level": 1,
           "d_km": 198.5,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
+          "id": "lm_05871",
+          "name": "柴阜",
+          "vol": 26,
+          "river_name": "汶水",
+          "yangtu_label": "柴阜山",
+          "level": 1,
+          "d_km": 189.5,
+          "same_vol": true,
+          "water_match": 0
+        },
+        {
+          "id": "lm_05876",
+          "name": "管寧冢",
+          "vol": 26,
+          "river_name": "汶水",
+          "yangtu_label": "管寍冢",
+          "level": 0,
+          "d_km": 189.0,
           "same_vol": true,
           "water_match": 0
         },
@@ -253,52 +307,41 @@
           "d_km": 162.7,
           "same_vol": true,
           "water_match": 2
-        },
-        {
-          "id": "lm_08099",
-          "name": "陵郡嵩梁山",
-          "vol": 37,
-          "river_name": "澧水",
-          "yangtu_label": "嵩梁山",
-          "level": 1,
-          "d_km": 162.7,
-          "same_vol": true,
-          "water_match": 0
         }
       ],
       "same_vol_pct": 98.1,
-      "water_le1": 2775,
+      "water_le1": 2776,
       "water_le1_pct": 91.5,
-      "both_region": 2759,
-      "pct_of_interpolated": 35.5
+      "both_region": 2761,
+      "pct_of_interpolated": 35.6
     },
     "all_matched": {
       "n": 966,
       "median_km": 186.4,
-      "mean_km": 310.5,
+      "mean_km": 310.4,
       "p90_km": 749.2,
       "max_km": 3830.5,
       "le_50km_pct": 28.0,
-      "le_100km_pct": 35.5,
-      "gt_100km": 623,
+      "le_100km_pct": 35.3,
+      "gt_100km": 625,
       "gt_300km": 320
     },
     "same_vol_matches": {
       "n": 496,
-      "median_km": 51.0,
-      "mean_km": 129.0,
+      "median_km": 50.6,
+      "mean_km": 128.9,
       "p90_km": 336.1,
       "max_km": 1497.3,
       "le_50km_pct": 49.8,
-      "le_100km_pct": 58.5,
-      "gt_100km": 206,
+      "le_100km_pct": 58.3,
+      "gt_100km": 207,
       "gt_300km": 59,
       "note": "yangtu 以外の同一巻に同名地名があるもの。最も保守的な比較。"
     },
     "anchored_exact_refgeo_matches": {
       "n": 219,
-      "median_km": 12.5,
-      "mean_km": 49.3,
+      "median_km": 13.5,
+      "mean_km": 49.5,
       "p90_km": 43.6,
       "max_km": 1697.5,
       "le_50km_pct": 90.0,
@@ -309,36 +352,36 @@
     },
     "interpolated_matches": {
       "n": 747,
-      "median_km": 250.7,
-      "mean_km": 387.1,
+      "median_km": 248.6,
+      "mean_km": 386.9,
       "p90_km": 854.1,
       "max_km": 3830.5,
       "le_50km_pct": 9.8,
-      "le_100km_pct": 18.6,
-      "gt_100km": 608,
+      "le_100km_pct": 18.3,
+      "gt_100km": 610,
       "gt_300km": 313
     },
     "by_status_same_vol": {
-      "mismatch": 124,
+      "mismatch": 125,
       "ok": 247,
       "mismatch_ambiguous": 82,
-      "warn": 43
+      "warn": 42
     }
   },
   "matcher_benchmark": {
     "n_anchored_total": 323,
     "n_assigned": 170,
     "anchor_dist_km": {
-      "p25": 2.6,
-      "p50": 13.0,
-      "p75": 28.5,
+      "p25": 3.9,
+      "p50": 13.9,
+      "p75": 27.1,
       "p90": 57.3,
       "p95": 80.6,
       "p99": 220.0,
       "max": 650.4,
-      "mean": 26.0
+      "mean": 26.2
     },
-    "le_25km_pct": 71.8,
+    "le_25km_pct": 72.4,
     "le_50km_pct": 88.8,
     "le_80km_pct": 94.7,
     "gt_50km": 19,
@@ -732,16 +775,16 @@
     }
   ],
   "residual_interpolated": {
-    "total": 5499,
+    "total": 5498,
     "reasons": {
       "no_candidate": 4581,
       "far": 321,
       "unique_far_noregion": 267,
       "type_conflict": 99,
-      "unique_too_far": 87,
-      "far2": 58,
+      "unique_too_far": 86,
+      "far2": 57,
       "no_region": 48,
-      "ambiguous": 26,
+      "ambiguous": 27,
       "far3": 8,
       "far4": 1,
       "ambiguous2": 1,

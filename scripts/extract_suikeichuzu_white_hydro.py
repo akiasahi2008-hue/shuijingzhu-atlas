@@ -9,7 +9,8 @@
   1. 合成PDF（水経注図_合成.pdf）のテキストスパン（漢字地名ラベル）を抽出
   2. DBの地名座標（verification/_cache/index_river.json、全体図43890x38875px）
      と同名ラベルで対応付け、RANSAC＋最小二乗で PDF(pt) -> DB(px) アフィン変換を推定
-  3. DB -> WGS84 は scripts/yangtu_geo.py の制御点59点・2次多項式を再利用
+  3. DB -> WGS84 は scripts/yangtu_geo.py の制御点59点・2次多項式
+     （山東周辺は追加24点の局所残差TPS補正を加算）を再利用
   4. ソースPDFをレイヤー名で絞り込み（拡大図はりつけ等は除外）、
      merge_suikeichuzu_pdf.py と同じアフィン変換で合成PDF座標へ写像。
      中原図は合成時の3パッチ矩形の内側、全体図はその外側だけを可視領域として
@@ -43,7 +44,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 
-import yangtu_geo  # noqa: E402  (DB px -> WGS84 の2次多項式)
+import yangtu_geo  # noqa: E402  (DB px -> WGS84: 2次多項式＋山東局所補正)
 
 PDF_PATH = BASE_DIR / "全部入り" / "水経注図_合成.pdf"
 ZENTAI_PDF = BASE_DIR / "全部入り" / "全体図_2.pdf"
@@ -624,19 +625,10 @@ def build_lines(paths):
 # 5) 経緯度変換
 # ---------------------------------------------------------------------------
 def make_pdf_to_wgs84(params):
-    c_lon, c_lat = yangtu_geo.fit_georef()
-
     def to_wgs84(pts_pdf):
         db = apply_affine(params, pts_pdf)
-        u = db[:, 0] / yangtu_geo.MAP_W - 0.5
-        v = db[:, 1] / yangtu_geo.MAP_H - 0.5
-        # yangtu_geo._design と同じ項目順: [1, v, v^2, u, u*v, u^2]
-        cols = np.column_stack([
-            np.ones_like(u), v, v * v, u, u * v, u * u,
-        ])
-        lon = cols @ c_lon
-        lat = cols @ c_lat
-        return lon, lat
+        # yangtu_geo.db_to_wgs84: 2次多項式（59点）＋山東周辺の局所補正（追加24点・窓付きTPS）
+        return yangtu_geo.db_to_wgs84(db[:, 0], db[:, 1])
 
     return to_wgs84
 
@@ -715,7 +707,8 @@ def write_outputs(lines, to_wgs84, params, georef_stats, extract_stats=None):
 - 抽出内訳（クリップ後・重複除去後）: {kept_layers}
 - 可視領域外除外: 全体図パッチ矩形内 {extract_stats.get('zentai:clipped_out', 0):,} / 中原図パッチ矩形外 {extract_stats.get('chugen:clipped_out', 0):,} / 全体図インセット内 {extract_stats.get('zentai:inset', 0):,}
 - ジオリファレンス: PDFラベル ↔ DB地名ラベル（`index_river.json` 本図21,245点）の同名対応から
-  PDF(pt)->DB(px) アフィンを推定し、`scripts/yangtu_geo.py` の制御点59点・2次多項式で WGS84 へ
+  PDF(pt)->DB(px) アフィンを推定し、`scripts/yangtu_geo.py` の制御点59点・2次多項式
+  （山東周辺は追加24点の局所残差TPS補正を加算）で WGS84 へ
 
 ## アフィン変換（PDF pt -> DB px）
 
@@ -726,7 +719,8 @@ db_y = {c:.6f} * pdf_y + {d:.3f}
 
 - ラベル照合ペア: {georef_stats['pairs']:,}（ブートストラップ一意名1,135組＋RANSAC/反復精緻化、最終許容60px・残差60px以上を除外）
 - 照合残差（DB px）: median {georef_stats['residual_db_px']['median']:.1f} / mean {georef_stats['residual_db_px']['mean']:.1f} / p90 {georef_stats['residual_db_px']['p90']:.1f} / max {georef_stats['residual_db_px']['max']:.1f}
-- 参考: 1 DB px ≈ 0.078 km（DB→WGS84多項式自体の残差は LOO 中央値 15.1km、`verification/REPORT.md`）
+- 参考: 1 DB px ≈ 0.078 km（base2 多項式の LOO は中央値 15.1km、`verification/REPORT.md`）。
+  山東周辺（約117.6–123.2E・34.0–38.8Nの余弦窓内）には追加24制御点による局所残差TPS補正を加算
 
 ## 抽出結果
 
