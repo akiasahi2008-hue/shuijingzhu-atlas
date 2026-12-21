@@ -5,7 +5,7 @@ Step 4: 水経注図データベース（楊守敬・熊会貞『水経注図』
 
 やること:
   1. 水経注図DBの検索インデックス index_river.json（全23,099件、うち「本図」21,245件）を取得し、
-     scripts/yangtu_geo.py の共通ジオリファレンス（制御点59点・2次多項式。山東周辺は追加24点の局所残差TPS補正）で
+     scripts/yangtu_geo.py の共通ジオリファレンス（制御点59点・2次多項式。山東24点・中原〜淮北59点の局所残差TPS補正）で
      本図全地名を WGS84 経緯度へ変換。
   2. 経文ノード（jing_nodes）のラベルを図の同名地名と突き合わせ、距離を算出。
   3. 注文スポット（zhu_landmarks）を coord_method 別に検証:
@@ -359,9 +359,18 @@ def build_report(summary: dict) -> str:
     lines.append(f"- ジオリファレンス: 制御点 {g['n_controls']} 点・{g['polynomial_degree']}次多項式、訓練残差 中央値 {g['train_km']['median']}km / 平均 {g['train_km']['mean']}km、LOO 中央値 {g['loo_km']['median']}km / 平均 {g['loo_km']['mean']}km（最大 {g['loo_km']['max']}km）。`scripts/yangtu_geo.py` を 03・04 で共用。")
     lc = g.get("local_correction")
     if lc:
-        lcs = lc["main_records_shift_vs_base_km"]; lct = lc["extra_controls_train_km"]; lcl = lc["extra_controls_loo_km"]
-        win = lc["window"]
-        lines.append(f"- 山東局所補正（{lc.get('date', '')}）: base2 に追加制御点 {lc['extra_controls']} 点（山東の清代主要府県城）の残差場（thin-plate spline, smoothing={lc['smoothing']}）を、中心 {win['center']}・内側半幅 {win['inner_halfwidth_deg']}・外側半幅 {win['outer_halfwidth_deg']}度の余弦窓内だけ加算。追加点の訓練残差 中央値 {lct['median']}km / LOO 中央値 {lcl['median']}km（最大 {lcl['max']}km）。本図全地名の変位（base2比）は中央値 {lcs['median']}km / p90 {lcs['p90']}km / 最大 {lcs['max']}km、5km超 {lcs['gt_5km_pct']}%・10km超 {lcs['gt_10km_pct']}%（窓外は不変）。")
+        lcs = lc["main_records_shift_vs_base_km"]
+        lines.append(f"- 局所補正（{lc.get('date', '')}）: base2 に、互いに重ならない2つの余弦窓で局所残差場（thin-plate spline）を加算。本図全地名の変位（base2比）は中央値 {lcs['median']}km / p90 {lcs['p90']}km / 最大 {lcs['max']}km、5km超 {lcs['gt_5km_pct']}%・10km超 {lcs['gt_10km_pct']}%（窓外は不変）。")
+        for layer in lc.get("layers", []):
+            win = layer["window"]; lct = layer["extra_controls_train_km"]; lcl = layer["extra_controls_loo_km"]
+            lsh = layer.get("main_records_shift_vs_base_km", {})
+            extra = ""
+            hv = layer.get("holdout_validation_km")
+            if hv:
+                b = hv["base2_val"]; c = hv["corrected_val"]
+                extra = (f" 独立検証（{hv['n_train']}点で推定→別の{hv['n_val']}点で評価）: base2 中央値 {b['median']}km / 最大 {b['max']}km"
+                         f" → 補正後 中央値 {c['median']}km / 最大 {c['max']}km。")
+            lines.append(f"  - {layer['label']}: 追加制御点 {layer['extra_controls']} 点、smoothing={layer['smoothing']}、窓 中心 {win['center']}・内側半幅 {win['inner_halfwidth_deg']}・外側半幅 {win['outer_halfwidth_deg']}度。追加点の訓練残差 中央値 {lct['median']}km / LOO 中央値 {lcl['median']}km（最大 {lcl['max']}km）。層単独の本図変位（base2比）は中央値 {lsh.get('median')}km / 最大 {lsh.get('max')}km。{extra}")
     lines.append("- 判定目安: 50km以内=概ね一致、50〜100km=注意、100km超=要確認。ただし地図自体の歪みで数十kmのズレは生じる。\n")
     lines.append("## 結論（要約）\n")
     lines.append(f"1. **補間スポットを『水経注図』本図の地名座標へ割り当て直した（{summary['fix_date']}）**: 注文スポット {l['total']:,} 件の内訳は exact {ex['total']} / ref_geo {rg['total']} / **yangtu {yc['total']:,}** / interpolated {it['total']:,}。従来、数式で座標を創作していた補間 {l['interpolated_before']:,} 件のうち **{yc['total']:,} 件（{yt['pct_of_interpolated']}%）** を図の地名座標で置換し、残る補間は {it['total']:,} 件。")
@@ -713,7 +722,7 @@ def main() -> int:
         "georeference": {
             **georef_validation(),
             "local_correction": local_correction_validation(main_pts),
-            "note": "全体図をWGS84へ2次多項式で近似し、山東周辺は追加24点の局所残差TPS補正を加算（scripts/yangtu_geo.py）。残差は図の歪み・接合・制御点の年代差を含む。",
+            "note": "全体図をWGS84へ2次多項式で近似し、山東（24点）・中原〜淮北（59点）の局所残差TPS補正を互いに重ならない2窓で加算（scripts/yangtu_geo.py）。残差は図の歪み・接合・制御点の年代差を含む。",
         },
         "nodes": {
             "total": len(nodes),

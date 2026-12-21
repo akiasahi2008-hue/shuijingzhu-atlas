@@ -4,9 +4,11 @@
 東洋文庫水経注図DB（楊守敬・熊会貞『水経注図』1905）「本図」のジオリファレンスと読み込み。
 
 全体図（43890x38875px）上の地名矩形中心を、制御点59点による2次多項式で WGS84 経緯度へ変換する。
-さらに山東半島東部の系統的な東偏移（2次多項式のみでは中央値十数km・最大30km超）を補正するため、
-山東の主要24地点を追加制御点とした残差場（thin-plate spline）を推定し、山東周辺の余弦窓内にのみ
-局所補正として加算する（窓外は従来の2次多項式のまま）。
+さらに次の2地域の系統的な偏移を補正するため、清代の府県城ラベルを追加制御点とした残差場
+（thin-plate spline）を推定し、それぞれの余弦窓内にのみ局所補正として加算する
+（窓外は従来の2次多項式のまま。2つの窓は重ならない）。
+  - 山東半島東部: 追加24点（base2 の東偏移を補正）
+  - 中原〜淮北（開封・曲阜・陳周辺）: 追加59点（base2 の +20〜29km 東偏移を補正）
 scripts/03_build_geo_and_bundle.py（注文スポットの図座標割当）・
 scripts/04_verify_against_yangtu.py（照合・検証）・
 白線水系／長城抽出スクリプト（DB px -> WGS84）で共用する。
@@ -37,9 +39,9 @@ POLY_DEG = 2
 CONTROL_POINTS = [
     ("京師(順天)", 28500, 6311, 116.40, 39.90, "Beijing"),
     ("天津", 29396, 7522, 117.20, 39.13, "Tianjin"),
-    ("保定", 28455, 7726, 115.48, 38.87, "Baoding"),
+    ("保定(保定府)", 27509.5, 7866.5, 115.48, 38.87, "Baoding (Qing Baoding Fu)"),
     ("大同", 24715, 6096, 113.30, 40.09, "Datong"),
-    ("太原(晉陽)", 23580, 9673, 112.55, 37.87, "Taiyuan"),
+    ("太原(陽曲)", 23718.5, 9524.5, 112.55, 37.87, "Taiyuan (Qing Taiyuan Fu / Yangqu)"),
     ("濟南", 29454, 11320, 117.12, 36.65, "Jinan"),
     ("青州", 31236, 11357, 118.48, 36.70, "Qingzhou"),
     ("臨淄", 31060, 11002, 118.31, 36.83, "Linzi"),
@@ -75,12 +77,12 @@ CONTROL_POINTS = [
     ("廬陵", 26287, 26169, 114.99, 27.11, "Ji'an"),
     ("武陵(臨沅)", 21707, 23278, 111.69, 29.03, "Changde"),
     ("零陵", 21669, 27735, 111.61, 26.22, "Yongzhou"),
-    ("桂陽", 24012, 28561, 113.01, 25.77, "Chenzhou"),
+    ("桂陽(汝城)", 24012.5, 28561.0, 113.685, 25.552, "Rucheng (Qing Guiyang Xian)"),
     ("成都", 12256, 20678, 104.07, 30.66, "Chengdu"),
     ("梓潼", 13950, 19241, 105.17, 31.64, "Zitong"),
     ("重慶", 15342, 22205, 106.55, 29.56, "Chongqing"),
     ("漢中(南鄭)", 16544, 17192, 107.02, 33.07, "Hanzhong"),
-    ("犍為", 11871, 23203, 103.77, 29.55, "Leshan"),
+    ("犍為", 11871.0, 23203.0, 103.95, 29.21, "Qianwei (Qing Qianwei Xian)"),
     ("貴陽", 14815, 27060, 106.63, 26.65, "Guiyang"),
     ("昆明", 9469, 29344, 102.71, 25.04, "Kunming"),
     ("桂林", 19797, 29215, 110.29, 25.27, "Guilin"),
@@ -138,6 +140,92 @@ LOCAL_WINDOW = {
     "outer_halfwidth": (2.8, 2.4),        # 窓の外側（重み0へ余弦テーパ）
 }
 
+# ---------------------------------------------------------------------------
+# 中原〜淮北（開封・曲阜・陳周辺）の局所補正: 追加制御点59点（全体図px, py, 経度, 緯度）
+# 図の「朱」＝清代の府県城ラベルを現代の市街地・旧県城座標に対応付けたもの。
+# base2 はこの帯域（概ね 113.4–116.5E）を +20〜29km 東にずらすため、残差場を TPS で補間する。
+# 独立検証（33点で推定→残り26点で評価）: base2 中央値13.9km/最大24.0km →
+# 補正後 中央値6.2km/最大12.6km（59点全体の訓練残差は中央値3.6km/最大8.7km、LOOは中央値5.9km/最大13.1km）。
+# 座標の不確実な県城（項城・沈丘・永城・虞城）は除外。
+# ---------------------------------------------------------------------------
+LOCAL_CONTROL_POINTS_ZY = [
+    ("懷慶", 24294.5, 13833.5, 112.9317, 35.0907),
+    ("武陟", 24720.5, 13813.0, 113.4063, 35.0971),
+    ("鞏", 24217.0, 14201.0, 112.9854, 34.7513),
+    ("鄭", 25249.0, 14251.5, 113.6605, 34.7492),
+    ("新鄭", 25204.0, 14910.5, 113.7249, 34.3962),
+    ("許", 25431.0, 15462.0, 113.8201, 34.0244),
+    ("長葛", 25335.5, 15166.5, 113.7693, 34.2189),
+    ("林", 25353.0, 12349.0, 113.8153, 36.0656),
+    ("輝", 25432.0, 13163.5, 113.7975, 35.4599),
+    ("新郷", 25439.5, 13512.5, 113.8851, 35.2992),
+    ("彰徳", 26037.0, 12259.5, 114.3500, 36.1000),
+    ("臨漳", 26362.5, 11907.5, 114.6084, 36.3352),
+    ("淇", 25872.0, 13039.0, 114.1958, 35.6055),
+    ("濬", 26389.0, 12923.5, 114.5440, 35.6716),
+    ("延津", 26022.5, 13566.5, 114.1966, 35.1471),
+    ("封邱", 26180.0, 13840.5, 114.4189, 35.0367),
+    ("定陶", 27605.5, 13696.0, 115.5911, 35.1425),
+    ("中牟", 25649.0, 14349.0, 114.0107, 34.7263),
+    ("通許", 26143.5, 14660.0, 114.4614, 34.4766),
+    ("鄢陵", 25847.0, 15257.0, 114.1763, 34.1008),
+    ("柘城", 27297.0, 15277.5, 115.3015, 34.0757),
+    ("歸徳", 27742.5, 14680.0, 115.6467, 34.4259),
+    ("西華", 26107.0, 15740.0, 114.5251, 33.7892),
+    ("上蔡", 25788.5, 16597.0, 114.2642, 33.2596),
+    ("太和", 27519.5, 16795.0, 115.6203, 33.1625),
+    ("蒙城", 28694.0, 16612.5, 116.5515, 33.2628),
+    ("夏邑", 28291.5, 15027.0, 116.1345, 34.2400),
+    ("豐", 28903.5, 14261.5, 116.5908, 34.6941),
+    ("蕭", 29389.0, 15113.0, 116.9409, 34.1860),
+    ("濟甯", 28957.0, 13095.0, 116.5667, 35.4000),
+    ("鄆城", 28068.5, 12877.5, 115.9500, 35.6000),
+    ("嘉祥", 28446.0, 13191.5, 116.3011, 35.4458),
+    ("巨野", 28156.5, 13339.0, 116.0833, 35.3833),
+    ("孟", 23973.0, 14061.0, 112.7852, 34.9136),
+    ("獲嘉", 25138.5, 13490.0, 113.6528, 35.2606),
+    ("滎陽", 24799.5, 14109.5, 113.3839, 34.7875),
+    ("密", 24671.5, 14666.5, 113.3796, 34.5380),
+    ("臨潁", 25352.0, 15775.5, 113.9380, 33.8096),
+    ("西平", 25468.5, 16478.0, 114.0215, 33.3825),
+    ("蕩陰", 26074.0, 12577.5, 114.3579, 35.9199),
+    ("汲", 25694.0, 13368.5, 114.0593, 35.4043),
+    ("滑", 26384.0, 13043.0, 114.5189, 35.5780),
+    ("長垣", 26627.5, 13577.0, 114.7350, 35.2125),
+    ("尉氏", 25839.5, 14826.0, 114.1869, 34.4137),
+    ("扶溝", 26031.5, 15215.0, 114.3861, 34.0534),
+    ("太康", 26721.0, 15285.5, 114.8544, 34.0645),
+    ("甯陵", 27240.0, 14610.0, 115.3165, 34.4477),
+    ("鹿邑", 27315.0, 15614.5, 115.4809, 33.8604),
+    ("商水", 26183.5, 16038.0, 114.6073, 33.5445),
+    ("單", 28116.0, 14043.0, 116.0793, 34.7902),
+    ("沛", 29281.5, 14261.0, 116.9326, 34.7279),
+    ("汶上", 28844.0, 12627.5, 116.4890, 35.7330),
+    ("金郷", 28442.5, 13749.5, 116.2753, 35.0922),
+    ("魚臺", 28911.5, 13851.5, 116.6500, 35.0000),
+    ("潁州", 27784.5, 17254.5, 115.8045, 32.8986),
+    ("潁上", 28211.0, 17662.0, 116.2562, 32.6358),
+    ("偃師", 23859.5, 14335.0, 112.7796, 34.7230),
+    ("登封", 24119.5, 14679.5, 113.0280, 34.4603),
+    ("汝州", 23916.5, 15190.5, 112.8390, 34.1736),
+]
+
+# 独立検証（33点推定→26点評価）で使った検証側26点（検証値の再現用）
+ZY_HOLDOUT_VAL_NAMES = {
+    "孟", "獲嘉", "滎陽", "密", "臨潁", "西平", "蕩陰", "汲", "滑", "長垣",
+    "尉氏", "扶溝", "太康", "甯陵", "鹿邑", "商水", "單", "沛", "汶上", "金郷",
+    "魚臺", "潁州", "潁上", "偃師", "登封", "汝州",
+}
+
+LOCAL_SMOOTHING_ZY = 0.05
+_LOCAL_NORM_ZY = (115.0, 34.5, 3.0)
+LOCAL_WINDOW_ZY = {
+    "center": (114.9, 34.5),
+    "inner_halfwidth": (2.3, 1.9),        # 窓の内側（重み1）: 112.6–117.2E, 32.6–36.4N
+    "outer_halfwidth": (2.7, 2.4),        # 窓の外側（重み0へ余弦テーパ）: 112.2–117.6E, 32.1–36.9N
+}
+# 東外縁 117.6E は山東窓の西外縁 117.6E と一致し、2窓は重ならない。
+
 
 def haversine_km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
     r = 6371.0
@@ -174,7 +262,7 @@ def apply_georef(c_lon, c_lat, px, py, deg=POLY_DEG):
     return a @ c_lon, a @ c_lat
 
 
-def _fit_local_rbf(extra_controls=LOCAL_CONTROL_POINTS, smooth=LOCAL_SMOOTHING):
+def _fit_local_rbf(extra_controls=LOCAL_CONTROL_POINTS, smooth=LOCAL_SMOOTHING, norm=_LOCAL_NORM):
     """base2 の予測残差 (extra_controls) を TPS で補間する残差場を返す。"""
     from scipy.interpolate import RBFInterpolator
 
@@ -186,39 +274,52 @@ def _fit_local_rbf(extra_controls=LOCAL_CONTROL_POINTS, smooth=LOCAL_SMOOTHING):
     lat = np.array([c[4] for c in train], dtype=float)
     plo, pla = apply_georef(c_lon, c_lat, px, py)
     res = np.column_stack([lon - plo, lat - pla])
-    l0, a0, sc = _LOCAL_NORM
+    l0, a0, sc = norm
     x = np.column_stack([(plo - l0) / sc, (pla - a0) / sc])
     return RBFInterpolator(x, res, kernel="thin_plate_spline", smoothing=smooth)
 
 
 @lru_cache(maxsize=1)
-def _cached_local_rbf():
-    return _fit_local_rbf()
+def _cached_local_rbfs():
+    """山東・中原〜淮北の局所残差TPS（この順）。"""
+    return (
+        _fit_local_rbf(LOCAL_CONTROL_POINTS, LOCAL_SMOOTHING, _LOCAL_NORM),
+        _fit_local_rbf(LOCAL_CONTROL_POINTS_ZY, LOCAL_SMOOTHING_ZY, _LOCAL_NORM_ZY),
+    )
 
 
-def _local_delta_rbf(rbf, lon, lat):
+def _window_weight(lon, lat, window):
     lon = np.atleast_1d(np.asarray(lon, dtype=float))
     lat = np.atleast_1d(np.asarray(lat, dtype=float))
-    l0, a0, sc = _LOCAL_NORM
-    x = np.column_stack([(lon - l0) / sc, (lat - a0) / sc])
-    d = rbf(x)
-    cx, cy = LOCAL_WINDOW["center"]
-    ix, iy = LOCAL_WINDOW["inner_halfwidth"]
-    ox, oy = LOCAL_WINDOW["outer_halfwidth"]
+    cx, cy = window["center"]
+    ix, iy = window["inner_halfwidth"]
+    ox, oy = window["outer_halfwidth"]
     wx = np.clip((ox - np.abs(lon - cx)) / (ox - ix), 0.0, 1.0)
     wy = np.clip((oy - np.abs(lat - cy)) / (oy - iy), 0.0, 1.0)
     w = np.minimum(wx, wy)
-    w = 0.5 - 0.5 * np.cos(np.pi * w)
+    return 0.5 - 0.5 * np.cos(np.pi * w)
+
+
+def _local_delta_rbf(rbf, lon, lat, norm=_LOCAL_NORM, window=LOCAL_WINDOW):
+    lon = np.atleast_1d(np.asarray(lon, dtype=float))
+    lat = np.atleast_1d(np.asarray(lat, dtype=float))
+    l0, a0, sc = norm
+    x = np.column_stack([(lon - l0) / sc, (lat - a0) / sc])
+    d = rbf(x)
+    w = _window_weight(lon, lat, window)
     return d[:, 0] * w, d[:, 1] * w
 
 
 def local_correction_delta(lon, lat):
-    """base2 の WGS84 座標に対し、山東周辺の窓内だけ局所補正量 (dlon, dlat) を返す。"""
-    return _local_delta_rbf(_cached_local_rbf(), lon, lat)
+    """base2 の WGS84 座標に対し、山東・中原〜淮北の各窓内の局所補正量 (dlon, dlat) を返す。"""
+    rbf_sd, rbf_zy = _cached_local_rbfs()
+    dlon1, dlat1 = _local_delta_rbf(rbf_sd, lon, lat, _LOCAL_NORM, LOCAL_WINDOW)
+    dlon2, dlat2 = _local_delta_rbf(rbf_zy, lon, lat, _LOCAL_NORM_ZY, LOCAL_WINDOW_ZY)
+    return dlon1 + dlon2, dlat1 + dlat2
 
 
 def db_to_wgs84(px, py):
-    """DB px を base2（59点・2次）→ 山東局所補正（B2）の順で WGS84 へ変換する。"""
+    """DB px を base2（59点・2次）→ 局所補正（山東・中原〜淮北の2窓）の順で WGS84 へ変換する。"""
     c_lon, c_lat = fit_georef()
     lon, lat = apply_georef(c_lon, c_lat, px, py)
     dlon, dlat = local_correction_delta(lon, lat)
@@ -235,58 +336,117 @@ def _km_summary(vals):
     }
 
 
-def local_correction_validation(main_pts=None, extra_controls=LOCAL_CONTROL_POINTS, smooth=LOCAL_SMOOTHING):
-    """山東局所補正（追加24点＋窓付きTPS）の検証値。base2 の georef_validation とは別に返す。"""
-    c_lon, c_lat = fit_georef()
-    rbf = _fit_local_rbf(extra_controls, smooth)
+def _shift_summary(sh):
+    return {
+        **_km_summary(sh),
+        "p99": round(float(np.percentile(sh, 99)), 1),
+        "gt_5km_pct": round(float((sh > 5).mean() * 100), 1),
+        "gt_10km_pct": round(float((sh > 10).mean() * 100), 1),
+    }
 
-    def corrected(px, py, rbf_obj=rbf):
+
+def local_correction_validation(main_pts=None):
+    """局所補正（山東24点＋中原〜淮北59点の2窓付きTPS）の検証値。base2 の georef_validation とは別に返す。"""
+    c_lon, c_lat = fit_georef()
+    rbfs = _cached_local_rbfs()
+    layers = [
+        {
+            "key": "shandong", "label": "山東", "controls": LOCAL_CONTROL_POINTS,
+            "smooth": LOCAL_SMOOTHING, "norm": _LOCAL_NORM, "window": LOCAL_WINDOW,
+            "note": "追加制御点24点（清代山東主要府県城ラベル↔現代市街地）での訓練残差・LOO。窓外は base2 のまま。",
+        },
+        {
+            "key": "zhongyuan", "label": "中原〜淮北", "controls": LOCAL_CONTROL_POINTS_ZY,
+            "smooth": LOCAL_SMOOTHING_ZY, "norm": _LOCAL_NORM_ZY, "window": LOCAL_WINDOW_ZY,
+            "note": "追加制御点59点（清代中原〜淮北の府県城ラベル↔現代市街地・旧県城）での訓練残差・LOO。窓外は base2 のまま。",
+        },
+    ]
+
+    def layers_delta(blo, bla, rbf_list):
+        dlo = np.zeros(np.asarray(blo, dtype=float).shape, dtype=float)
+        dla = np.zeros(np.asarray(bla, dtype=float).shape, dtype=float)
+        for rbf, layer in zip(rbf_list, layers):
+            a, b = _local_delta_rbf(rbf, blo, bla, layer["norm"], layer["window"])
+            dlo = dlo + a
+            dla = dla + b
+        return dlo, dla
+
+    def corrected(px, py, rbf_list=rbfs):
         blo, bla = apply_georef(c_lon, c_lat, px, py)
-        dlo, dla = _local_delta_rbf(rbf_obj, blo, bla)
+        dlo, dla = layers_delta(blo, bla, rbf_list)
         return blo + dlo, bla + dla
 
-    # 追加制御点の訓練残差と LOO（1点ずつ除いて残差場を再推定）
-    px = [c[1] for c in extra_controls]
-    py = [c[2] for c in extra_controls]
-    tr_lon = [c[3] for c in extra_controls]
-    tr_lat = [c[4] for c in extra_controls]
-    plo, pla = corrected(px, py)
-    train = [haversine_km(tr_lon[i], tr_lat[i], float(plo[i]), float(pla[i])) for i in range(len(extra_controls))]
-    loo = []
-    for k, c in enumerate(extra_controls):
-        sub = [x for i, x in enumerate(extra_controls) if i != k]
-        r2 = _fit_local_rbf(sub, smooth)
-        a, b = corrected([c[1]], [c[2]], r2)
-        loo.append(haversine_km(c[3], c[4], float(a[0]), float(b[0])))
+    out_layers = []
+    for idx, layer in enumerate(layers):
+        controls = layer["controls"]
+        px = [c[1] for c in controls]
+        py = [c[2] for c in controls]
+        plo, pla = corrected(px, py)
+        train = [haversine_km(c[3], c[4], float(plo[i]), float(pla[i])) for i, c in enumerate(controls)]
+        # LOO（当該層の追加点を1点ずつ除いて残差場を再推定。他方の層は固定）
+        loo = []
+        for k, c in enumerate(controls):
+            sub = [x for i, x in enumerate(controls) if i != k]
+            sub_rbfs = list(rbfs)
+            sub_rbfs[idx] = _fit_local_rbf(sub, layer["smooth"], layer["norm"])
+            a, b = corrected([c[1]], [c[2]], sub_rbfs)
+            loo.append(haversine_km(c[3], c[4], float(a[0]), float(b[0])))
+        info = {
+            "key": layer["key"],
+            "label": layer["label"],
+            "extra_controls": len(controls),
+            "smoothing": layer["smooth"],
+            "window": {
+                "center": list(layer["window"]["center"]),
+                "inner_halfwidth_deg": list(layer["window"]["inner_halfwidth"]),
+                "outer_halfwidth_deg": list(layer["window"]["outer_halfwidth"]),
+                "taper": "cosine",
+            },
+            "extra_controls_train_km": _km_summary(train),
+            "extra_controls_loo_km": _km_summary(loo),
+            "note": layer["note"],
+        }
+        if layer["key"] == "zhongyuan":
+            tr = [c for c in controls if c[0] not in ZY_HOLDOUT_VAL_NAMES]
+            va = [c for c in controls if c[0] in ZY_HOLDOUT_VAL_NAMES]
+            hold_rbfs = list(rbfs)
+            hold_rbfs[idx] = _fit_local_rbf(tr, layer["smooth"], layer["norm"])
+            vpx = [c[1] for c in va]
+            vpy = [c[2] for c in va]
+            blo_b, bla_b = apply_georef(c_lon, c_lat, vpx, vpy)
+            base_err = [haversine_km(c[3], c[4], float(blo_b[i]), float(bla_b[i])) for i, c in enumerate(va)]
+            a, b = corrected(vpx, vpy, hold_rbfs)
+            corr_err = [haversine_km(c[3], c[4], float(a[i]), float(b[i])) for i, c in enumerate(va)]
+            info["holdout_validation_km"] = {
+                "n_train": len(tr),
+                "n_val": len(va),
+                "base2_val": _km_summary(base_err),
+                "corrected_val": _km_summary(corr_err),
+                "note": "33点でTPSを推定し、独立な残り26点で評価。base2_val は補正前、corrected_val は補正後。",
+            }
+        out_layers.append(info)
 
     out = {
-        "method": "base2 + 山東局所残差補正（thin-plate spline, 余弦窓）",
+        "method": "base2 + 山東・中原〜淮北の局所残差補正（thin-plate spline, 余弦窓, 2窓）",
         "date": "2026-12-21",
-        "extra_controls": len(extra_controls),
-        "smoothing": smooth,
-        "window": {
-            "center": list(LOCAL_WINDOW["center"]),
-            "inner_halfwidth_deg": list(LOCAL_WINDOW["inner_halfwidth"]),
-            "outer_halfwidth_deg": list(LOCAL_WINDOW["outer_halfwidth"]),
-            "taper": "cosine",
-        },
-        "extra_controls_train_km": _km_summary(train),
-        "extra_controls_loo_km": _km_summary(loo),
-        "note": "追加制御点24点（清代山東主要府県城ラベル↔現代市街地）での訓練残差・LOO。窓外は base2 のまま。",
+        "extra_controls": sum(len(l["controls"]) for l in layers),
+        "layers": out_layers,
+        "note": "山東（24点）と中原〜淮北（59点）の残差場を、互いに重ならない2つの余弦窓でbase2に加算。窓外はbase2のまま。",
     }
     if main_pts is not None and len(main_pts):
         mpx = [d["_px"] for d in main_pts]
         mpy = [d["_py"] for d in main_pts]
         blo, bla = apply_georef(c_lon, c_lat, mpx, mpy)
         nlo, nla = corrected(mpx, mpy)
-        shift = [haversine_km(blo[i], bla[i], float(nlo[i]), float(nla[i])) for i in range(len(mpx))]
-        sh = np.asarray(shift)
-        out["main_records_shift_vs_base_km"] = {
-            **_km_summary(sh),
-            "p99": round(float(np.percentile(sh, 99)), 1),
-            "gt_5km_pct": round(float((sh > 5).mean() * 100), 1),
-            "gt_10km_pct": round(float((sh > 10).mean() * 100), 1),
-        }
+        shift = np.asarray([haversine_km(blo[i], bla[i], float(nlo[i]), float(nla[i])) for i in range(len(mpx))])
+        out["main_records_shift_vs_base_km"] = _shift_summary(shift)
+        for idx, info in enumerate(out_layers):
+            dlo, dla = _local_delta_rbf(rbfs[idx], blo, bla, layers[idx]["norm"], layers[idx]["window"])
+            sh = np.asarray([
+                haversine_km(blo[i], bla[i], float(blo[i] + dlo[i]), float(bla[i] + dla[i]))
+                for i in range(len(mpx))
+            ])
+            info["main_records_shift_vs_base_km"] = _shift_summary(sh)
     return out
 
 
