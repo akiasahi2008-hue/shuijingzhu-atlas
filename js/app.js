@@ -159,6 +159,7 @@
       this.grpTerrain = document.getElementById('grp-terrain');
       this.grpProvinces = document.getElementById('grp-provinces');
       this.grpHydroBg = document.getElementById('grp-hydro-bg');
+      this.grpHydroYangtu = document.getElementById('grp-hydro-yangtu');
       this.grpRivers = document.getElementById('grp-rivers');
       this.grpConfluences = document.getElementById('grp-confluences');
       this.grpLandmarks = document.getElementById('grp-landmarks');
@@ -204,6 +205,7 @@
       this.selTerrainStyle = document.getElementById('sel-terrain-style');
       this.terrainImg = document.getElementById('terrain-relief-img');
       this.chkHydroBg = document.getElementById('chk-hydro-bg');
+      this.chkHydroYangtu = document.getElementById('chk-hydro-yangtu');
       this.chkHydroBoost = document.getElementById('chk-hydro-boost');
       this.hydroBoost = true;
       try {
@@ -415,6 +417,45 @@
         }
       }
       this.grpHydroBg.innerHTML = hHtml;
+    }
+
+    _renderHydroYangtu() {
+      // 『水経注図』白線水系（東洋文庫DB本図ベクター抽出・ジオリファレンス済み）
+      // this._yangtuLines = [[cls, [[lon,lat],...]], ...]
+      const lines = this._yangtuLines;
+      if (!lines) return;
+      let yHtml = '';
+      for (const item of lines) {
+        const cls = item[0];
+        const d = this.projector.lineToSvgPath(item[1]);
+        if (!d) continue;
+        const sw = cls === 0 ? 1.15 : cls === 1 ? 0.8 : cls === 2 ? 0.55 : 0.4;
+        const op = cls === 0 ? 0.5 : cls === 1 ? 0.4 : 0.3;
+        yHtml += `<path d="${d}" fill="none" stroke="rgba(70,122,145,${op})" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+      }
+      this.grpHydroYangtu.innerHTML = yHtml;
+    }
+
+    async _ensureHydroYangtu() {
+      if (this._yangtuLines || !this.chkHydroYangtu.checked) return;
+      try {
+        await this._loadScript('js/suikeichuzu_hydro_lines.js');
+      } catch (_) {
+        return; // データ読込失敗時はレイヤー非表示のまま
+      }
+      const raw = window.SUIKEICHUZU_HYDRO_LINES;
+      if (!raw) return;
+      // 圧縮形式 [cls, 'lon lat,lon lat,...'] を座標ペア配列に一括変換
+      this._yangtuLines = raw.map((it) => {
+        const pairs = it[1].split(',');
+        const coords = new Array(pairs.length);
+        for (let i = 0; i < coords.length; i++) {
+          const xy = pairs[i].split(' ');
+          coords[i] = [+xy[0], +xy[1]];
+        }
+        return [it[0], coords];
+      });
+      this._renderHydroYangtu();
     }
 
     _populateTraceSelect() {
@@ -648,6 +689,8 @@
     renderMap() {
       this.grpTerrain.classList.toggle('is-hidden', !this.chkTerrain.checked);
       this.grpHydroBg.classList.toggle('is-hidden', !this.chkHydroBg.checked);
+      this.grpHydroYangtu.classList.toggle('is-hidden', !this.chkHydroYangtu.checked);
+      if (this.chkHydroYangtu.checked) this._ensureHydroYangtu();
       this.grpProvinces.classList.toggle('is-hidden', !this.chkProvinces.checked);
 
       const activeIds = new Set(this._getFilteredNodes().map((n) => n.id));
@@ -1688,6 +1731,7 @@ python scripts/03_build_geo_and_bundle.py</pre>
       for (const chk of [
         this.chkTerrain,
         this.chkHydroBg,
+        this.chkHydroYangtu,
         this.chkProvinces,
         this.chkMyth,
         this.chkConfluences,

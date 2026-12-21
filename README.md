@@ -100,4 +100,5 @@ python scripts/ftp_upload_shuijingzhu.py --with-portal  # FTPアップロード�
 - **基礎地理データ**：`taiping-huanyuji-atlas`（CHGIS準拠・北魏520年水系）
 - **地形データ**：Natural Earth（パブリックドメイン）
 - **座標照合参照**：東洋文庫『水経注図』データベース（https://static.toyobunko-lab.jp/suikeichuzu/）
+- **高密度水系レイヤー**：東洋文庫『水経注図』本図のベクター白線抽出・ジオリファレンス済み（`geojson/suikeichuzu_hydro_dense.geojson`、`js/suikeichuzu_hydro_lines.js`。詳細は `verification/suikeichuzu_hydro_report.md`）
 - **開発**：`akiasahi2008-hue`
