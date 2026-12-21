@@ -16,8 +16,8 @@
    - 經文全713条の日本語訳（手動242条＋自動471条、カバー率100%）
    - 注文あり全638条の現代日本語全訳（うち53条は手作業による名文・詳説和訳、カバー率100%）
 
-3. **東洋文庫『水経注図』データベースとの座標照合・検証**
-   - 譚其驤『中国歴史地図集』準拠のアンカーに加え、注文スポット8,855件のうち3,010件（34.0%）を東洋文庫『水経注図』DB本図の地名座標へ割当（未一致分は流路線形補間）
+3. **『水経注図』データベースとの座標照合・検証**
+   - 譚其驤『中国歴史地図集』準拠のアンカーに加え、注文スポット8,855件のうち3,010件（34.0%）を『水経注図』DB本図の地名座標へ割当（未一致分は流路線形補間）
    - 照合・監査レポートおよびベンチマーク結果を `verification/` に格納
 
 ---
@@ -60,7 +60,7 @@
 │   └── citations.geojson             # 引用典籍分布（465条）
 ├── data/                             # 解析・翻訳・検証中間データ（JSON）
 ├── 原文/                             # 『水經注』全40巻＋原序 漢文テキスト
-├── verification/                     # 東洋文庫『水経注図』照合・監査レポート（_cacheは除外）
+├── verification/                     # 『水経注図』照合・監査レポート（_cacheは除外）
 └── scripts/                          # 構築・検証・デプロイ用Pythonスクリプト
 ```
 
@@ -87,7 +87,7 @@ python scripts/02_parse_and_ner.py           # 經注分離・固有表現抽出
 python scripts/03_build_geo_and_bundle.py    # 空間同定・『水経注図』座標割当・GeoJSON/JS生成
 python scripts/build_hydro_rivers.py         # HydroRIVERS v1.0 への流路スナップ＆古流路保護
 python scripts/03_build_geo_and_bundle.py    # ルーティング済み流路をGeoJSON/JSへ反映
-python scripts/04_verify_against_yangtu.py   # 東洋文庫『水経注図』との照合・精度検証
+python scripts/04_verify_against_yangtu.py   # 『水経注図』との照合・精度検証
 python scripts/ftp_upload_shuijingzhu.py --with-portal  # FTPアップロード（環境変数使用）
 ```
 
@@ -99,6 +99,6 @@ python scripts/ftp_upload_shuijingzhu.py --with-portal  # FTPアップロード�
 - **河川流路ベクター**：HydroRIVERS v1.0（WWF / HydroSHEDS、CC-BY-4.0）＋北魏期主要改道区間は古流路保持
 - **基礎地理データ**：`taiping-huanyuji-atlas`（CHGIS準拠・北魏520年水系）
 - **地形データ**：Natural Earth（パブリックドメイン）
-- **座標照合参照**：東洋文庫『水経注図』データベース（https://static.toyobunko-lab.jp/suikeichuzu/）
-- **高密度水系レイヤー**：東洋文庫『水経注図』本図のベクター白線抽出・ジオリファレンス済み（`geojson/suikeichuzu_hydro_dense.geojson`、`js/suikeichuzu_hydro_lines.js`。詳細は `verification/suikeichuzu_hydro_report.md`）
+- **座標照合参照**：『水経注図』データベース（https://static.toyobunko-lab.jp/suikeichuzu/）
+- **高密度水系レイヤー**：『水経注図』本図のベクター白線抽出・ジオリファレンス済み（`geojson/suikeichuzu_hydro_dense.geojson`、`js/suikeichuzu_hydro_lines.js`。詳細は `verification/suikeichuzu_hydro_report.md`）
 - **開発**：`akiasahi2008-hue`

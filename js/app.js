@@ -1254,7 +1254,7 @@
       this.cardTitle.textContent = lm.name;
       this.cardSub.innerHTML = `${badge}<span>所属：卷${lm.vol} ${escHtml(lm.river_name)}（${escHtml(lm.passage_label)}）</span>`;
       const ytNote = lm.coord_method === 'yangtu'
-        ? `<div style="font-size:11px;line-height:1.5;color:var(--text-secondary);margin-bottom:6px;">東洋文庫『水経注図』本図の地名「${escHtml(lm.yangtu_label || '')}」の位置を採用（一致Lv ${Number.isFinite(lm.yangtu_level) ? lm.yangtu_level : '-'}・経文線分から約${Number.isFinite(lm.yangtu_d_km) ? Math.round(lm.yangtu_d_km) : '-'}km${lm.yangtu_same_vol ? '・同巻' : ''}${lm.yangtu_water_match === 0 ? '・同水系' : ''}）</div>`
+        ? `<div style="font-size:11px;line-height:1.5;color:var(--text-secondary);margin-bottom:6px;">『水経注図』本図の地名「${escHtml(lm.yangtu_label || '')}」の位置を採用（一致Lv ${Number.isFinite(lm.yangtu_level) ? lm.yangtu_level : '-'}・経文線分から約${Number.isFinite(lm.yangtu_d_km) ? Math.round(lm.yangtu_d_km) : '-'}km${lm.yangtu_same_vol ? '・同巻' : ''}${lm.yangtu_water_match === 0 ? '・同水系' : ''}）</div>`
         : '';
       this.cardBody.innerHTML = `
         ${ytNote}
@@ -1352,7 +1352,7 @@
       document.getElementById('data-modal-body').innerHTML = `
         <p style="font-size:13px;line-height:1.6;margin-top:0;">
           本アトラスは <strong>Wikisource『水經注』</strong> の主要大水系 <strong>${st.total_volumes}巻・${this.data.rivers.length}川（計${st.total_passages}条）</strong> および原序を対象に、
-          Python パイプライン（取得 → 經注分離/NER → 空間同定 → 東洋文庫『水経注図』本図の地名座標割当 → HydroRIVERS v1.0 河川流路ルーティング＋北魏期改道区間の古流路保持 → GeoJSON/JS生成）で構築しています。
+          Python パイプライン（取得 → 經注分離/NER → 空間同定 → 『水経注図』本図の地名座標割当 → HydroRIVERS v1.0 河川流路ルーティング＋北魏期改道区間の古流路保持 → GeoJSON/JS生成）で構築しています。
         </p>
         <div class="stat-grid-box" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px;">
           <div class="stat-cell"><div class="stat-label">經文アンカー確定率</div><div class="stat-val">${st.anchored_passages}/${st.total_passages} (${st.passage_anchor_rate_pct}%)</div></div>
