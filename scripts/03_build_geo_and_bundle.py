@@ -9,7 +9,7 @@ Step 3 (全40巻完全版): 空間同定・流路生成・沿線線形補間・G
   - data/shuijingzhu_ja_guide.json (12大系統・242条手作業和訳・グロッサリー159語)
   - data/reference_geo.json (CHGISフォールバック・巻別bbox厳格フィルタ)
   - scripts/jing_ja_translator.py (未訳478条の定型構文ガイド和訳)
-  - scripts/yangtu_matcher.py / yangtu_geo.py (東洋文庫『水経注図』本図の地名座標への割当。補間の前に試行)
+  - scripts/yangtu_matcher.py / yangtu_geo.py (『水経注図』本図の地名座標への割当。補間の前に試行)
 出力:
   - geojson/rivers.geojson
   - geojson/jing_nodes.geojson
@@ -349,7 +349,7 @@ def main() -> int:
     ref_coords.update(ref_geo.get("settlementCoords", {}))
     t2s = ref_geo.get("charT2S", {})
 
-    # 東洋文庫『水経注図』本図の地名座標マッチャー（補間フォールバックの前に試す）
+    # 『水経注図』本図の地名座標マッチャー（補間フォールバックの前に試す）
     yt_matcher = None
     try:
         from yangtu_geo import load_main_toponyms
@@ -711,7 +711,7 @@ def main() -> int:
                             {"name": lm_name, "cat": cat_ja, "vol": n["vol"], "river_name": n["river_name"]},
                             p0, use_p1, precision=n["precision"],
                         )):
-                            # 数式補間の代わりに、東洋文庫『水経注図』本図の地名座標を採用
+                            # 数式補間の代わりに、『水経注図』本図の地名座標を採用
                             coord = yt["coord"]
                             coord_method = "yangtu"
                             yangtu_lm_count += 1

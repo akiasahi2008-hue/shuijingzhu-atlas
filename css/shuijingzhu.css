@@ -36,6 +36,10 @@
   gap: 2px;
 }
 
+a.action-btn {
+  text-decoration: none;
+}
+
 .mode-switch-btn {
   border: none;
   background: transparent;

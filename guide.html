@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>はじめに・使い方ガイド｜水經注 歴史水系GIS</title>
+  <meta name="description" content="『水經注』歴史水系GISの初心者向け使い方ガイド。何ができるサイトなのか、地図の操作方法、5つの表示モード、レイヤーの見方、見どころ、データの注意点をわかりやすく解説します。" />
+  <meta name="theme-color" content="#f3eee4" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/guide.css?v=20261223a" />
+</head>
+<body>
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <a class="guide-brand" href="index.html" aria-label="水系輿図を開く">
+        <span class="seal-mark">水經注</span>
+        <span class="brand-text">
+          <span class="brand-title">歴史水系輿図</span>
+          <span class="brand-sub">使い方ガイド</span>
+        </span>
+      </a>
+      <nav class="guide-nav" aria-label="ページ内目次">
+        <a href="#quickstart">まず使う</a>
+        <a href="#screen">画面の見方</a>
+        <a href="#modes">表示モード</a>
+        <a href="#layers">レイヤー</a>
+        <a href="#highlights">見どころ</a>
+        <a href="#notes">注意点</a>
+      </nav>
+      <a class="open-map-btn" href="index.html">地図を開く <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-badge">はじめての方へ</span>
+        <h1>1500年前の川と土地の記憶を、<br class="sp-br" />現代の地図でたどる。</h1>
+        <p class="hero-lead">
+          『水經注』歴史水系GISは、北魏の地理学者・酈道元（れき どうげん）が著した中国の古典地理書『水經注』を、インタラクティブな地図として読むためのサイトです。むずかしい漢文の知識は不要。気になる川や地名をクリックするだけで、原典の一文と現代語訳、その土地にまつわる歴史・伝説・人物譚が目の前に広がります。
+        </p>
+        <div class="hero-actions">
+          <a class="open-map-btn large" href="index.html">地図を開いてみる <span aria-hidden="true">→</span></a>
+          <a class="ghost-btn" href="#quickstart">まずは使い方を見る</a>
+        </div>
+        <div class="hero-stats" aria-label="収録データ">
+          <div class="hero-stat"><strong>40</strong><span>巻</span></div>
+          <div class="hero-stat"><strong>125</strong><span>水系・項目</span></div>
+          <div class="hero-stat"><strong>713</strong><span>經文条項</span></div>
+          <div class="hero-stat"><strong>8,855</strong><span>沿線スポット</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <svg viewBox="0 0 560 390" role="img" aria-label="歴史上の水系と現代の地形を重ねた地図のイメージ">
+          <defs>
+            <linearGradient id="g-terrain" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f2eadb" />
+              <stop offset="0.55" stop-color="#e2e6db" />
+              <stop offset="1" stop-color="#cfdcda" />
+            </linearGradient>
+            <pattern id="g-grid" width="35" height="35" patternUnits="userSpaceOnUse">
+              <path d="M 35 0 L 0 0 0 35" fill="none" stroke="rgba(43,38,34,0.085)" stroke-width="1" />
+            </pattern>
+            <filter id="g-shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#2b2622" flood-opacity="0.18" />
+            </filter>
+          </defs>
+          <rect x="0" y="0" width="560" height="390" rx="26" fill="url(#g-terrain)" />
+          <rect x="0" y="0" width="560" height="390" rx="26" fill="url(#g-grid)" />
+          <path d="M-10 120 C 60 70, 140 110, 205 75 S 325 20, 390 72 S 500 100, 575 40 L 575 150 C 500 190, 430 150, 350 190 S 180 150, 90 205 S 20 180, -10 220 Z" fill="rgba(255,255,255,0.34)" />
+          <path d="M-10 300 C 75 250, 145 300, 225 240 S 370 170, 455 225 S 525 240, 580 205 L 580 300 C 500 335, 420 285, 340 325 S 180 300, 105 350 S 25 330, -10 370 Z" fill="rgba(197,176,137,0.2)" />
+          <path d="M 22 238 C 95 210, 125 165, 190 178 S 285 220, 340 165 S 410 105, 472 128 S 520 104, 548 74" fill="none" stroke="#fffaf0" stroke-width="18" stroke-linecap="round" opacity="0.72" />
+          <path d="M 22 238 C 95 210, 125 165, 190 178 S 285 220, 340 165 S 410 105, 472 128 S 520 104, 548 74" fill="none" stroke="#2f7598" stroke-width="7" stroke-linecap="round" />
+          <path d="M 70 328 C 138 315, 142 254, 218 265 S 330 305, 385 250 S 452 208, 530 230" fill="none" stroke="#fffaf0" stroke-width="15" stroke-linecap="round" opacity="0.7" />
+          <path d="M 70 328 C 138 315, 142 254, 218 265 S 330 305, 385 250 S 452 208, 530 230" fill="none" stroke="#3d8a86" stroke-width="6" stroke-linecap="round" />
+          <path d="M 185 178 C 222 190, 232 228, 218 265" fill="none" stroke="#c43e2c" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="9 7" opacity="0.85" />
+          <circle cx="190" cy="178" r="9" fill="#fffaf0" stroke="#2f7598" stroke-width="3.5" />
+          <circle cx="340" cy="165" r="9" fill="#fffaf0" stroke="#2f7598" stroke-width="3.5" />
+          <circle cx="218" cy="265" r="10" fill="#b5452f" stroke="#fffaf0" stroke-width="3.5" />
+          <circle cx="385" cy="250" r="8" fill="#fffaf0" stroke="#3d8a86" stroke-width="3.5" />
+          <text x="207" y="168" fill="#2b2622" font-size="16" font-weight="600" font-family="'Noto Serif JP', serif">洛陽</text>
+          <text x="356" y="154" fill="#2b2622" font-size="16" font-weight="600" font-family="'Noto Serif JP', serif">黄河</text>
+          <text x="235" y="286" fill="#8a2e20" font-size="16" font-weight="700" font-family="'Noto Serif JP', serif">白帝城</text>
+          <text x="405" y="274" fill="#2b2622" font-size="15" font-weight="600" font-family="'Noto Serif JP', serif">長江</text>
+          <path d="M 48 58 C 74 76, 98 75, 124 58" fill="none" stroke="rgba(43,38,34,0.28)" stroke-width="2" />
+          <text x="46" y="44" fill="rgba(43,38,34,0.55)" font-size="12" letter-spacing="2" font-family="'Noto Sans JP', sans-serif">計里画方の格子</text>
+          <g transform="translate(374, 34)">
+            <rect width="164" height="74" rx="12" fill="rgba(255,253,248,0.92)" stroke="rgba(43,38,34,0.14)" />
+            <rect x="12" y="14" width="34" height="4" rx="2" fill="rgba(31,95,139,0.75)" />
+            <rect x="12" y="28" width="88" height="4" rx="2" fill="rgba(43,38,34,0.2)" />
+            <rect x="12" y="42" width="128" height="4" rx="2" fill="rgba(43,38,34,0.14)" />
+            <rect x="12" y="56" width="72" height="4" rx="2" fill="rgba(196,62,44,0.55)" />
+          </g>
+        </svg>
+        <div class="hero-float-card" aria-hidden="true">
+          <div class="float-kicker">經文と現代語訳</div>
+          <div class="float-title">魚復縣南（白帝城・夷水）</div>
+          <div class="float-text">さらに東へ進んで魚復県の南を通過する。ここで夷水が分岐する。</div>
+          <div class="float-tags"><span>巻33・江水</span><span>★詳説</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <section id="quickstart" class="section">
+        <div class="section-head">
+          <span class="eyebrow">3分でわかる</span>
+          <h2>まずは、この4つだけ覚えれば大丈夫</h2>
+          <p>むずかしい操作はありません。地図を動かして、探して、気になる場所をクリックする。それだけで『水經注』の世界に入れます。</p>
+        </div>
+
+        <div class="step-grid">
+          <article class="step-card">
+            <span class="step-num">1</span>
+            <h3>地図を動かす</h3>
+            <p>地図をドラッグすると移動、ホイールや右上の「＋」「－」で拡大縮小できます。見失ったときは「全体表示」で全国に戻ります。</p>
+            <div class="step-hint">ドラッグ ／ ホイール ／ ＋ － ／ 全体表示</div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">2</span>
+            <h3>地名や河川を探す</h3>
+            <p>右パネル上部の検索ボックスに、地名・河川名・現代地名・典籍名を入力します。日本語の新字体でも検索できます。</p>
+            <div class="step-hint">例：魚復県故城 → 魚復縣故城 ／ 広州 → 廣州</div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">3</span>
+            <h3>点をクリックして読む</h3>
+            <p>地図上の丸い点や右パネルの經文一覧をクリックすると、解説カードが開きます。經文の現代語訳、漢文原文、酈道元注、用語解説を読めます。</p>
+            <div class="step-hint">上流・下流ボタンで川をたどる ／ 原文を読むで切替</div>
+          </article>
+          <article class="step-card">
+            <span class="step-num">4</span>
+            <h3>見せ方を切り替える</h3>
+            <p>ヘッダーの5つの表示モードと「レイヤー」で、見たい情報だけを表示できます。水系を上流から下流へ追うモードや、古跡だけを見るモードも便利です。</p>
+            <div class="step-hint">水系輿図 ／ 流下トレース ／ 支流・合流網 ／ 沿線古跡 ／ 典籍分布</div>
+          </article>
+        </div>
+
+        <div class="callout">
+          <span class="callout-mark">💡</span>
+          <p><strong>迷ったら：</strong>地図画面のヘッダーにある「はじめに」ボタンから、いつでもこのガイドに戻れます。「原序」は『水經注』の序文、「データ・精度」はデータの出典や位置精度を説明しています。</p>
+        </div>
+      </section>
+    </div>
+
+    <section id="screen" class="section">
+      <div class="section-head">
+        <span class="eyebrow">画面の見取り図</span>
+        <h2>地図画面は、4つのエリアに分かれています</h2>
+        <p>最初は情報量に驚くかもしれませんが、役割はシンプルです。下の図と一緒に確認してみてください。</p>
+      </div>
+
+      <div class="screen-map-layout">
+        <div class="screen-mock" aria-hidden="true">
+          <div class="sm-header">
+            <span class="sm-brand">水經注</span>
+            <span class="sm-pill is-active">水系輿図</span>
+            <span class="sm-pill">流下トレース</span>
+            <span class="sm-pill">沿線古跡</span>
+            <span class="sm-spacer"></span>
+            <span class="sm-pill sm-guide">はじめに</span>
+            <span class="sm-pill">原序</span>
+          </div>
+          <div class="sm-main">
+            <div class="sm-map">
+              <svg viewBox="0 0 520 290" preserveAspectRatio="xMidYMid slice">
+                <rect width="520" height="290" fill="#dfe6dd" />
+                <path d="M0 80 C90 55, 130 95, 205 65 S330 20, 405 62 S485 70, 540 40 L540 0 L0 0 Z" fill="rgba(255,255,255,0.42)" />
+                <path d="M0 240 C85 215, 150 250, 235 205 S365 160, 440 205 S510 210, 540 185 L540 290 L0 290 Z" fill="rgba(198,176,135,0.22)" />
+                <path d="M16 170 C80 145, 115 118, 180 132 S275 165, 330 122 S400 75, 465 98 S505 84, 530 58" fill="none" stroke="#fffaf0" stroke-width="12" stroke-linecap="round" opacity="0.75" />
+                <path d="M16 170 C80 145, 115 118, 180 132 S275 165, 330 122 S400 75, 465 98 S505 84, 530 58" fill="none" stroke="#2f7598" stroke-width="4.5" stroke-linecap="round" />
+                <path d="M45 238 C105 224, 135 194, 200 208 S310 232, 360 190 S430 160, 500 175" fill="none" stroke="#fffaf0" stroke-width="11" stroke-linecap="round" opacity="0.75" />
+                <path d="M45 238 C105 224, 135 194, 200 208 S310 232, 360 190 S430 160, 500 175" fill="none" stroke="#3d8a86" stroke-width="4" stroke-linecap="round" />
+                <path d="M180 132 C206 150, 205 180, 200 208" fill="none" stroke="#c43e2c" stroke-width="2.4" stroke-dasharray="6 5" opacity="0.8" />
+                <circle cx="180" cy="132" r="5.5" fill="#fffaf0" stroke="#2f7598" stroke-width="2.5" />
+                <circle cx="330" cy="122" r="5.5" fill="#fffaf0" stroke="#2f7598" stroke-width="2.5" />
+                <circle cx="200" cy="208" r="6.5" fill="#b5452f" stroke="#fffaf0" stroke-width="2.5" />
+                <circle cx="360" cy="190" r="5.5" fill="#fffaf0" stroke="#3d8a86" stroke-width="2.5" />
+              </svg>
+              <span class="sm-map-label">地図をドラッグ・拡大縮小</span>
+            </div>
+            <div class="sm-panel">
+              <div class="sm-search">地名・河川を検索...</div>
+              <div class="sm-panel-title">検索結果</div>
+              <div class="sm-line"></div>
+              <div class="sm-line short"></div>
+              <div class="sm-panel-title">上流 → 下流 經文一覧</div>
+              <div class="sm-item is-selected">魚復縣南（白帝城・夷水）</div>
+              <div class="sm-item">江水又東…</div>
+              <div class="sm-item">夷水出焉…</div>
+              <div class="sm-panel-title">主な引用典籍</div>
+              <div class="sm-chips"><span>地理志</span><span>左傳</span><span>山海經</span></div>
+            </div>
+          </div>
+          <div class="sm-dock">
+            <span class="sm-dock-btn is-active">全40巻</span>
+            <span class="sm-dock-btn">河水(1–5)</span>
+            <span class="sm-dock-btn">長江・西南</span>
+            <span class="sm-dock-btn">東南・日南</span>
+            <span class="sm-spacer"></span>
+            <span class="sm-dock-nav">‹ 全40巻 ›</span>
+          </div>
+        </div>
+
+        <ol class="screen-notes">
+          <li>
+            <span class="num">①</span>
+            <div>
+              <strong>ヘッダー（上部）</strong>
+              <p>5つの表示モード、文字サイズ、レイヤー、はじめに、原序、データ・精度を切り替えます。いま選んでいるモードは白く強調されます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">②</span>
+            <div>
+              <strong>地図（中央左）</strong>
+              <p>川の流路、經文ノード、古跡などが表示されます。ドラッグで移動、ホイールや「＋」「－」で拡大縮小。点をクリックすると解説カードが開きます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">③</span>
+            <div>
+              <strong>右パネル</strong>
+              <p>検索、収録データの統計、引用典籍、上流から下流への經文一覧があります。検索結果や經文をクリックすると、その条項を開けます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="num">④</span>
+            <div>
+              <strong>下段ドック</strong>
+              <p>12の水系・地域タブと、前後の水系へ移動するボタンがあります。まずは気になる地域を選んで、全体を眺めてみるのがおすすめです。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="band">
+      <section id="modes" class="section">
+        <div class="section-head">
+          <span class="eyebrow">5つの表示モード</span>
+          <h2>同じ地図でも、見方を変えると別の物語が見えてきます</h2>
+          <p>ヘッダー左側のボタンで表示モードを切り替えられます。目的に合わせて使い分けてください。</p>
+        </div>
+
+        <div class="mode-grid">
+          <article class="mode-card" style="--mode-color:#1f5f8b;">
+            <span class="mode-name">水系輿図</span>
+            <h3>まずは全体像をつかむ</h3>
+            <p>復元された川の流れと經文ノードを眺める基本のモードです。ズームすると沿線の古跡も現れます。最初はここから始めましょう。</p>
+            <span class="mode-use">こんなとき：全体を眺めたい／場所を探したい</span>
+          </article>
+          <article class="mode-card" style="--mode-color:#b06a24;">
+            <span class="mode-name">流下トレース</span>
+            <h3>川を上流から下流へ旅する</h3>
+            <p>川を選んで「自動流下」を押すと、カメラが流路を追いかけながら經文と注を順番に表示します。川の物語を連続ドラマのように追体験できます。</p>
+            <span class="mode-use">こんなとき：一本の川をじっくり読む／音読したい</span>
+          </article>
+          <article class="mode-card" style="--mode-color:#2e7f7b;">
+            <span class="mode-name">支流・合流網</span>
+            <h3>川と川のつながりを見る</h3>
+            <p>注文に記された支流の合流（青い矢印）と分流（赤い矢印）を強調表示します。77件の合流・分流記録から、水系のネットワークをたどれます。</p>
+            <span class="mode-use">こんなとき：支流・分流の関係を整理したい</span>
+          </article>
+          <article class="mode-card" style="--mode-color:#9e3d2b;">
+            <span class="mode-name">沿線古跡</span>
+            <h3>土地の記憶を拾い集める</h3>
+            <p>注文から抽出した8,855件のスポット（支流・故城・山岳・関津・祠廟陵墓）を地図に表示します。左上のカテゴリで絞り込み、マーカーをクリックすると出現文脈を読めます。</p>
+            <span class="mode-use">こんなとき：故城や山岳、伝説の場所を訪ねたい</span>
+          </article>
+          <article class="mode-card" style="--mode-color:#6b4f8c;">
+            <span class="mode-name">典籍分布</span>
+            <h3>『水經注』が引用した世界を見る</h3>
+            <p>『地理志』『山海經』『左傳』など22書・465条の引用分布を可視化します。右パネルの書名をクリックすると、その典籍に言及した条項を検索できます。</p>
+            <span class="mode-use">こんなとき：古典どうしのつながりを眺めたい</span>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section id="layers" class="section">
+      <div class="section-head">
+        <span class="eyebrow">レイヤーの見方</span>
+        <h2>背景の青い水系と、赤い白線水系の違い</h2>
+        <p>「レイヤー」ボタンから、地形・水系・省境・古跡などの表示を切り替えられます。特に2つの水系レイヤーの違いを知っておくと、地図がぐっと読みやすくなります。</p>
+      </div>
+
+      <div class="layer-compare">
+        <article class="layer-card layer-bg">
+          <div class="layer-top">
+            <span class="layer-swatch"></span>
+            <h3>背景水系（青）</h3>
+          </div>
+          <p>北魏時代（520年ごろ）の水系を軸に、現代の河網も重ねた標準の背景地図です。川の流れや地形の全体像をつかむのに向いています。</p>
+          <ul>
+            <li>北魏520年基準＋現代河網</li>
+            <li>地形レリーフと合わせて立体的に表示</li>
+            <li>白線水系をONにすると自動で減光</li>
+          </ul>
+        </article>
+        <article class="layer-card layer-red">
+          <div class="layer-top">
+            <span class="layer-swatch"></span>
+            <h3>水経注図 白線水系（赤・高密度）</h3>
+          </div>
+          <p>1905年に刊行された『水経注図』の本図から抽出した、高密度の白線水系（2,843本）です。原図の情報をそのまま重ねて見られます。</p>
+          <ul>
+            <li>ONにすると背景水系が自動で減光</li>
+            <li>原図の歪みを含むため、背景水系と一致しない箇所がある</li>
+            <li>座標データは原図どおり保持</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="layer-note">
+        <span class="layer-note-mark">！</span>
+        <p><strong>白線と背景の線がずれて見えるのは、原図の模式的な描画によるものです。</strong>『水経注図』は「計里画方」と呼ばれる格子を用いた歴史地図で、現代の測量図とは川の形が異なります。ずれを補正せず原図どおりの位置に表示しているため、二重表示時は白線を赤で表示し、背景水系を減光して見やすくしています。</p>
+      </div>
+
+      <div class="other-layers">
+        <h3>そのほかの主なレイヤー</h3>
+        <div class="other-layer-grid">
+          <div><strong>地形レリーフ</strong><span>色別標高＋陰影起伏／モノクロ陰影を切替</span></div>
+          <div><strong>現代省境（参考）</strong><span>現在の省の境界を薄く表示</span></div>
+          <div><strong>西域・伏流伝説区間</strong><span>伝説的な伏流区間を破線で表示</span></div>
+          <div><strong>合流・分流矢印</strong><span>支流の合流・分流を矢印で表示</span></div>
+          <div><strong>注文沿線スポット</strong><span>注文から抽出した古跡マーカー</span></div>
+          <div><strong>經文ノードラベル</strong><span>經文の通過地点ラベルを表示</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band">
+      <section id="highlights" class="section">
+        <div class="section-head">
+          <span class="eyebrow">見どころ</span>
+          <h2>このサイトならではの楽しみ方</h2>
+          <p>単なる地図ではなく、原典・現代語訳・歴史地理・地形をひとつにつなげて読めるのが特徴です。</p>
+        </div>
+
+        <div class="highlight-grid">
+          <article class="highlight-card">
+            <div class="hl-kicker">読む</div>
+            <h3>原典と現代語訳を、同じ場所で。</h3>
+            <p>全713条の經文に現代語訳を用意。注文638条にも現代日本語訳・ガイドがあり、うち53条は詳説和訳です。「原文を読む」で漢文と日本語訳を切り替えられます。</p>
+            <div class="hl-foot">經文和訳 713条 ／ 注文現代語訳 638条 ／ 詳説 53条</div>
+          </article>
+          <article class="highlight-card">
+            <div class="hl-kicker">旅する</div>
+            <h3>川の流れに沿って、物語を追いかける。</h3>
+            <p>「流下トレース」では、上流から下流へ一本の川をたどりながら、經文と注を自動で切り替えて表示。地図の動きと文章が連動して、旅をしているような読書体験になります。</p>
+            <div class="hl-foot">125水系・項目 ／ 自動流下・前後移動</div>
+          </article>
+          <article class="highlight-card">
+            <div class="hl-kicker">訪ねる</div>
+            <h3>8,855の沿線スポットを地図から拾う。</h3>
+            <p>故城、山岳、関津、祠廟・陵墓、支流など、注文に登場する場所をマーカーで表示。クリックすると、その場所が書かれた文章の抜粋と該当條項へのリンクが開きます。</p>
+            <div class="hl-foot">故城2,235 ／ 山岳1,837 ／ 支流2,523 ／ 関津1,360 ／ 祠廟・陵墓900</div>
+          </article>
+          <article class="highlight-card">
+            <div class="hl-kicker">比べる</div>
+            <h3>22の典籍から、当時の知識世界へ。</h3>
+            <p>『地理志』『山海經』『左傳』『史記』など、酈道元が引用した22書・465条の分布を可視化。書名をクリックすれば、その典籍に触れた条項を横断検索できます。</p>
+            <div class="hl-foot">引用典籍 22書 ／ 用語解説 159語</div>
+          </article>
+          <article class="highlight-card">
+            <div class="hl-kicker">重ねる</div>
+            <h3>北魏520年の水系と、現代の地形。</h3>
+            <p>歴史時代の川の流れと現代の地形・河網を重ねて表示。現代の省境も参考表示できるので、昔の場所が今のどこにあたるのかを視覚的に確かめられます。</p>
+            <div class="hl-foot">北魏520年水系 ／ 現代河網 ／ Natural Earth 地形</div>
+          </article>
+          <article class="highlight-card">
+            <div class="hl-kicker">くらべる</div>
+            <h3>『水経注図』の白線を、現代地図に重ねる。</h3>
+            <p>1905年の『水経注図』から抽出した高密度の白線水系を、赤い線で重ねて表示。歴史地図そのものの情報と、現代の地形・水系を見比べながら楽しめます。</p>
+            <div class="hl-foot">白線水系 2,843本 ／ ON時は背景水系を自動減光</div>
+          </article>
+        </div>
+
+        <div class="try-box">
+          <div>
+            <span class="eyebrow">検索の入口</span>
+            <h3>こんな言葉から検索してみよう</h3>
+            <p>表示は繁体字（旧字体）のままですが、検索は日本語の新字体でもOKです。思いついた地名や川の名前を、気軽に入力してみてください。</p>
+          </div>
+          <div class="try-chips" aria-label="検索例">
+            <span>魚復県故城</span>
+            <span>洛陽</span>
+            <span>黄河</span>
+            <span>三峡</span>
+            <span>洞庭湖</span>
+            <span>白帝城</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="notes" class="section">
+      <div class="section-head">
+        <span class="eyebrow">データの読み方</span>
+        <h2>楽しく読むための、ちょっとした注意点</h2>
+        <p>歴史地理の復元にはどうしても幅があります。以下の点を知っておくと、地図と文章をより正確に楽しめます。</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <h3>表示の漢字と検索</h3>
+          <p>經文・注文・地名は底本の繁体字（旧字体）を中心に表示しています。現代語訳や解説は日本語です。検索は日本語IMEの新字体に対応しているので、<strong>「魚復県故城」で「魚復縣故城」</strong>が見つかります。</p>
+        </article>
+        <article class="note-card">
+          <h3>位置の精度には幅がある</h3>
+          <p>經文の通過地点や古跡の位置は、確定座標・『水経注図』の地名座標・流路線形からの補間など、根拠の確かさが異なります。カードに表示される「確定」「『水経注図』地名」「補間」などのバッジが目安です。</p>
+        </article>
+        <article class="note-card">
+          <h3>伝説・伏流区間を含む</h3>
+          <p>『水經注』には伝説的な話や地下を流れるとする伏流記述も含まれます。これらは破線などで区別して表示しています。歴史的な地理書の記述として楽しんでください。</p>
+        </article>
+        <article class="note-card warn">
+          <h3>現在の正確な地図ではありません</h3>
+          <p>このサイトは歴史地理の復元・学習のためのものです。現在の河川改修や行政界、災害情報などを確認する目的には使えません。現代の省境や地形は参考情報として表示しています。</p>
+        </article>
+      </div>
+
+      <div class="sources">
+        <h3>主なデータ出典</h3>
+        <div class="source-chips">
+          <span>底本：Wikisource『水經注』</span>
+          <span>河川流路：HydroRIVERS v1.0（WWF / HydroSHEDS）</span>
+          <span>基礎地理：taiping-huanyuji-atlas（CHGIS準拠）</span>
+          <span>地形：Natural Earth</span>
+          <span>高密度白線：『水経注図』本図</span>
+        </div>
+        <p>データの構成・精度検証・GeoJSONのダウンロードについては、地図画面の「データ・精度」ボタンから確認できます。</p>
+      </div>
+    </section>
+
+    <section class="final-cta-wrap">
+      <div class="final-cta">
+        <span class="eyebrow">準備はできましたか？</span>
+        <h2>地図を開いて、川の記憶をたどってみましょう。</h2>
+        <p>最初は「黄河」や「洛陽」と検索して、ヒットした條項をクリックするところから。気になる川を一本見つけたら、流下トレースで上流から下流へ旅をしてみてください。</p>
+        <a class="open-map-btn large" href="index.html">水系輿図を開く <span aria-hidden="true">→</span></a>
+        <p class="final-note">地図画面のヘッダーにある「はじめに」から、いつでもこのガイドに戻れます。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="guide-footer">
+    <div class="guide-footer-inner">
+      <div class="footer-brand">
+        <span class="seal-mark small">水經注</span>
+        <span>歴史水系輿図</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">水系輿図</a>
+        <a href="#quickstart">使い方</a>
+        <a href="#notes">データの注意点</a>
+      </div>
+      <p class="footer-note">『水經注』の世界を、現代の地図で。</p>
+    </div>
+  </footer>
+</body>
+</html>

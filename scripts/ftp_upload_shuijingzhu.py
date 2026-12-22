@@ -23,6 +23,7 @@ TARGET_SUBDIRS = ["css", "js", "assets", "geojson", "data", "scripts"]
 
 VERIFY_REL_PATHS = [
     "index.html",
+    "guide.html",
     ".htaccess",
     "js/app.js",
     "js/hydro_bg_open.js",
@@ -30,6 +31,7 @@ VERIFY_REL_PATHS = [
     "js/shuijingzhu_atlas_landmarks.js",
     "js/texts/he_all.js",
     "css/shuijingzhu.css",
+    "css/guide.css",
     "assets/terrain_relief_color.webp",
     "geojson/rivers.geojson",
     "data/geo_accuracy_report.json",
@@ -109,6 +111,9 @@ def upload_file_with_retry(
 
 def collect_upload_items():
     items = [(ROOT_DIR / "index.html", REMOTE_BASE)]
+    guide = ROOT_DIR / "guide.html"
+    if guide.is_file():
+        items.append((guide, REMOTE_BASE))
     htaccess = ROOT_DIR / ".htaccess"
     if htaccess.is_file():
         items.append((htaccess, REMOTE_BASE))

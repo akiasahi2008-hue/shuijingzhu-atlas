@@ -126,7 +126,7 @@
       this.traceTimer = null;
 
       // アセット更新時は必ず変更する（静的ファイルは max-age=86400 でキャッシュされるため）
-      this.ASSET_VER = '20261222f';
+      this.ASSET_VER = '20261223a';
       this._scriptPromises = new Map();
       this._loadedTextSys = new Set();
       this._allTextsLoaded = false;
