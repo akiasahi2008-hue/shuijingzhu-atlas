@@ -19,6 +19,31 @@
       .replace(/'/g, '&#39;');
   }
 
+  // 検索専用の旧字体→新字体対応（Unicode Unihan kJapaneseOldVariant 由来。
+  // 歳→歲および日本語で使われる異体字 戸/峰/渓/寧/野/考/葉/高/崎 の同値関係を補完）。
+  // 表示は原典どおり繁体字のまま保持し、検索時のみ日本語IMEの新字体に正規化する。
+  const SEARCH_KANJI_PAIRS =
+    '乘乗亂乱亞亜佛仏來来倂併假仮傳伝僞偽價価儉倹兒児兩両剩剰劍剣劑剤勞労勳勲勵励勸勧區区卷巻卽即參参單単嚴厳囑嘱圈圏國国圍囲圓円圖図團団增増墮堕壄野壓圧壘塁壞壊壤壌壯壮壹壱壽寿奧奥奬奨孃嬢學学寍寧寢寝實実寫写寬寛寶宝將将專専對対屆届屬属峯峰峽峡嶽岳巢巣帶帯廢廃廣広廳庁彈弾彌弥徑径從従徵徴德徳恆恒惠恵惡悪惱悩愼慎慘惨應応懷懐戀恋戰戦戲戯戶戸户戸戾戻拂払拔抜拜拝挾挟插挿揭掲搖揺搜捜擇択擊撃擔担據拠擧挙擴拡攝摂收収攷考效効敍叙敕勅數数斷断晚晩晝昼曆暦曉暁曾曽會会枼葉條条棧桟榮栄槪概樂楽樓楼樞枢樣様橫横檢検櫻桜權権歐欧歡歓步歩歲歳歷歴歸帰殘残殼殻毆殴每毎氣気涉渉淚涙淨浄淺浅渴渇溪渓溫温滯滞滿満潛潜澁渋澤沢濕湿濟済濱浜瀧滝瀨瀬灣湾燈灯燒焼營営爐炉爭争爲為犧犠狀状狹狭獨独獵猟獸獣獻献瓣弁甁瓶畫画當当疊畳瘦痩癡痴發発盜盗盡尽眞真硏研碎砕祕秘禪禅禮礼稱称稻稲穗穂穩穏竊窃竝並粹粋絲糸經経綠緑緖緒緣縁縣県縱縦總総繩縄繪絵繼継續続纖繊缺欠罐缶聲声聽聴肅粛腦脳膽胆臟臓臺台與与舊旧艷艶莊荘莖茎萬万薰薫藏蔵藝芸藥薬處処虛虚號号螢蛍蟲虫蠶蚕蠻蛮衞衛裝装襃褒覺覚覽覧觀観觸触謠謡證証譯訳譽誉讀読變変讓譲谿渓豐豊豫予貳弐賣売賴頼贊賛踐践輕軽轉転辨弁辭辞辯弁遞逓遲遅邊辺郞郎鄕郷醉酔醫医釀醸釋釈錄録錢銭鍊錬鎭鎮鐵鉄鑄鋳鑛鉱關関陷陥隨随險険隱隠雙双雜雑霸覇靈霊靜静顯顕飜翻餘余餠餅騷騒驅駆驗験驛駅髓髄體体髙高髮髪鬭闘鷄鶏鹽塩麥麦麵麺黃黄黑黒默黙點点黨党齊斉齋斎齒歯齡齢龍竜龜亀欄欄廊廊朗朗虜虜殺殺類類隆隆塚塚﨑崎神神祥祥福福諸諸都都侮侮僧僧免免勉勉勤勤卑卑喝喝嘆嘆器器塀塀墨墨層層悔悔慨慨憎憎懲懲敏敏既既暑暑梅梅海海漢漢煮煮碑碑社社祉祉祈祈祖祖祝祝禍禍穀穀突突節節練練繁繁署署者者臭臭著著褐褐視視謁謁謹謹賓賓贈贈逸逸難難響響頻頻';
+  const SEARCH_KANJI_MAP = Object.create(null);
+  const SEARCH_KANJI_RE = (() => {
+    const oldChars = [];
+    for (let i = 0; i < SEARCH_KANJI_PAIRS.length; i += 2) {
+      const oldCh = SEARCH_KANJI_PAIRS[i];
+      const newCh = SEARCH_KANJI_PAIRS[i + 1];
+      SEARCH_KANJI_MAP[oldCh] = newCh;
+      oldChars.push('\\u' + oldCh.charCodeAt(0).toString(16).padStart(4, '0'));
+    }
+    return new RegExp('[' + oldChars.join('') + ']', 'g');
+  })();
+
+  function normalizeSearchText(str) {
+    if (!str) return '';
+    return String(str)
+      .normalize('NFKC')
+      .toLowerCase()
+      .replace(SEARCH_KANJI_RE, (ch) => SEARCH_KANJI_MAP[ch] || ch);
+  }
+
   class MercatorProjector {
     constructor(width, height, bounds) {
       this.width = width;
@@ -101,7 +126,7 @@
       this.traceTimer = null;
 
       // アセット更新時は必ず変更する（静的ファイルは max-age=86400 でキャッシュされるため）
-      this.ASSET_VER = '20261222c';
+      this.ASSET_VER = '20261222f';
       this._scriptPromises = new Map();
       this._loadedTextSys = new Set();
       this._allTextsLoaded = false;
@@ -110,6 +135,7 @@
       this.landmarkById = new Map();
       this._wheelRenderTimer = null;
       this._searchLoadTimer = null;
+      this._searchHayCache = new Map();
 
       this.sysById = new Map();
       this.nodeById = new Map();
@@ -248,6 +274,7 @@
         const chunk = (window.__SJZ_TEXT_CHUNKS && window.__SJZ_TEXT_CHUNKS[sysId]) || null;
         if (chunk) Object.assign(this.texts, chunk);
         this._loadedTextSys.add(sysId);
+        this._searchHayCache.clear();
       });
     }
 
@@ -542,7 +569,7 @@
     }
 
     _getFilteredNodes() {
-      const q = this.searchQuery.trim().toLowerCase();
+      const q = normalizeSearchText(this.searchQuery.trim());
       return this.data.nodes.filter((n) => {
         if (this.curatedOnly && !n.has_curated_zhu_ja) return false;
         if (this.displayMode === 'citations' && this.activeCitBook !== 'ALL') {
@@ -551,22 +578,32 @@
         if (!q && !this._nodeMatchesSystem(n, this.activeSysId)) return false;
         if (!q && !this._nodeMatchesSubFilter(n, this.activeSubId)) return false;
         if (!q) return true;
-        const txt = this.texts[n.id] || {};
-        const hay = [
-          n.label,
-          n.river_name,
-          n.modern_loc,
-          n.jing,
-          n.jing_ja,
-          n.point_note_ja,
-          (n.ner.citations || []).join(' '),
-          txt.zhu || '',
-          txt.zhu_ja_full || '',
-          txt.zhu_ja_title || '',
-          txt.zhu_ja_summary || '',
-        ]
-          .join(' ')
-          .toLowerCase();
+        let hay = this._searchHayCache.get(n.id);
+        if (hay == null) {
+          const txt = this.texts[n.id] || {};
+          const ner = n.ner || {};
+          hay = normalizeSearchText(
+            [
+              n.label,
+              n.river_name,
+              n.modern_loc,
+              n.jing,
+              n.jing_ja,
+              n.point_note_ja,
+              (ner.cities || []).join(' '),
+              (ner.mountains || []).join(' '),
+              (ner.passes || []).join(' '),
+              (ner.tributaries || []).join(' '),
+              (ner.shrines || []).join(' '),
+              (ner.citations || []).join(' '),
+              txt.zhu || '',
+              txt.zhu_ja_full || '',
+              txt.zhu_ja_title || '',
+              txt.zhu_ja_summary || '',
+            ].join(' ')
+          );
+          this._searchHayCache.set(n.id, hay);
+        }
         return hay.includes(q);
       });
     }
