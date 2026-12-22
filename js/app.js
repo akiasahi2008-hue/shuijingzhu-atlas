@@ -101,7 +101,7 @@
       this.traceTimer = null;
 
       // アセット更新時は必ず変更する（静的ファイルは max-age=86400 でキャッシュされるため）
-      this.ASSET_VER = '20261222b';
+      this.ASSET_VER = '20261222c';
       this._scriptPromises = new Map();
       this._loadedTextSys = new Set();
       this._allTextsLoaded = false;
@@ -438,9 +438,9 @@
         const cls = item[0];
         const d = this.projector.lineToSvgPath(item[1]);
         if (!d) continue;
-        const sw = cls === 0 ? 1.15 : cls === 1 ? 0.8 : cls === 2 ? 0.55 : 0.4;
-        const op = cls === 0 ? 0.5 : cls === 1 ? 0.4 : 0.3;
-        yHtml += `<path d="${d}" fill="none" stroke="rgba(70,122,145,${op})" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+        const sw = cls === 0 ? 1.25 : cls === 1 ? 0.9 : cls === 2 ? 0.6 : 0.45;
+        const op = cls === 0 ? 0.62 : cls === 1 ? 0.5 : cls === 2 ? 0.4 : 0.32;
+        yHtml += `<path class="yangtu-hydro-line" d="${d}" fill="none" stroke="rgba(196,62,44,${op})" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
       }
       this.grpHydroYangtu.innerHTML = yHtml;
     }
@@ -696,10 +696,13 @@
     }
 
     renderMap() {
+      const yangtuOn = this.chkHydroYangtu.checked;
       this.grpTerrain.classList.toggle('is-hidden', !this.chkTerrain.checked);
       this.grpHydroBg.classList.toggle('is-hidden', !this.chkHydroBg.checked);
-      this.grpHydroYangtu.classList.toggle('is-hidden', !this.chkHydroYangtu.checked);
-      if (this.chkHydroYangtu.checked) this._ensureHydroYangtu();
+      // 白線水系ON時は背景水系を自動減光し、原図由来の二重表示を見やすくする
+      this.grpHydroBg.classList.toggle('is-muted-for-yangtu', this.chkHydroBg.checked && yangtuOn);
+      this.grpHydroYangtu.classList.toggle('is-hidden', !yangtuOn);
+      if (yangtuOn) this._ensureHydroYangtu();
       this.grpProvinces.classList.toggle('is-hidden', !this.chkProvinces.checked);
 
       const activeIds = new Set(this._getFilteredNodes().map((n) => n.id));
@@ -961,6 +964,7 @@
         ['#1a685b', '東南・日南(40)', false],
         ['#c2590a', '伏流伝説', true],
       ];
+      const yangtuOn = Boolean(this.chkHydroYangtu && this.chkHydroYangtu.checked);
       const rows = [
         '<div style="font-weight:700;font-size:11px;margin-bottom:2px;">凡例（全40巻・北魏520年基準）</div>',
         `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;">${items
@@ -969,7 +973,9 @@
               `<div style="display:flex;align-items:center;gap:4px;font-size:10px;white-space:nowrap;"><span style="width:11px;${dashed ? `border-top:2px dashed ${col}` : `height:3px;background:${col}`};display:inline-block;"></span>${lbl}</div>`
           )
           .join('')}</div>`,
-        `<div style="display:flex;align-items:center;gap:4px;font-size:10px;margin-top:2px;"><span style="width:14px;border-top:2px solid rgba(38,104,136,0.75);display:inline-block;"></span>北魏期水系（520年・背景）</div>`,
+        `<div style="display:flex;align-items:center;gap:4px;font-size:10px;margin-top:2px;"><span style="width:14px;border-top:2px solid rgba(38,104,136,0.75);display:inline-block;"></span>北魏期水系（520年・背景${yangtuOn ? '／白線水系ON中は減光' : ''}）</div>`,
+        `<div style="display:flex;align-items:center;gap:4px;font-size:10px;margin-top:2px;"><span style="width:14px;border-top:2px solid rgba(196,62,44,0.75);display:inline-block;"></span>『水経注図』白線水系（原図抽出）</div>`,
+        ...(yangtuOn ? ['<div style="font-size:9px;color:#8a3a2a;margin-top:1px;">※白線水系は原図の歪みを含むため、背景水系と一致しない箇所があります。</div>'] : []),
         `<div style="display:flex;align-items:center;gap:6px;font-size:10px;margin-top:2px;flex-wrap:wrap;"><span style="width:6px;height:6px;border:1.5px solid #9e3d2b;background:#fdf2ec;transform:rotate(45deg);display:inline-block;"></span>禹貢地点 / <span style="width:6px;height:6px;border-radius:50%;background:#1f5f8b;display:inline-block;"></span>確定 / <span style="width:6px;height:6px;border-radius:50%;background:#6d9bc0;display:inline-block;"></span>『水経注図』地名 / <span style="width:6px;height:6px;border-radius:50%;border:1px dashed #9e3d2b;background:#fff;display:inline-block;"></span>補間</div>`,
       ];
       const lmStatusNote = this._landmarksLoading

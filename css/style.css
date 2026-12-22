@@ -506,6 +506,18 @@ h2 {
   pointer-events: none;
 }
 
+#grp-hydro-yangtu {
+  pointer-events: none;
+}
+
+#grp-hydro-bg {
+  transition: opacity 0.18s ease;
+}
+
+#grp-hydro-bg.is-muted-for-yangtu {
+  opacity: 0.16;
+}
+
 .hydro-lake {
   fill: rgba(96, 158, 188, 0.62);
   stroke: rgba(44, 108, 138, 0.78);
