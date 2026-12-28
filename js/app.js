@@ -1,14 +1,34 @@
 /**
- * 『水經注』歴史水系GIS コントローラ（プロトタイプ：巻1〜5 河水・巻15 洛伊瀍澗）
+ * 『水經注』歴史水系GIS コントローラ（全40巻・125水系／項目・713条完全版）
  */
 (function () {
   'use strict';
 
   const RAD_TO_DEG = 180 / Math.PI;
   const DEG_TO_RAD = Math.PI / 180;
-  const NORTH_WEI_LI_KM = 0.415; // 北魏里換算（参考値）
+  const NORTH_WEI_LI_KM = 0.415; // 漢魏標準里（1里＝300歩×6尺・漢尺約23.1cm）に基づく参考値。北魏尺では約0.45〜0.53km説あり
   const MIN_ZOOM = 0.85;
   const MAX_ZOOM = 120;
+
+  function haversineKm(c1, c2) {
+    const R = 6371.0;
+    const lon1 = c1[0] * DEG_TO_RAD;
+    const lat1 = c1[1] * DEG_TO_RAD;
+    const lon2 = c2[0] * DEG_TO_RAD;
+    const lat2 = c2[1] * DEG_TO_RAD;
+    const dlon = lon2 - lon1;
+    const dlat = lat2 - lat1;
+    const a = Math.sin(dlat * 0.5) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dlon * 0.5) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(Math.min(1.0, a)));
+  }
+
+  // 同名河川の地域補足（S7: 検索結果・トレース選択・ツールチップで巻数＋地域を区別）
+  const RIVER_DISAMBIG = {
+    jushui_v16: '陝西・関中',
+    jushui_v32: '湖北・沮漳',
+    wenshui_v24: '泰山・大汶河',
+    wenshui_v26: '山東・東汶水',
+  };
 
   function escHtml(str) {
     return String(str == null ? '' : str)
@@ -129,13 +149,15 @@
       this.traceTimer = null;
 
       // アセット更新時は必ず変更する（静的ファイルは max-age=86400 でキャッシュされるため）
-      this.ASSET_VER = '20261228a';
+      this.ASSET_VER = '20261228b';
       this._scriptPromises = new Map();
       this._loadedTextSys = new Set();
       this._allTextsLoaded = false;
       this._landmarksLoaded = Boolean(this.data.landmarks && this.data.landmarks.length);
       this._landmarksLoading = false;
       this.landmarkById = new Map();
+      this._visibleLmGroups = new Map();
+      this._wallLines = null;
       this._wheelRenderTimer = null;
       this._searchLoadTimer = null;
       this._searchHayCache = new Map();
@@ -190,6 +212,7 @@
       this.grpProvinces = document.getElementById('grp-provinces');
       this.grpHydroBg = document.getElementById('grp-hydro-bg');
       this.grpHydroYangtu = document.getElementById('grp-hydro-yangtu');
+      this.grpWallYangtu = document.getElementById('grp-wall-yangtu');
       this.grpRivers = document.getElementById('grp-rivers');
       this.grpConfluences = document.getElementById('grp-confluences');
       this.grpLandmarks = document.getElementById('grp-landmarks');
@@ -236,6 +259,7 @@
       this.terrainImg = document.getElementById('terrain-relief-img');
       this.chkHydroBg = document.getElementById('chk-hydro-bg');
       this.chkHydroYangtu = document.getElementById('chk-hydro-yangtu');
+      this.chkWallYangtu = document.getElementById('chk-wall-yangtu');
       this.chkHydroBoost = document.getElementById('chk-hydro-boost');
       this.hydroBoost = true;
       try {
@@ -307,6 +331,8 @@
         const lat = row[5];
         const [sx, sy] = this.projector.toScreen(lng, lat);
         const method = typeof row[6] === 'number' ? (methods[row[6]] || 'interpolated') : row[6];
+        const parentDistKm = node ? Number(haversineKm([lng, lat], node.coord).toFixed(1)) : 0;
+        const isDistantRef = (method === 'exact' || method === 'ref_geo') && parentDistKm >= 200.0;
         const lm = {
           id: row[0],
           name: row[1],
@@ -318,6 +344,8 @@
           passage_label: node ? node.label : '',
           coord: [lng, lat],
           coord_method: method,
+          parent_dist_km: parentDistKm,
+          is_distant_ref: isDistantRef,
           snippet: row[7] || '',
           _sx: sx,
           _sy: sy,
@@ -497,12 +525,49 @@
       this._renderHydroYangtu();
     }
 
+    _renderWallYangtu() {
+      const lines = this._wallLines;
+      if (!lines || !this.grpWallYangtu) return;
+      let wHtml = '';
+      for (const item of lines) {
+        const d = this.projector.lineToSvgPath(item[1]);
+        if (!d) continue;
+        wHtml += `<path class="yangtu-wall-line" d="${d}" fill="none" stroke="rgba(138,58,42,0.72)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+      }
+      this.grpWallYangtu.innerHTML = wHtml;
+    }
+
+    async _ensureWallYangtu() {
+      if (this._wallLines || !this.chkWallYangtu || !this.chkWallYangtu.checked) return;
+      try {
+        await this._loadScript('js/suikeichuzu_wall_lines.js');
+      } catch (_) {
+        return;
+      }
+      const raw = window.SUIKEICHUZU_WALL_LINES;
+      if (!raw) return;
+      this._wallLines = raw.map((it) => {
+        const pairs = it[1].split(',');
+        const coords = new Array(pairs.length);
+        for (let i = 0; i < coords.length; i++) {
+          const xy = pairs[i].split(' ');
+          coords[i] = [+xy[0], +xy[1]];
+        }
+        return [it[0], coords];
+      });
+      this._renderWallYangtu();
+    }
+
+    _formatRiverLabel(r) {
+      const vLabel = r.vols.length > 1 ? `巻${r.vols[0]}〜${r.vols[r.vols.length - 1]}` : `巻${r.vols[0]}`;
+      const dis = RIVER_DISAMBIG[r.id] ? `・${RIVER_DISAMBIG[r.id]}` : '';
+      const kind = r.is_point_collection ? '・点集合' : r.node_count === 1 ? '・単一条項' : '';
+      return `${r.name}（${vLabel}${dis}・${r.node_count}条${kind}）`;
+    }
+
     _populateTraceSelect() {
       this.selTraceRiver.innerHTML = this.data.rivers
-        .map((r) => {
-          const vLabel = r.vols.length > 1 ? `巻${r.vols[0]}〜${r.vols[r.vols.length - 1]}` : `巻${r.vols[0]}`;
-          return `<option value="${escHtml(r.id)}">${escHtml(r.name)}（${vLabel}・${r.node_count}条）</option>`;
-        })
+        .map((r) => `<option value="${escHtml(r.id)}">${escHtml(this._formatRiverLabel(r))}</option>`)
         .join('');
       if (this.data.rivers.length && !this.riverById.has(this.traceRiverId)) {
         this.traceRiverId = this.data.rivers[0].id;
@@ -718,11 +783,12 @@
           const river = this.riverById.get(n.river_id);
           const color = river ? river.color : '#1f5f8b';
           const sel = n.id === this.selectedNodeId ? ' is-selected' : '';
+          const dis = RIVER_DISAMBIG[n.river_id] ? `・${RIVER_DISAMBIG[n.river_id]}` : '';
           return `
             <button type="button" class="passage-list-item${sel}" data-node-id="${escHtml(n.id)}">
               <div class="pli-head">
                 <span>${n.has_curated_zhu_ja ? '<span class="curated-badge">★詳説</span>' : ''}${escHtml(n.label)}</span>
-                <span class="pli-badge" style="background:${color}">巻${n.vol}・${escHtml(n.river_name)}</span>
+                <span class="pli-badge" style="background:${color}">巻${n.vol}・${escHtml(n.river_name)}${escHtml(dis)}</span>
               </div>
               <div class="pli-jing">${escHtml(n.jing_ja || n.jing)}</div>
             </button>
@@ -743,6 +809,9 @@
       this.grpHydroBg.classList.toggle('is-muted-for-yangtu', this.chkHydroBg.checked && yangtuOn);
       this.grpHydroYangtu.classList.toggle('is-hidden', !yangtuOn);
       if (yangtuOn) this._ensureHydroYangtu();
+      const wallOn = Boolean(this.chkWallYangtu && this.chkWallYangtu.checked);
+      if (this.grpWallYangtu) this.grpWallYangtu.classList.toggle('is-hidden', !wallOn);
+      if (wallOn) this._ensureWallYangtu();
       this.grpProvinces.classList.toggle('is-hidden', !this.chkProvinces.checked);
 
       const activeIds = new Set(this._getFilteredNodes().map((n) => n.id));
@@ -847,9 +916,10 @@
       }
       this.grpConfluences.innerHTML = confHtml;
 
-      // 3. 注文沿線スポット（マーカーは grpLandmarks、ラベルは後段で共通衝突判定）
+      // 3. 注文沿線スポット（S4: 同名・同座標を表示側で集約、S3: 遠方言及を二重破線外輪で区別）
       let lmHtml = '';
       const lmLabelQueue = [];
+      this._visibleLmGroups.clear();
       const autoShowLm = this.displayMode === 'landmarks' || (this.chkLandmarks.checked && this.camera.k >= 2.2);
       if (autoShowLm && !this._landmarksLoaded) {
         this._ensureLandmarks();
@@ -862,25 +932,48 @@
         const showInterpLabels =
           (this.displayMode === 'landmarks' && this.camera.k >= 4.2) ||
           (this.chkLandmarks.checked && this.camera.k >= 12);
+        const grouped = new Map();
         for (const lm of this.data.landmarks) {
           if (lm._sx < vMinX || lm._sx > vMaxX || lm._sy < vMinY || lm._sy > vMaxY) continue;
           if (this.activeLmCat !== 'ALL' && lm.cat !== this.activeLmCat) continue;
           if (!activeIds.has(lm.passage_id) && this.activeSysId !== 'ALL') continue;
+          const gkey = `${lm.name}|${lm.coord[0].toFixed(4)}|${lm.coord[1].toFixed(4)}`;
+          let arr = grouped.get(gkey);
+          if (!arr) {
+            arr = [];
+            grouped.set(gkey, arr);
+          }
+          arr.push(lm);
+        }
+        const methodRank = { exact: 0, ref_geo: 1, yangtu: 2, interpolated: 3 };
+        for (const arr of grouped.values()) {
+          arr.sort((a, b) => (methodRank[a.coord_method] ?? 9) - (methodRank[b.coord_method] ?? 9));
+          const lm = arr[0];
+          this._visibleLmGroups.set(lm.id, arr);
           const color = LM_CAT_COLORS[lm.cat] || '#5d554c';
           const isExact = lm.coord_method === 'exact' || lm.coord_method === 'ref_geo';
           const isYangtu = lm.coord_method === 'yangtu';
+          const isDistant = arr.some((x) => x.is_distant_ref);
+          const isMulti = arr.length > 1;
           const r = (isExact ? 4.4 : isYangtu ? 3.7 : 3.0) * invK * (this.displayMode === 'landmarks' ? 1.1 : 0.9);
           const stroke = (isExact || isYangtu) ? '#fff' : color;
           const fill = isExact ? color : isYangtu ? color : 'rgba(255,252,245,0.82)';
           const dash = (isExact || isYangtu) ? '' : ' stroke-dasharray="1.5 1"';
-          const lmCls = isExact ? '' : isYangtu ? ' is-yangtu' : ' is-interpolated';
-          lmHtml += `<g class="lm-marker${lmCls}" data-lm-id="${escHtml(lm.id)}"><circle cx="${lm._sx.toFixed(2)}" cy="${lm._sy.toFixed(2)}" r="${r.toFixed(3)}" fill="${fill}" stroke="${stroke}" stroke-width="${(1.1 * invK).toFixed(4)}"${dash}/></g>`;
+          const lmCls = `${isExact ? '' : isYangtu ? ' is-yangtu' : ' is-interpolated'}${isDistant ? ' is-distant-ref' : ''}`;
+          const multiRing = isMulti
+            ? `<circle cx="${lm._sx.toFixed(2)}" cy="${lm._sy.toFixed(2)}" r="${(r + 2.1 * invK).toFixed(3)}" fill="none" stroke="${color}" stroke-width="${(0.95 * invK).toFixed(4)}" opacity="0.65" pointer-events="none"/>`
+            : '';
+          const distantRing = isDistant
+            ? `<circle cx="${lm._sx.toFixed(2)}" cy="${lm._sy.toFixed(2)}" r="${(r + 3.2 * invK).toFixed(3)}" fill="none" stroke="#5d3f7a" stroke-width="${(1.1 * invK).toFixed(4)}" stroke-dasharray="${(2.2 * invK).toFixed(2)} ${(1.5 * invK).toFixed(2)}" pointer-events="none"/>`
+            : '';
+          lmHtml += `<g class="lm-marker${lmCls}" data-lm-id="${escHtml(lm.id)}">${distantRing}${multiRing}<circle cx="${lm._sx.toFixed(2)}" cy="${lm._sy.toFixed(2)}" r="${r.toFixed(3)}" fill="${fill}" stroke="${stroke}" stroke-width="${(1.1 * invK).toFixed(4)}"${dash}/></g>`;
+          const lblText = isMulti ? `${lm.name}×${arr.length}` : lm.name;
           if (isExact && this.camera.k >= 2.8) {
-            lmLabelQueue.push({ x: lm._sx, y: lm._sy, r, text: lm.name, color, fs: 8.8 * this.fontScale, opacity: 1.0, prio: 1 });
+            lmLabelQueue.push({ x: lm._sx, y: lm._sy, r: r + (isMulti || isDistant ? 2.5 * invK : 0), text: lblText, color: isDistant ? '#5d3f7a' : color, fs: 8.8 * this.fontScale, opacity: 1.0, prio: 1 });
           } else if (isYangtu && this.camera.k >= 4.0) {
-            lmLabelQueue.push({ x: lm._sx, y: lm._sy, r, text: lm.name, color, fs: 8.2 * this.fontScale, opacity: 0.95, prio: 1 });
+            lmLabelQueue.push({ x: lm._sx, y: lm._sy, r: r + (isMulti ? 2.2 * invK : 0), text: lblText, color, fs: 8.2 * this.fontScale, opacity: 0.95, prio: 1 });
           } else if (showInterpLabels) {
-            lmLabelQueue.push({ x: lm._sx, y: lm._sy, r, text: lm.name, color, fs: 7.8 * this.fontScale, opacity: 0.85, prio: 2 });
+            lmLabelQueue.push({ x: lm._sx, y: lm._sy, r, text: lblText, color, fs: 7.8 * this.fontScale, opacity: 0.85, prio: 2 });
           }
         }
       }
@@ -907,15 +1000,21 @@
       }
       this.grpCitations.innerHTML = citHtml;
 
-      // 4. トレースハイライト
+      // 4. トレースハイライト（S5: 点集合は線連結せず、単一条項河川は流路セグメントを強調）
       let traceHtml = '';
       if (this.displayMode === 'trace') {
         const r = this.riverById.get(this.traceRiverId);
         if (r && r.node_ids.length) {
           const idx = Math.max(0, Math.min(this.traceIndex, r.node_ids.length - 1));
-          const pts = r.node_ids.slice(0, idx + 1).map((id) => this.nodeById.get(id).coord);
-          if (pts.length >= 2) {
-            traceHtml += `<path d="${this.projector.lineToSvgPath(pts)}" fill="none" stroke="#e0532c" stroke-width="5.2" stroke-linecap="round" opacity="0.85" vector-effect="non-scaling-stroke"/>`;
+          if (!r.is_point_collection) {
+            if (r.node_ids.length === 1 && r.segments && r.segments.length && r.segments[0].coords) {
+              traceHtml += `<path d="${this.projector.lineToSvgPath(r.segments[0].coords)}" fill="none" stroke="#e0532c" stroke-width="5.2" stroke-linecap="round" opacity="0.85" vector-effect="non-scaling-stroke"/>`;
+            } else {
+              const pts = r.node_ids.slice(0, idx + 1).map((id) => this.nodeById.get(id).coord);
+              if (pts.length >= 2) {
+                traceHtml += `<path d="${this.projector.lineToSvgPath(pts)}" fill="none" stroke="#e0532c" stroke-width="5.2" stroke-linecap="round" opacity="0.85" vector-effect="non-scaling-stroke"/>`;
+              }
+            }
           }
           const cur = this.nodeById.get(r.node_ids[idx]);
           if (cur) {
@@ -942,11 +1041,14 @@
         const fill = n.segment_type === 'myth_subterranean' ? '#f5ece0' : isSel ? '#b5452f' : '#fffdf9';
         const stroke = isSel ? '#8b2500' : color;
         const isPt = Boolean(n.is_point_collection);
+        const isInterpNode = n.precision === 'interpolated' && !isSel;
+        const nodeFill = n.segment_type === 'myth_subterranean' ? '#f5ece0' : isSel ? '#b5452f' : isInterpNode ? '#f8f3ea' : '#fffdf9';
+        const ptDash = isInterpNode ? ` stroke-dasharray="${(2.0 * invK).toFixed(2)} ${(1.4 * invK).toFixed(2)}"` : '';
         const shapeHtml = isPt
-          ? `<rect class="node-core" x="${(n._sx - nr * 0.85).toFixed(2)}" y="${(n._sy - nr * 0.85).toFixed(2)}" width="${(nr * 1.7).toFixed(3)}" height="${(nr * 1.7).toFixed(3)}" transform="rotate(45 ${n._sx.toFixed(2)} ${n._sy.toFixed(2)})" fill="${isSel ? '#b5452f' : '#fdf2ec'}" stroke="${stroke}" stroke-width="${(1.5 * invK).toFixed(4)}"/>`
-          : `${n.has_curated_zhu_ja && !isSel ? `<circle cx="${n._sx.toFixed(2)}" cy="${n._sy.toFixed(2)}" r="${(nr + 2.2 * invK).toFixed(3)}" fill="none" stroke="#c6952b" stroke-width="${(1.3 * invK).toFixed(4)}" opacity="0.9" pointer-events="none"/>` : ''}<circle class="node-core" cx="${n._sx.toFixed(2)}" cy="${n._sy.toFixed(2)}" r="${nr.toFixed(3)}" fill="${fill}" stroke="${stroke}" stroke-width="${(1.8 * invK).toFixed(4)}"/>${isKey ? `<circle cx="${n._sx.toFixed(2)}" cy="${n._sy.toFixed(2)}" r="${(nr * 0.42).toFixed(3)}" fill="${stroke}" pointer-events="none"/>` : ''}`;
+          ? `<rect class="node-core" x="${(n._sx - nr * 0.85).toFixed(2)}" y="${(n._sy - nr * 0.85).toFixed(2)}" width="${(nr * 1.7).toFixed(3)}" height="${(nr * 1.7).toFixed(3)}" transform="rotate(45 ${n._sx.toFixed(2)} ${n._sy.toFixed(2)})" fill="${isSel ? '#b5452f' : '#fdf2ec'}" stroke="${stroke}" stroke-width="${(1.5 * invK).toFixed(4)}"${ptDash}/>`
+          : `${n.has_curated_zhu_ja && !isSel ? `<circle cx="${n._sx.toFixed(2)}" cy="${n._sy.toFixed(2)}" r="${(nr + 2.2 * invK).toFixed(3)}" fill="none" stroke="#c6952b" stroke-width="${(1.3 * invK).toFixed(4)}" opacity="0.9" pointer-events="none"/>` : ''}<circle class="node-core" cx="${n._sx.toFixed(2)}" cy="${n._sy.toFixed(2)}" r="${nr.toFixed(3)}" fill="${nodeFill}" stroke="${stroke}" stroke-width="${(1.8 * invK).toFixed(4)}"${ptDash}/>${isKey ? `<circle cx="${n._sx.toFixed(2)}" cy="${n._sy.toFixed(2)}" r="${(nr * 0.42).toFixed(3)}" fill="${stroke}" pointer-events="none"/>` : ''}`;
         nodesHtml += `
-          <g class="jing-node-dot${isSel ? ' is-selected' : ''}${!active ? ' is-dimmed' : ''}" data-node-id="${escHtml(n.id)}">
+          <g class="jing-node-dot${isSel ? ' is-selected' : ''}${isInterpNode ? ' is-interpolated' : ''}${!active ? ' is-dimmed' : ''}" data-node-id="${escHtml(n.id)}">
             ${shapeHtml}
           </g>
         `;
@@ -1005,6 +1107,7 @@
         ['#c2590a', '伏流伝説', true],
       ];
       const yangtuOn = Boolean(this.chkHydroYangtu && this.chkHydroYangtu.checked);
+      const wallOn = Boolean(this.chkWallYangtu && this.chkWallYangtu.checked);
       const rows = [
         '<div style="font-weight:700;font-size:11px;margin-bottom:2px;">凡例（全40巻・北魏520年基準）</div>',
         `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;">${items
@@ -1015,8 +1118,10 @@
           .join('')}</div>`,
         `<div style="display:flex;align-items:center;gap:4px;font-size:10px;margin-top:2px;"><span style="width:14px;border-top:2px solid rgba(38,104,136,0.75);display:inline-block;"></span>北魏期水系（520年・背景${yangtuOn ? '／白線水系ON中は減光' : ''}）</div>`,
         `<div style="display:flex;align-items:center;gap:4px;font-size:10px;margin-top:2px;"><span style="width:14px;border-top:2px solid rgba(196,62,44,0.75);display:inline-block;"></span>『水経注図』白線水系（原図抽出）</div>`,
-        ...(yangtuOn ? ['<div style="font-size:9px;color:#8a3a2a;margin-top:1px;">※白線水系は原図の歪みを含むため、背景水系と一致しない箇所があります。</div>'] : []),
-        `<div style="display:flex;align-items:center;gap:6px;font-size:10px;margin-top:2px;flex-wrap:wrap;"><span style="width:6px;height:6px;border:1.5px solid #9e3d2b;background:#fdf2ec;transform:rotate(45deg);display:inline-block;"></span>禹貢地点 / <span style="width:6px;height:6px;border-radius:50%;background:#1f5f8b;display:inline-block;"></span>確定 / <span style="width:6px;height:6px;border-radius:50%;background:#6d9bc0;display:inline-block;"></span>『水経注図』地名 / <span style="width:6px;height:6px;border-radius:50%;border:1px dashed #9e3d2b;background:#fff;display:inline-block;"></span>補間</div>`,
+        ...(wallOn ? [`<div style="display:flex;align-items:center;gap:4px;font-size:10px;margin-top:2px;"><span style="width:14px;border-top:2px solid rgba(138,58,42,0.75);display:inline-block;"></span>『水経注図』長城レイヤー（原図抽出・4,864線分）</div>`] : []),
+        ...(yangtuOn || wallOn ? ['<div style="font-size:9px;color:#8a3a2a;margin-top:1px;">※原図の歪みを含むため、背景水系と一致しない箇所があります。</div>'] : []),
+        `<div style="display:flex;align-items:center;gap:5px;font-size:9.5px;margin-top:2px;flex-wrap:wrap;"><span>經文:</span><span style="width:7px;height:7px;border-radius:50%;border:1.5px solid #1f5f8b;background:#fff;display:inline-block;"></span>確定(anchor) / <span style="width:7px;height:7px;border-radius:50%;border:1.5px dashed #1f5f8b;background:#f8f3ea;display:inline-block;"></span>補間配置 / <span style="width:6px;height:6px;border:1.5px solid #9e3d2b;background:#fdf2ec;transform:rotate(45deg);display:inline-block;"></span>点集合</div>`,
+        `<div style="display:flex;align-items:center;gap:5px;font-size:9.5px;margin-top:2px;flex-wrap:wrap;"><span>古跡:</span><span style="width:6px;height:6px;border-radius:50%;background:#1f5f8b;display:inline-block;"></span>確定・CHGIS / <span style="width:6px;height:6px;border-radius:50%;background:#6d9bc0;display:inline-block;"></span>水経注図 / <span style="width:6px;height:6px;border-radius:50%;border:1px dashed #9e3d2b;background:#fff;display:inline-block;"></span>補間 / <span style="width:8px;height:8px;border-radius:50%;border:1px dashed #5d3f7a;background:#fff;display:inline-block;"></span>遠方言及(≥200km)</div>`,
       ];
       const lmStatusNote = this._landmarksLoading
         ? '<div style="font-size:10px;color:#1f5f8b;margin-top:2px;">沿線スポットを読み込み中…</div>'
@@ -1158,14 +1263,18 @@
       const prevId = pos > 0 ? rNodes[pos - 1] : null;
       const nextId = pos >= 0 && pos < rNodes.length - 1 ? rNodes[pos + 1] : null;
 
-      this.cardKicker.textContent = `水經注 · 卷${n.vol} · ${n.river_name}`;
+      this.cardKicker.textContent = `水經注 · 卷${n.vol} · ${n.river_name}${RIVER_DISAMBIG[n.river_id] ? `（${RIVER_DISAMBIG[n.river_id]}）` : ''}`;
       this.cardTitle.textContent = n.label;
       const precBadge =
-        n.segment_type === 'myth_subterranean'
-          ? '<span class="precision-pill is-mythic">伝説・伏流区間</span>'
+        n.segment_type === 'myth_subterranean' || n.precision === 'mythic'
+          ? '<span class="precision-pill is-mythic">伝説・伏流区間（mythic）</span>'
           : n.precision === 'region'
-          ? '<span class="precision-pill is-mythic">広域区間</span>'
-          : '<span class="precision-pill is-anchor">確定アンカー</span>';
+          ? '<span class="precision-pill is-mythic">広域区間（region）</span>'
+          : n.precision === 'chgis'
+          ? '<span class="precision-pill is-anchor">CHGIS突合（chgis）</span>'
+          : n.precision === 'interpolated'
+          ? '<span class="precision-pill is-interp">補間配置（interpolated）</span>'
+          : '<span class="precision-pill is-anchor">確定アンカー（anchor）</span>';
       const curBadge = n.has_curated_zhu_ja ? '<span class="curated-badge">★ 名文・詳説和訳</span>' : '';
       this.cardSub.innerHTML = `${curBadge}${precBadge}<span>現代比定：${escHtml(n.modern_loc)}</span>`;
 
@@ -1293,33 +1402,51 @@
       }
     }
 
+    _lmBadgeHtml(lm) {
+      if (lm.coord_method === 'exact') return '<span class="precision-pill is-anchor">確定座標（exact）</span>';
+      if (lm.coord_method === 'ref_geo') return '<span class="precision-pill is-anchor">CHGIS突合（ref_geo）</span>';
+      if (lm.coord_method === 'yangtu') return '<span class="precision-pill is-yangtu">『水経注図』地名座標（yangtu）</span>';
+      return '<span class="precision-pill is-interp">補間配置（interpolated）</span>';
+    }
+
     openLandmarkCard(lmId) {
       const lm = this.landmarkById.get(lmId);
       if (!lm) return;
       this.selectedLm = lm;
-      const badge =
-        lm.coord_method === 'exact'
-          ? '<span class="precision-pill is-anchor">確定座標</span>'
-          : lm.coord_method === 'ref_geo'
-          ? '<span class="precision-pill is-anchor">CHGIS突合</span>'
-          : lm.coord_method === 'yangtu'
-          ? '<span class="precision-pill is-yangtu">『水経注図』地名座標</span>'
-          : '<span class="precision-pill is-interp">流路線形補間</span>';
-      this.cardKicker.textContent = `注文抽出スポット · ${lm.cat}`;
-      this.cardTitle.textContent = lm.name;
-      this.cardSub.innerHTML = `${badge}<span>所属：卷${lm.vol} ${escHtml(lm.river_name)}（${escHtml(lm.passage_label)}）</span>`;
-      const ytNote = lm.coord_method === 'yangtu'
-        ? `<div style="font-size:11px;line-height:1.5;color:var(--text-secondary);margin-bottom:6px;">『水経注図』本図の地名「${escHtml(lm.yangtu_label || '')}」の位置を採用（一致Lv ${Number.isFinite(lm.yangtu_level) ? lm.yangtu_level : '-'}・経文線分から約${Number.isFinite(lm.yangtu_d_km) ? Math.round(lm.yangtu_d_km) : '-'}km${lm.yangtu_same_vol ? '・同巻' : ''}${lm.yangtu_water_match === 0 ? '・同水系' : ''}）</div>`
+      const group = this._visibleLmGroups.get(lmId) || [lm];
+      const badge = this._lmBadgeHtml(lm);
+      const anyDistant = group.some((x) => x.is_distant_ref);
+      const distantTopBadge = anyDistant
+        ? '<span class="precision-pill is-distant-ref">遠方言及あり</span>'
         : '';
-      this.cardBody.innerHTML = `
-        ${ytNote}
-        <div class="zhu-box">
-          <div class="section-mini-title" style="color:#8a531a;">注文内の出現文脈</div>
-          <div class="zhu-orig" style="max-height:180px;">${this.highlightGlossaryInHtml(lm.snippet || '（抜粋なし）')}</div>
-          <div id="glossary-popup" class="is-hidden"></div>
-        </div>
-        <button type="button" class="card-nav-btn" style="width:100%;" data-goto="${escHtml(lm.passage_id)}">該当の經文ノード「${escHtml(lm.passage_label)}」を開く →</button>
-      `;
+      this.cardKicker.textContent = `注文抽出スポット · ${lm.cat}${group.length > 1 ? `（${group.length}河川で言及）` : ''}`;
+      this.cardTitle.textContent = lm.name;
+      this.cardSub.innerHTML = `${badge}${distantTopBadge}<span>${group.length > 1 ? `延べ ${group.length} 件を集約表示` : `所属：卷${lm.vol} ${escHtml(lm.river_name)}${RIVER_DISAMBIG[lm.river_id] ? `（${escHtml(RIVER_DISAMBIG[lm.river_id])}）` : ''}（${escHtml(lm.passage_label)}）`}</span>`;
+      const entriesHtml = group
+        .map((item) => {
+          const itemBadge = group.length > 1 ? this._lmBadgeHtml(item) : '';
+          const dis = RIVER_DISAMBIG[item.river_id] ? `（${RIVER_DISAMBIG[item.river_id]}）` : '';
+          const distBadge = item.is_distant_ref
+            ? `<span class="precision-pill is-distant-ref">遠方言及（親ノードから約${Math.round(item.parent_dist_km).toLocaleString('ja-JP')}km）</span>`
+            : '';
+          const ytNote = item.coord_method === 'yangtu'
+            ? `<div style="font-size:11px;line-height:1.5;color:var(--text-secondary);margin-bottom:6px;">『水経注図』本図の地名「${escHtml(item.yangtu_label || '')}」の位置を採用（一致Lv ${Number.isFinite(item.yangtu_level) ? item.yangtu_level : '-'}・経文線分から約${Number.isFinite(item.yangtu_d_km) ? Math.round(item.yangtu_d_km) : '-'}km${item.yangtu_same_vol ? '・同巻' : ''}${item.yangtu_water_match === 0 ? '・同水系' : ''}）</div>`
+            : '';
+          return `
+            <div class="lm-group-entry">
+              ${group.length > 1 || distBadge ? `<div style="margin-bottom:5px;font-size:11.5px;">${itemBadge}${distBadge}<strong>卷${item.vol} ${escHtml(item.river_name)}${escHtml(dis)}</strong>（${escHtml(item.passage_label)}）</div>` : ''}
+              ${ytNote}
+              <div class="zhu-box">
+                <div class="section-mini-title" style="color:#8a531a;">注文内の出現文脈</div>
+                <div class="zhu-orig" style="max-height:${group.length > 1 ? '130' : '180'}px;">${this.highlightGlossaryInHtml(item.snippet || '（抜粋なし）')}</div>
+                ${item === lm ? '<div id="glossary-popup" class="is-hidden"></div>' : ''}
+              </div>
+              <button type="button" class="card-nav-btn" style="width:100%;" data-goto="${escHtml(item.passage_id)}">該当の經文ノード「${escHtml(item.passage_label)}」を開く →</button>
+            </div>
+          `;
+        })
+        .join('');
+      this.cardBody.innerHTML = entriesHtml;
       this.card.classList.remove('is-hidden');
     }
 
@@ -1345,7 +1472,16 @@
     _syncTraceUI() {
       const r = this.riverById.get(this.traceRiverId);
       const total = r ? r.node_ids.length : 0;
-      this.lblTraceProgress.textContent = `${Math.min(this.traceIndex + 1, total)} / ${total}`;
+      const isSingle = total <= 1;
+      if (isSingle) this._stopTraceAuto();
+      const prevBtn = document.getElementById('act-trace-prev');
+      const nextBtn = document.getElementById('act-trace-next');
+      if (prevBtn) prevBtn.disabled = isSingle;
+      if (nextBtn) nextBtn.disabled = isSingle;
+      if (this.actTracePlay) this.actTracePlay.disabled = isSingle;
+      this.lblTraceProgress.textContent = isSingle
+        ? `${Math.min(this.traceIndex + 1, total)} / ${total}（単一条項）`
+        : `${Math.min(this.traceIndex + 1, total)} / ${total}`;
     }
 
     _stepTrace(delta, absolute = false) {
@@ -1411,10 +1547,11 @@
         </p>
         <div class="stat-grid-box" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px;">
           <div class="stat-cell"><div class="stat-label">經文アンカー確定率</div><div class="stat-val">${st.anchored_passages}/${st.total_passages} (${st.passage_anchor_rate_pct}%)</div></div>
+          <div class="stat-cell"><div class="stat-label">經文ノード補間配置</div><div class="stat-val">${(st.passage_anchor_breakdown && st.passage_anchor_breakdown.interpolated) || 0}/${st.total_passages} (${Math.round(((st.passage_anchor_breakdown && st.passage_anchor_breakdown.interpolated) || 0) / Math.max(1, st.total_passages) * 1000) / 10}%)</div></div>
           <div class="stat-cell"><div class="stat-label">經文日本語訳カバー</div><div class="stat-val">${st.jing_ja_translated}/${st.total_passages} (${st.jing_ja_coverage_pct}%)</div></div>
           <div class="stat-cell"><div class="stat-label">注文・現代日本語全訳</div><div class="stat-val">${st.zhu_ja_full_count || 0}/${st.zhu_with_text_total || 638} (${st.zhu_ja_full_coverage_pct || 0}%)</div></div>
           <div class="stat-cell"><div class="stat-label">グロッサリー用語</div><div class="stat-val">${st.glossary_terms} 語</div></div>
-          <div class="stat-cell"><div class="stat-label">注文スポット総数</div><div class="stat-val">${st.zhu_landmarks_total.toLocaleString('ja-JP')} 件</div></div>
+          <div class="stat-cell"><div class="stat-label">注文スポット総数（延べ）</div><div class="stat-val">${st.zhu_landmarks_total.toLocaleString('ja-JP')} 件（ユニーク${(st.zhu_landmarks_unique_name_coord || 0).toLocaleString('ja-JP')}）</div></div>
           <div class="stat-cell"><div class="stat-label">うち『水経注図』地名座標</div><div class="stat-val">${(st.zhu_landmarks_yangtu || 0).toLocaleString('ja-JP')} 件 (${st.zhu_landmarks_yangtu_pct || 0}%)</div></div>
           <div class="stat-cell"><div class="stat-label">残・流路線形補間</div><div class="stat-val">${(st.zhu_landmarks_interpolated || 0).toLocaleString('ja-JP')} 件</div></div>
           <div class="stat-cell"><div class="stat-label">主要引用典籍</div><div class="stat-val">${st.citation_catalog_count || 22} 書（${st.citing_passages_total || 0}条）</div></div>
@@ -1423,10 +1560,19 @@
         <div class="dl-grid">
           <a class="dl-card" href="geojson/rivers.geojson" target="_blank">📄 rivers.geojson<br><span style="color:var(--text-muted);font-size:11px;">復元流路（${this.data.rivers.length}川・伝説伏流含）</span></a>
           <a class="dl-card" href="geojson/jing_nodes.geojson" target="_blank">📍 jing_nodes.geojson<br><span style="color:var(--text-muted);font-size:11px;">經文通過ノード（全${st.total_passages}条）</span></a>
-          <a class="dl-card" href="geojson/zhu_landmarks.geojson" target="_blank">🏷 zhu_landmarks.geojson<br><span style="color:var(--text-muted);font-size:11px;">注文抽出スポット（${st.zhu_landmarks_total.toLocaleString('ja-JP')}件）</span></a>
+          <a class="dl-card" href="geojson/zhu_landmarks.geojson" target="_blank">🏷 zhu_landmarks.geojson<br><span style="color:var(--text-muted);font-size:11px;">注文抽出スポット（延べ${st.zhu_landmarks_total.toLocaleString('ja-JP')}件）</span></a>
           <a class="dl-card" href="geojson/confluences.geojson" target="_blank">🔀 confluences.geojson<br><span style="color:var(--text-muted);font-size:11px;">合流・分流ベクトル（${st.confluences_total}件）</span></a>
           <a class="dl-card" href="geojson/citations.geojson" target="_blank">📚 citations.geojson<br><span style="color:var(--text-muted);font-size:11px;">引用典籍分布（${st.citing_passages_total || 0}条）</span></a>
+          <a class="dl-card" href="geojson/suikeichuzu_hydro_dense.geojson" target="_blank">🗺 suikeichuzu_hydro_dense.geojson<br><span style="color:var(--text-muted);font-size:11px;">『水経注図』白線水系（2,843線分）</span></a>
+          <a class="dl-card" href="geojson/suikeichuzu_wall.geojson" target="_blank">🧱 suikeichuzu_wall.geojson<br><span style="color:var(--text-muted);font-size:11px;">『水経注図』長城レイヤー（4,864線分）</span></a>
           <a class="dl-card" href="data/geo_accuracy_report.json" target="_blank">📊 geo_accuracy_report.json<br><span style="color:var(--text-muted);font-size:11px;">座標精度・統計レポート</span></a>
+        </div>
+        <div class="jing-box" style="margin-top:10px;font-size:11.5px;line-height:1.6;">
+          <div class="section-mini-title">ライセンス・出典・距離換算</div>
+          <div>・コード：MIT License ／ 生成データ：CC-BY-4.0（出典継承）</div>
+          <div>・底本：Wikisource『水經注』（パブリックドメイン）／ 河川流路：HydroRIVERS v1.0（WWF / HydroSHEDS、CC-BY-4.0）／ 地形：Natural Earth（パブリックドメイン）</div>
+          <div>・『水経注図』DB由来座標・白線水系・長城レイヤー：公益財団法人東洋文庫「水経注図データベース」（CC-BY-4.0）</div>
+          <div>・スケールバー北魏里換算：1里≒0.415km（漢魏標準里 1里＝300歩×6尺・呉承洛『中国度量衡史』等に基づく参考値。北魏尺では約0.45〜0.53km説あり）</div>
         </div>
         <div class="jing-box" style="margin-top:12px;">
           <div class="section-mini-title">全40巻へ展開する手順</div>
@@ -1533,13 +1679,24 @@ python scripts/03_build_geo_and_bundle.py</pre>
         let html = '';
         if (nodeEl) {
           const n = this.nodeById.get(nodeEl.dataset.nodeId);
-          if (n) html = `<strong>${escHtml(n.label)}</strong><br><span style="opacity:0.85;font-size:11px;">巻${n.vol}・${escHtml(n.river_name)}：${escHtml(n.jing_ja || n.jing)}</span>`;
+          if (n) {
+            const pLbl = n.segment_type === 'myth_subterranean' || n.precision === 'mythic' ? '伝説・伏流' : n.precision === 'region' ? '広域' : n.precision === 'chgis' ? 'CHGIS突合' : n.precision === 'interpolated' ? '補間配置' : '確定アンカー';
+            const dis = RIVER_DISAMBIG[n.river_id] ? `・${RIVER_DISAMBIG[n.river_id]}` : '';
+            html = `<strong>${escHtml(n.label)}</strong> <span style="opacity:0.75;font-size:10px;">[${pLbl}]</span><br><span style="opacity:0.85;font-size:11px;">巻${n.vol}・${escHtml(n.river_name)}${escHtml(dis)}：${escHtml(n.jing_ja || n.jing)}</span>`;
+          }
         } else if (lmEl) {
           const lm = this.landmarkById.get(lmEl.dataset.lmId);
-          if (lm) html = `<strong>${escHtml(lm.name)}</strong>（${escHtml(lm.cat)}）<br><span style="opacity:0.8;font-size:11px;">${lm.coord_method === 'exact' ? '確定座標' : lm.coord_method === 'ref_geo' ? 'CHGIS突合' : lm.coord_method === 'yangtu' ? `『水経注図』地名座標（${escHtml(lm.yangtu_label || '')}）` : '流路線形補間'}</span>`;
+          if (lm) {
+            const grp = this._visibleLmGroups.get(lm.id) || [lm];
+            const dis = RIVER_DISAMBIG[lm.river_id] ? `・${RIVER_DISAMBIG[lm.river_id]}` : '';
+            const mLbl = lm.coord_method === 'exact' ? '確定座標(exact)' : lm.coord_method === 'ref_geo' ? 'CHGIS突合(ref_geo)' : lm.coord_method === 'yangtu' ? `『水経注図』地名(${escHtml(lm.yangtu_label || '')})` : '補間配置(interpolated)';
+            const extra = grp.length > 1 ? `・ほか${grp.length - 1}河川` : '';
+            const distTxt = lm.is_distant_ref ? `・遠方言及(約${Math.round(lm.parent_dist_km)}km)` : '';
+            html = `<strong>${escHtml(lm.name)}</strong>（${escHtml(lm.cat)}${extra}）<br><span style="opacity:0.85;font-size:11px;">巻${lm.vol}・${escHtml(lm.river_name)}${escHtml(dis)} / ${mLbl}${distTxt}</span>`;
+          }
         } else if (confEl) {
           const c = this.data.confluences.find((x) => x.id === confEl.dataset.confId);
-          if (c) html = `<strong>${escHtml(c.label)}</strong>`;
+          if (c) html = `<strong>${escHtml(c.label)}</strong><br><span style="opacity:0.85;font-size:11px;">巻${c.vol}・${escHtml(c.river_name)}</span>`;
         }
         const wrap = this.svg.parentElement.getBoundingClientRect();
         this.hoverTip.innerHTML = html;
@@ -1787,12 +1944,13 @@ python scripts/03_build_geo_and_bundle.py</pre>
         this.chkTerrain,
         this.chkHydroBg,
         this.chkHydroYangtu,
+        this.chkWallYangtu,
         this.chkProvinces,
         this.chkMyth,
         this.chkConfluences,
         this.chkLandmarks,
         this.chkNodeLabels,
-      ]) {
+      ].filter(Boolean)) {
         chk.addEventListener('change', () => this.renderMap());
       }
 

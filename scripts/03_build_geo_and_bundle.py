@@ -8,7 +8,7 @@ Step 3 (全40巻完全版): 空間同定・流路生成・沿線線形補間・G
   - data/han_wei_gazetteer.json (全40巻 漢〜北魏郡県・山岳・澤地＋巻別bbox＋頭尾座標)
   - data/shuijingzhu_ja_guide.json (12大系統・242条手作業和訳・グロッサリー159語)
   - data/reference_geo.json (CHGISフォールバック・巻別bbox厳格フィルタ)
-  - scripts/jing_ja_translator.py (未訳478条の定型構文ガイド和訳)
+  - scripts/jing_ja_translator.py (未訳471条の定型構文ガイド和訳)
   - scripts/yangtu_matcher.py / yangtu_geo.py (『水経注図』本図の地名座標への割当。補間の前に試行)
 出力:
   - geojson/rivers.geojson
@@ -120,6 +120,14 @@ def auto_rank(rid: str, rname: str, count: int) -> int:
 
 def dist_deg(a: list[float], b: list[float]) -> float:
     return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def haversine_km(a: list[float], b: list[float]) -> float:
+    r = 6371.0
+    lon1, lat1, lon2, lat2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    dlon, dlat = lon2 - lon1, lat2 - lat1
+    h = math.sin(dlat * 0.5) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon * 0.5) ** 2
+    return 2.0 * r * math.asin(math.sqrt(min(1.0, h)))
 
 
 def in_bbox(pt: list[float], bbox: list[float] | None) -> bool:
@@ -750,6 +758,9 @@ def main() -> int:
                     else:
                         snippet = ""
 
+                    parent_dist_km = round(haversine_km(coord, p0), 1)
+                    is_distant_ref = bool(coord_method in ("exact", "ref_geo") and parent_dist_km >= 200.0)
+
                     landmarks.append({
                         "id": f"lm_{len(landmarks)+1:05d}",
                         "name": lm_name,
@@ -761,6 +772,8 @@ def main() -> int:
                         "passage_label": n["label"],
                         "coord": coord,
                         "coord_method": coord_method,
+                        "parent_dist_km": parent_dist_km,
+                        "is_distant_ref": is_distant_ref,
                         "snippet": snippet,
                         **yt_meta,
                     })
@@ -821,7 +834,10 @@ def main() -> int:
                     "id": lm["id"], "name": lm["name"], "cat": lm["cat"],
                     "vol": lm["vol"], "river_id": lm["river_id"],
                     "river_name": lm["river_name"], "passage_id": lm["passage_id"],
-                    "coord_method": lm["coord_method"], "snippet": lm["snippet"],
+                    "coord_method": lm["coord_method"],
+                    "parent_dist_km": lm["parent_dist_km"],
+                    "is_distant_ref": lm["is_distant_ref"],
+                    "snippet": lm["snippet"],
                     **{k: lm[k] for k in ("yangtu_object_id", "yangtu_label", "yangtu_level", "yangtu_token",
                                           "yangtu_score", "yangtu_d_km", "yangtu_same_vol", "yangtu_water_match") if k in lm},
                 },
@@ -865,6 +881,18 @@ def main() -> int:
     )
 
     # 7. 精度レポート
+    lm_name_coord_counts = Counter((lm["name"], tuple(lm["coord"])) for lm in landmarks)
+    dup_nc_groups = sum(1 for v in lm_name_coord_counts.values() if v > 1)
+    dup_nc_extra = sum(v - 1 for v in lm_name_coord_counts.values() if v > 1)
+    gt100_by_method: Counter[str] = Counter()
+    gt200_by_method: Counter[str] = Counter()
+    for lm in landmarks:
+        if lm["parent_dist_km"] > 100.0:
+            gt100_by_method[lm["coord_method"]] += 1
+        if lm["parent_dist_km"] > 200.0:
+            gt200_by_method[lm["coord_method"]] += 1
+    distant_ref_count = sum(1 for lm in landmarks if lm["is_distant_ref"])
+
     anchored_total = prec_counts["anchor"] + prec_counts["mythic"] + prec_counts["region"] + prec_counts["chgis"]
     report = {
         "total_volumes": parsed["meta"]["volume_count"],
@@ -886,12 +914,24 @@ def main() -> int:
         "citing_passages_total": sum(1 for n in all_nodes if n["cit_count"] > 0),
         "citation_catalog_count": len(citation_catalog),
         "zhu_landmarks_total": len(landmarks),
+        "zhu_landmarks_unique_name_coord": len(lm_name_coord_counts),
+        "zhu_landmarks_dup_name_coord_groups": dup_nc_groups,
+        "zhu_landmarks_dup_name_coord_extra": dup_nc_extra,
         "zhu_landmarks_exact": exact_lm_count,
         "zhu_landmarks_ref_geo": ref_geo_lm_count,
         "zhu_landmarks_yangtu": yangtu_lm_count,
         "zhu_landmarks_yangtu_pct": round(yangtu_lm_count / max(1, len(landmarks)) * 100, 1),
         "zhu_landmarks_yangtu_levels": {str(k): v for k, v in sorted(yangtu_level_counts.items())},
         "zhu_landmarks_interpolated": interp_lm_count,
+        "zhu_landmarks_gt100km": {
+            "total": int(sum(gt100_by_method.values())),
+            "by_method": dict(sorted(gt100_by_method.items())),
+        },
+        "zhu_landmarks_gt200km": {
+            "total": int(sum(gt200_by_method.values())),
+            "by_method": dict(sorted(gt200_by_method.items())),
+        },
+        "zhu_landmarks_distant_ref_count": distant_ref_count,
         "confluences_total": len(confluences),
         "glossary_terms": len(glossary),
         "top_citations": top_citations[:20],
@@ -967,6 +1007,31 @@ def main() -> int:
     )
 
     # 8c. コアバンドル（初期表示に必要な最小限）
+    # S1再発防止: 系統ラベルの条数・川数を実ノード集計から自動同期する
+    sys_node_counts = Counter(n["sys_id"] for n in all_nodes)
+    sys_river_sets: dict[str, set[str]] = {}
+    for n in all_nodes:
+        sys_river_sets.setdefault(n["sys_id"], set()).add(n["river_id"])
+    synced_systems: list[dict] = []
+    for raw_sys in ja_guide.get("systems", []):
+        s = dict(raw_sys)
+        sid = s["id"]
+        nc = len(all_nodes) if sid == "ALL" else int(sys_node_counts.get(sid, 0))
+        rc = len(rivers_meta) if sid == "ALL" else len(sys_river_sets.get(sid, set()))
+        s["node_count"] = nc
+        s["river_count"] = rc
+        if "vols" in s and isinstance(s["vols"], str):
+            s["vols"] = re.sub(r"\d+条", f"{nc}条", s["vols"])
+            s["vols"] = re.sub(r"\d+川", f"{rc}川", s["vols"])
+        if sid == "ALL":
+            if "reading" in s and isinstance(s["reading"], str):
+                s["reading"] = re.sub(r"\d+条", f"{nc}条", s["reading"])
+                s["reading"] = re.sub(r"\d+水系", f"{rc}水系", s["reading"])
+            if "summary_ja" in s and isinstance(s["summary_ja"], str):
+                s["summary_ja"] = re.sub(r"\d+条", f"{nc}条", s["summary_ja"])
+                s["summary_ja"] = re.sub(r"\d+水系", f"{rc}水系", s["summary_ja"])
+        synced_systems.append(s)
+
     atlas_data = {
         "meta": {
             "title": "水經注・歴史水系輿図（全四十巻完全版）",
@@ -981,7 +1046,7 @@ def main() -> int:
             "text": parsed["preface"]["text"],
             "ja": {**ja_guide.get("preface_ja", {}), "full_ja": preface_full_ja},
         },
-        "systems": ja_guide.get("systems", []),
+        "systems": synced_systems,
         "rivers": rivers_meta,
         "nodes": all_nodes,
         "landmarks": [],

@@ -213,6 +213,10 @@ a.action-btn {
   opacity: 0.22;
 }
 
+.jing-node-dot.is-interpolated circle.node-core {
+  stroke-dasharray: 2.4 1.6;
+}
+
 .lm-marker {
   cursor: pointer;
 }
@@ -223,6 +227,10 @@ a.action-btn {
 
 .lm-marker.is-yangtu {
   opacity: 0.92;
+}
+
+.lm-marker.is-distant-ref {
+  opacity: 0.88;
 }
 
 /* 地形ベースマップ: 色別標高＋陰影起伏（旧モノクロ陰影より明確に表示） */
@@ -835,6 +843,32 @@ mark.cit-hit-mark {
   background: #fdf0ed;
   color: #9e3d2b;
   border: 1px solid #e6b4a8;
+}
+
+.precision-pill.is-distant-ref {
+  background: #f3eef8;
+  color: #5d3f7a;
+  border: 1px dashed #9d80b8;
+}
+
+.lm-group-entry {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(43, 38, 34, 0.2);
+}
+
+.lm-group-entry:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.scale-note {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.25;
+  margin-top: 2px;
 }
 
 .jing-box {

@@ -5,12 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>はじめに・使い方ガイド｜水經注 歴史水系GIS</title>
   <meta name="description" content="『水經注』歴史水系GISの初心者向け使い方ガイド。何ができるサイトなのか、地図の操作方法、5つの表示モード、レイヤーの見方、見どころ、データの注意点をわかりやすく解説します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:site_name" content="水經注 歴史水系GIS" />
+  <meta property="og:title" content="はじめに・使い方ガイド｜水經注 歴史水系GIS" />
+  <meta property="og:description" content="『水經注』歴史水系GIS（全40巻・125水系・713条・延べ8,855沿線スポット）の初心者向け使い方ガイド。" />
+  <meta property="og:url" content="https://aki-asahi.com/hobby/史書/水経注/guide.html" />
+  <meta property="og:image" content="https://aki-asahi.com/hobby/史書/水経注/assets/terrain_relief_color.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="はじめに・使い方ガイド｜水經注 歴史水系GIS" />
+  <meta name="twitter:description" content="『水經注』歴史水系GIS（全40巻・125水系・713条・延べ8,855沿線スポット）の初心者向け使い方ガイド。" />
+  <meta name="twitter:image" content="https://aki-asahi.com/hobby/史書/水経注/assets/terrain_relief_color.webp" />
   <meta name="theme-color" content="#f3eee4" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/guide.css?v=20261228a" />
+  <link rel="stylesheet" href="css/guide.css?v=20261228b" />
 </head>
 <body>
   <header class="guide-header">
@@ -50,7 +61,7 @@
           <div class="hero-stat"><strong>40</strong><span>巻</span></div>
           <div class="hero-stat"><strong>125</strong><span>水系・項目</span></div>
           <div class="hero-stat"><strong>713</strong><span>經文条項</span></div>
-          <div class="hero-stat"><strong>8,855</strong><span>沿線スポット</span></div>
+          <div class="hero-stat"><strong>8,855</strong><span>沿線スポット（延べ）</span></div>
         </div>
       </div>
 
@@ -269,7 +280,7 @@
           <article class="mode-card" style="--mode-color:#9e3d2b;">
             <span class="mode-name">沿線古跡</span>
             <h3>土地の記憶を拾い集める</h3>
-            <p>注文から抽出した8,855件のスポット（支流・故城・山岳・関津・祠廟陵墓）を地図に表示します。左上のカテゴリで絞り込み、マーカーをクリックすると出現文脈を読めます。</p>
+            <p>注文から抽出した延べ8,855件（ユニーク8,692地点）のスポット（支流・故城・山岳・関津・祠廟陵墓）を地図に表示します。同一地点に複数河川から言及される場所は集約して表示し、左上のカテゴリで絞り込み、マーカーをクリックすると出現文脈を読めます。</p>
             <span class="mode-use">こんなとき：故城や山岳、伝説の場所を訪ねたい</span>
           </article>
           <article class="mode-card" style="--mode-color:#6b4f8c;">
@@ -325,6 +336,7 @@
         <h3>そのほかの主なレイヤー</h3>
         <div class="other-layer-grid">
           <div><strong>地形レリーフ</strong><span>色別標高＋陰影起伏／モノクロ陰影を切替</span></div>
+          <div><strong>水経注図 長城レイヤー</strong><span>1905年原図から抽出した長城（4,864線分・ON時に遅延読込）</span></div>
           <div><strong>現代省境（参考）</strong><span>現在の省の境界を薄く表示</span></div>
           <div><strong>西域・伏流伝説区間</strong><span>伝説的な伏流区間を破線で表示</span></div>
           <div><strong>合流・分流矢印</strong><span>支流の合流・分流を矢印で表示</span></div>
@@ -357,8 +369,8 @@
           </article>
           <article class="highlight-card">
             <div class="hl-kicker">訪ねる</div>
-            <h3>8,855の沿線スポットを地図から拾う。</h3>
-            <p>故城、山岳、関津、祠廟・陵墓、支流など、注文に登場する場所をマーカーで表示。クリックすると、その場所が書かれた文章の抜粋と該当條項へのリンクが開きます。</p>
+            <h3>延べ8,855の沿線スポットを地図から拾う。</h3>
+            <p>故城、山岳、関津、祠廟・陵墓、支流など、注文に登場する延べ8,855件（ユニーク8,692地点）の場所をマーカーで表示。クリックすると、その場所が書かれた文章の抜粋と該当條項へのリンクが開きます。</p>
             <div class="hl-foot">故城2,235 ／ 山岳1,837 ／ 支流2,523 ／ 関津1,360 ／ 祠廟・陵墓900</div>
           </article>
           <article class="highlight-card">
@@ -413,7 +425,7 @@
         </article>
         <article class="note-card">
           <h3>位置の精度には幅がある</h3>
-          <p>經文の通過地点や古跡の位置は、確定座標・『水経注図』の地名座標・流路線形からの補間など、根拠の確かさが異なります。カードに表示される「確定」「『水経注図』地名」「補間」などのバッジが目安です。</p>
+          <p>經文の通過地点や古跡の位置は、確定アンカー（anchor）・CHGIS突合（ref_geo）・『水経注図』の地名座標（yangtu）・流路線形からの補間（interpolated）など、根拠の確かさが異なります。カードや凡例のバッジ（破線丸＝補間配置、二重破線＝遠方言及200km超）で確認できます。</p>
         </article>
         <article class="note-card">
           <h3>伝説・伏流区間を含む</h3>
@@ -432,7 +444,7 @@
           <span>河川流路：HydroRIVERS v1.0（WWF / HydroSHEDS）</span>
           <span>基礎地理：taiping-huanyuji-atlas（CHGIS準拠）</span>
           <span>地形：Natural Earth</span>
-          <span>高密度白線：『水経注図』本図</span>
+          <span>高密度白線・長城：東洋文庫『水経注図』DB（CC-BY-4.0）</span>
         </div>
         <p>データの構成・精度検証・GeoJSONのダウンロードについては、地図画面の「データ・精度」ボタンから確認できます。</p>
       </div>

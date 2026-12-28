@@ -23,6 +23,9 @@
   "citing_passages_total": 465,
   "citation_catalog_count": 22,
   "zhu_landmarks_total": 8855,
+  "zhu_landmarks_unique_name_coord": 8692,
+  "zhu_landmarks_dup_name_coord_groups": 141,
+  "zhu_landmarks_dup_name_coord_extra": 163,
   "zhu_landmarks_exact": 296,
   "zhu_landmarks_ref_geo": 27,
   "zhu_landmarks_yangtu": 3031,
@@ -34,6 +37,24 @@
     "3": 10
   },
   "zhu_landmarks_interpolated": 5501,
+  "zhu_landmarks_gt100km": {
+    "total": 432,
+    "by_method": {
+      "exact": 46,
+      "interpolated": 166,
+      "ref_geo": 2,
+      "yangtu": 218
+    }
+  },
+  "zhu_landmarks_gt200km": {
+    "total": 23,
+    "by_method": {
+      "exact": 9,
+      "interpolated": 3,
+      "yangtu": 11
+    }
+  },
+  "zhu_landmarks_distant_ref_count": 9,
   "confluences_total": 77,
   "glossary_terms": 159,
   "top_citations": [

@@ -1,0 +1,54 @@
+MIT License
+
+Copyright (c) 2026 akiasahi2008-hue
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Generated Data License
+
+Unless otherwise noted below, generated datasets in this repository (`geojson/*.geojson`,
+`data/*.json`, `js/shuijingzhu_atlas_data.js`, `js/shuijingzhu_atlas_landmarks.js`,
+`js/texts/*.js`, `js/suikeichuzu_hydro_lines.js`, `js/suikeichuzu_wall_lines.js`)
+are licensed under **Creative Commons Attribution 4.0 International (CC-BY-4.0)**,
+preserving the attribution requirements of their upstream sources listed below.
+
+## Data & Source Attributions
+
+- **Source text (`原文/*.txt`)**:
+  『水經注』（北魏・酈道元 撰）via Wikisource — Public Domain.
+- **Hydrography routing vector (`js/hydro_bg_open.js`, routed segments in `geojson/rivers.geojson`)**:
+  HydroRIVERS v1.0 (WWF / HydroSHEDS) — **CC-BY-4.0**. Historical Northern Wei (520 CE)
+  channel deviations are retained where modern channels differ.
+- **Base geographic outlines & Northern Wei 520 CE hydrography (`js/china_geo_data.js`)**:
+  `taiping-huanyuji-atlas` (CHGIS reference, Harvard Yenching Institute / Fudan University).
+- **Terrain relief basemap (`assets/terrain_relief*.webp`)**:
+  Natural Earth — Public Domain.
+- **『水経注図』DB-derived coordinates (`coord_method = "yangtu"`), white-line hydrography (`geojson/suikeichuzu_hydro_dense.geojson`, `js/suikeichuzu_hydro_lines.js`), and Great Wall layer (`geojson/suikeichuzu_wall.geojson`, `js/suikeichuzu_wall_lines.js`)**:
+  Original map: 楊守敬・熊会貞『水経注図』（1905年刊）.
+  Database: 公益財団法人東洋文庫「東洋文庫水経注図データベース」
+  (https://static.toyobunko-lab.jp/suikeichuzu/) — **CC-BY-4.0** (attribution required).
+  Note: If redistributing or publishing derivatives involving scanned/image reproductions
+  beyond the CC-BY-4.0 database metadata, verify Toyo Bunko's separate image-use policy
+  (https://www.toyo-bunko.or.jp/).
+- **Historical distance scale reference**:
+  1 li (里) ≈ 0.415 km (Han–Wei standard li: 300 bu × 6 chi, Han chi ≈ 23.1 cm; e.g.,
+  Wu Chengluo 『中国度量衡史』). Alternative estimates for the Northern Wei chi place
+  1 li at roughly 0.45–0.53 km; displayed values are reference approximations.

@@ -18,8 +18,8 @@ REMOTE_BASE = "/public_html/hobby/史書/水経注"
 REMOTE_PORTAL_DIR = "/public_html/hobby/史書"
 REMOTE_PORTAL_PATH = f"{REMOTE_PORTAL_DIR}/史書.html"
 
-SKIP_DATA_FILES = {"reference_geo.json"}
-TARGET_SUBDIRS = ["css", "js", "assets", "geojson", "data", "scripts"]
+PUBLISH_DATA_FILES = {"geo_accuracy_report.json"}
+TARGET_SUBDIRS = ["css", "js", "assets", "geojson", "data"]
 
 VERIFY_REL_PATHS = [
     "index.html",
@@ -29,6 +29,7 @@ VERIFY_REL_PATHS = [
     "js/hydro_bg_open.js",
     "js/shuijingzhu_atlas_data.js",
     "js/shuijingzhu_atlas_landmarks.js",
+    "js/suikeichuzu_wall_lines.js",
     "js/texts/he_all.js",
     "css/shuijingzhu.css",
     "css/guide.css",
@@ -124,11 +125,8 @@ def collect_upload_items():
         remote_sub = f"{REMOTE_BASE}/{subdir}"
         for entry in sorted(local_sub.iterdir()):
             if entry.is_file():
-                if subdir == "data" and entry.name in SKIP_DATA_FILES:
-                    print(f"  [SKIP] data/{entry.name} (excluded intermediate file)")
-                    continue
-                if subdir == "scripts" and entry.suffix != ".py":
-                    print(f"  [SKIP] scripts/{entry.name} (non-.py file)")
+                if subdir == "data" and entry.name not in PUBLISH_DATA_FILES:
+                    print(f"  [SKIP] data/{entry.name} (not in publish allowlist)")
                     continue
                 items.append((entry, remote_sub))
             elif entry.is_dir() and subdir == "js" and entry.name == "texts":
